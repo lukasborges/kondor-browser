@@ -34,14 +34,8 @@ cp -a "$repo" "$site/repo"
 for f in kondor.flatpakrepo "$app_id.flatpakref"; do
     sed "s|@GPGKEY@|$gpg_key_b64|" "$here/packaging/flatpak/$f" > "$site/$f"
 done
-cat > "$site/index.html" <<'HTML'
-<!DOCTYPE html>
-<meta charset="utf-8">
-<title>Kondor Browser</title>
-<meta http-equiv="refresh" content="0; url=https://github.com/lukasborges/kondor-browser#download">
-<link rel="canonical" href="https://github.com/lukasborges/kondor-browser#download">
-<p><a href="https://github.com/lukasborges/kondor-browser#download">Kondor Browser</a></p>
-HTML
+cp -a "$here/website/." "$site/"
+cp "$here/packaging/kondor.svg" "$here/assets/screenshot.png" "$here/assets/screenshot-dark-sidebar.png" "$site/"
 
 size="$(du -sb "$site" | cut -f1)"
 echo "Site size: $size bytes"

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kondor Browser</title>
+<meta name="description" content="A fast, private web browser that feels at home on the KDE Plasma desktop.">
+<meta property="og:title" content="Kondor Browser">
+<meta property="og:description" content="A fast, private web browser that feels at home on the KDE Plasma desktop.">
+<meta property="og:image" content="https://lukasborges.github.io/kondor-browser/screenshot.png">
+<link rel="icon" href="kondor.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <img class="logo" src="kondor.svg" width="112" height="112" alt="">
+  <h1>Kondor Browser</h1>
+  <p class="tagline">A fast, private web browser that feels at home on the KDE Plasma desktop.</p>
+  <div class="actions">
+    <a class="button primary" href="io.github.lukasborges.Kondor.flatpakref"><img class="icon" src="icons/discover.svg" width="20" height="20" alt="">Install with Flatpak</a>
+    <a class="button" href="https://github.com/lukasborges/kondor-browser/releases/latest"><img class="icon" src="icons/download.svg" width="20" height="20" alt="">Download AppImage</a>
+  </div>
+  <p class="note">Free and open source · GPL-3.0 · Linux</p>
+</header>
+
+<main>
+  <section class="shots">
+    <a class="zoom" href="screenshot.png"><img src="screenshot.png" width="1410" height="930" alt="Kondor Browser with the Breeze color scheme"></a>
+    <a class="zoom" href="screenshot-dark-sidebar.png"><img src="screenshot-dark-sidebar.png" width="1410" height="930" loading="lazy" alt="Kondor Browser with Breeze Dark and tabs in the side bar"></a>
+  </section>
+
+  <section class="highlights">
+    <article>
+      <img class="badge" src="icons/plasma.svg" width="48" height="48" alt="">
+      <h2>Native on Plasma</h2>
+      <p>Breeze look, KDE dialogs and notifications, and your own color scheme.</p>
+    </article>
+    <article>
+      <img class="badge" src="icons/security.svg" width="48" height="48" alt="">
+      <h2>Private by default</h2>
+      <p>Ads and trackers blocked out of the box. Private tabs leave no trace.</p>
+    </article>
+    <article>
+      <img class="badge" src="icons/package.svg" width="48" height="48" alt="">
+      <h2>All built in</h2>
+      <p>Passwords in KWallet, reader mode, PDF viewer, downloads and developer tools.</p>
+    </article>
+  </section>
+
+  <section class="spotlights">
+    <h2>Make it yours</h2>
+    <article class="spotlight">
+      <div class="spotlight-text">
+        <img class="badge" src="icons/extensions.svg" width="56" height="56" alt="">
+        <h3>Extensions</h3>
+        <p>Add features from the Kondor extensions catalog in one click, or install a file of your own.</p>
+        <ul>
+          <li>Block cookie banners and clean tracking links</li>
+          <li>Dark mode for every site, JSON viewer, mouse gestures</li>
+          <li>Video speed, sponsor skipping and user scripts</li>
+          <li>Pin your favorites to the toolbar and turn them off per site</li>
+        </ul>
+      </div>
+      <div class="spotlight-shots">
+        <a class="zoom" href="screenshots/ext-catalog.webp"><img src="screenshots/ext-catalog.webp" width="990" height="758" loading="lazy" alt="The Get New Extensions catalog with Clean Links, Cookie Banner Blocker, Dark Mode and more"></a>
+        <div class="thumbs">
+        <a class="zoom" href="screenshots/ext-panel.webp"><img src="screenshots/ext-panel.webp" width="1410" height="978" loading="lazy" alt="The extensions menu in the toolbar listing installed extensions"></a>
+        <a class="zoom" href="screenshots/ext-settings.webp"><img src="screenshots/ext-settings.webp" width="990" height="758" loading="lazy" alt="Installed extensions in the settings, each with a switch, options and remove button"></a>
+        </div>
+      </div>
+    </article>
+    <article class="spotlight reverse">
+      <div class="spotlight-text">
+        <img class="badge" src="icons/passwords.svg" width="56" height="56" alt="">
+        <h3>Password manager</h3>
+        <p>Your passwords live in KWallet, the same safe place Plasma already uses, and are filled in for you.</p>
+        <ul>
+          <li>Strong passwords suggested on sign-up forms</li>
+          <li>Search saved logins and copy them from the toolbar</li>
+          <li>Import from Chrome, Firefox, Bitwarden, 1Password and CSV files</li>
+          <li>Choose the sites that should never be saved</li>
+        </ul>
+      </div>
+      <div class="spotlight-shots">
+        <a class="zoom" href="screenshots/passwords-list.webp"><img src="screenshots/passwords-list.webp" width="860" height="600" loading="lazy" alt="Saved passwords grouped by site in the settings"></a>
+        <div class="thumbs">
+        <a class="zoom" href="screenshots/passwords-generator.webp"><img src="screenshots/passwords-generator.webp" width="1100" height="700" loading="lazy" alt="A suggested strong password on a sign-up form"></a>
+        <a class="zoom" href="screenshots/passwords-search.webp"><img src="screenshots/passwords-search.webp" width="1100" height="640" loading="lazy" alt="Searching saved passwords from the toolbar"></a>
+        </div>
+      </div>
+    </article>
+    <article class="spotlight">
+      <div class="spotlight-text">
+        <img class="badge" src="icons/appearance.svg" width="56" height="56" alt="">
+        <h3>Appearance</h3>
+        <p>Kondor follows your Plasma color scheme, light or dark, and lets you lay out the tabs your way.</p>
+        <ul>
+          <li>Four tab styles: floating, below the address bar, side bar or classic</li>
+          <li>Collapse the side bar to icons</li>
+          <li>Hide the toolbars to show only the page</li>
+          <li>Breeze icons and KDE dialogs everywhere</li>
+        </ul>
+      </div>
+      <div class="spotlight-shots">
+        <a class="zoom" href="screenshots/appearance-dark.webp"><img src="screenshots/appearance-dark.webp" width="1410" height="978" loading="lazy" alt="Kondor with Breeze Dark and tabs below the address bar"></a>
+        <div class="thumbs">
+        <a class="zoom" href="screenshots/appearance-settings.webp"><img src="screenshots/appearance-settings.webp" width="990" height="758" loading="lazy" alt="The tab style choices in the settings: Floating, Below Address Bar, Side Bar and Classic"></a>
+        <a class="zoom" href="screenshot-dark-sidebar.png"><img src="screenshot-dark-sidebar.png" width="1410" height="930" loading="lazy" alt="Kondor with Breeze Dark and tabs in the side bar"></a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="tour">
+    <h2>A closer look</h2>
+    <div class="gallery">
+      <figure>
+        <a class="zoom" href="screenshots/reader.webp"><img src="screenshots/reader.webp" width="1410" height="978" loading="lazy" alt="An article in reader mode with font size and font controls"></a>
+        <figcaption><strong><img class="icon" src="icons/reader.svg" width="22" height="22" alt="">Reader mode</strong> Clutter-free articles, with your choice of font and size.</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="screenshots/pdf.webp"><img src="screenshots/pdf.webp" width="1410" height="978" loading="lazy" alt="A PDF document open in the built-in viewer"></a>
+        <figcaption><strong><img class="icon" src="icons/pdf.svg" width="22" height="22" alt="">PDF viewer</strong> Read, print and save PDFs without leaving the browser.</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="screenshots/tabsearch.webp"><img src="screenshots/tabsearch.webp" width="1410" height="978" loading="lazy" alt="The tab search list over a page"></a>
+        <figcaption><strong><img class="icon" src="icons/find.svg" width="22" height="22" alt="">Tab search</strong> Find any open tab across your windows with Ctrl+Shift+A.</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="screenshots/bookmarks.webp"><img src="screenshots/bookmarks.webp" width="1410" height="978" loading="lazy" alt="The bookmarks menu with folders and a search field"></a>
+        <figcaption><strong><img class="icon" src="icons/bookmarks.svg" width="22" height="22" alt="">Bookmarks</strong> Folders, search, a bookmarks bar and import from Firefox and Chrome.</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="screenshots/private.webp"><img src="screenshots/private.webp" width="1410" height="978" loading="lazy" alt="A private window with its new tab page"></a>
+        <figcaption><strong><img class="icon" src="icons/private.svg" width="22" height="22" alt="">Private windows</strong> No history, cookies or form data kept after you close them.</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="screenshots/settings.webp"><img src="screenshots/settings.webp" width="990" height="758" loading="lazy" alt="The Configure Kondor Browser window with its sidebar of pages"></a>
+        <figcaption><strong><img class="icon" src="icons/configure.svg" width="22" height="22" alt="">KDE settings</strong> A familiar Configure window, just like other Plasma apps.</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="screenshots/devtools.webp"><img src="screenshots/devtools.webp" width="1410" height="978" loading="lazy" alt="Developer tools docked below a page"></a>
+        <figcaption><strong><img class="icon" src="icons/code.svg" width="22" height="22" alt="">Developer tools</strong> The full Chromium tools, docked on any side or in a window.</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="screenshots/responsive.webp"><img src="screenshots/responsive.webp" width="1410" height="978" loading="lazy" alt="A page previewed at phone size in responsive design mode"></a>
+        <figcaption><strong><img class="icon" src="icons/phone.svg" width="22" height="22" alt="">Responsive design mode</strong> Preview pages on phone and tablet sizes.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>Everything you need, nothing you don't</h2>
+    <div class="grid">
+      <div>
+        <h3><img class="icon" src="icons/tabs.svg" width="22" height="22" alt="">Tabs and windows</h3>
+        <ul>
+          <li>Pin, group, search and mute tabs</li>
+          <li>Tabs on top or in a side bar</li>
+          <li>Sleeping tabs free their memory</li>
+          <li>Separate profiles for work and home</li>
+        </ul>
+      </div>
+      <div>
+        <h3><img class="icon" src="icons/private.svg" width="22" height="22" alt="">Privacy and security</h3>
+        <ul>
+          <li>Ad, tracker and pop-up blocking</li>
+          <li>HTTPS-only mode</li>
+          <li>Per-site permissions and identity</li>
+          <li>Password generator</li>
+        </ul>
+      </div>
+      <div>
+        <h3><img class="icon" src="icons/reader.svg" width="22" height="22" alt="">Reading</h3>
+        <ul>
+          <li>Reader mode and PDF viewer</li>
+          <li>Offline page translation</li>
+          <li>Per-site zoom and spell checking</li>
+          <li>Netflix and other protected video</li>
+        </ul>
+      </div>
+      <div>
+        <h3><img class="icon" src="icons/kde.svg" width="22" height="22" alt="">Made for KDE</h3>
+        <ul>
+          <li>Find tabs and bookmarks in KRunner</li>
+          <li>Media controls in Plasma</li>
+          <li>Bookmark import from Firefox and Chrome</li>
+          <li>Available in 19 languages</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="install">
+    <h2><img class="icon" src="icons/terminal.svg" width="32" height="32" alt="">Install</h2>
+    <p>Open the <a href="io.github.lukasborges.Kondor.flatpakref">Flatpak link</a> in Discover, or run:</p>
+    <pre><code>flatpak install --user https://lukasborges.github.io/kondor-browser/io.github.lukasborges.Kondor.flatpakref</code></pre>
+    <p>Updates arrive in Discover and through <code>flatpak update</code>.</p>
+  </section>
+</main>
+
+<footer>
+  <a href="https://github.com/lukasborges/kondor-browser"><img class="icon" src="icons/source.svg" width="22" height="22" alt="">Source code</a>
+  <a href="https://github.com/lukasborges/kondor-browser/issues"><img class="icon" src="icons/bug.svg" width="22" height="22" alt="">Report a bug</a>
+  <a href="https://github.com/users/lukasborges/projects/1"><img class="icon" src="icons/roadmap.svg" width="22" height="22" alt="">Roadmap</a>
+  <a href="https://github.com/lukasborges/kondor-browser/releases"><img class="icon" src="icons/releases.svg" width="22" height="22" alt="">Releases</a>
+  <p class="credits">Icons from the KDE Breeze theme (LGPL)</p>
+</footer>
+
+<dialog id="viewer" aria-label="Screenshot">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+<script src="viewer.js"></script>
+</body>
+</html>
