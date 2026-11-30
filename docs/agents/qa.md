@@ -40,6 +40,10 @@ run, whether parity mode is on, and the bug limit. Stop after the report.
 
 - Every app run gets **its own fresh** `XDG_CONFIG_HOME`, `XDG_DATA_HOME` and `XDG_CACHE_HOME`
   under the run's state folder, and downloads go there too.
+- A run on a private D-Bus session (or inside `kwin_wayland --virtual`) also gets its own
+  `XDG_RUNTIME_DIR` (a fresh `0700` folder under the run's state folder), set before the bus
+  starts, and is unmounted and deleted at the end as `AGENTS.md` says. Otherwise it breaks the
+  desktop's Flatpak document portal.
 - Every app run gets **its own private X display**:
   `xvfb-run -a -s "-screen 0 1280x800x24" <command>`. Keep `QT_QPA_PLATFORM` unset (xcb) so the
   window is real.
