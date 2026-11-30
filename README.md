@@ -6,7 +6,7 @@
 
 <p align="center"><b>A fast, private web browser that feels at home on the KDE Plasma desktop.</b></p>
 
-<p align="center"><a href="https://lukasborges.github.io/kondor-browser/">Website</a></p>
+<p align="center"><a href="https://kondor-browser.com/">Website</a></p>
 
 Kondor Browser runs the modern web on the same engine as Chrome, and it looks and feels like any other Plasma app.
 
