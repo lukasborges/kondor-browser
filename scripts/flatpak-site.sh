@@ -34,8 +34,7 @@ cp -a "$repo" "$site/repo"
 for f in kondor.flatpakrepo "$app_id.flatpakref"; do
     sed "s|@GPGKEY@|$gpg_key_b64|" "$here/packaging/flatpak/$f" > "$site/$f"
 done
-cp -a "$here/website/." "$site/"
-cp "$here/packaging/kondor.svg" "$here/assets/screenshot.png" "$here/assets/screenshot-dark-sidebar.png" "$site/"
+"$here/scripts/website-site.sh" "$site"
 
 size="$(du -sb "$site" | cut -f1)"
 echo "Site size: $size bytes"
