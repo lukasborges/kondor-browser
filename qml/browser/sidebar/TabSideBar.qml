@@ -31,13 +31,10 @@ Rectangle {
         SideBarPinnedTabs {
             tabModel: sideBar.tabModel
             targetWindow: sideBar.targetWindow
+            collapsed: sideBar.collapsed
             Layout.fillWidth: true
             Layout.margins: Kirigami.Units.smallSpacing
-        }
-
-        Kirigami.Separator {
-            visible: sideBar.tabModel.pinnedCount > 0
-            Layout.fillWidth: true
+            Layout.bottomMargin: 0
         }
 
         SideBarTabList {
@@ -56,9 +53,11 @@ Rectangle {
 
         SideBarBottomButtons {
             id: bottomButtons
+            tabModel: sideBar.tabModel
             collapsed: sideBar.collapsed
+            Layout.fillWidth: !sideBar.collapsed
+            Layout.alignment: Qt.AlignHCenter
             Layout.margins: Kirigami.Units.smallSpacing
-            Layout.alignment: sideBar.collapsed ? Qt.AlignHCenter : Qt.AlignLeft
             onTabSearchRequested: sideBar.tabSearchRequested()
             onCollapseToggleRequested: sideBar.collapseToggleRequested()
         }

@@ -3157,6 +3157,15 @@
     </message>
 </context>
 <context>
+    <name>SideBarBottomButtons</name>
+    <message numerus="yes">
+        <source>%n tab(s)</source>
+        <translation>
+            <numerusform>%n 個のタブ</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>SideBarGroupHeader</name>
     <message>
         <source>Unnamed group</source>
