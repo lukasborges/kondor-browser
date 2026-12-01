@@ -1,5 +1,7 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
+import org.kde.kirigami as Kirigami
 import Kondor
 
 ListView {
@@ -119,16 +121,57 @@ ListView {
     SideBarDelegateChooser { id: collapsedRows; list: list; isIconOnly: true }
 
     footer: ItemDelegate {
+        id: newTabButton
         width: ListView.view.width
-        display: list.collapsed ? AbstractButton.IconOnly : AbstractButton.TextBesideIcon
-        icon.name: "tab-new"
+        implicitHeight: Kirigami.Units.gridUnit * 2
+        leftPadding: list.collapsed ? 0 : Kirigami.Units.smallSpacing * 2 + Kirigami.Units.largeSpacing
+        rightPadding: 0
+        topPadding: 0
+        bottomPadding: 0
+        leftInset: 0
+        rightInset: 0
+        topInset: 0
+        bottomInset: 0
         text: qsTr("New Tab")
         focusPolicy: Qt.NoFocus
         ToolTip.visible: list.collapsed && hovered
         ToolTip.text: text
-        ToolTip.delay: 600
+        ToolTip.delay: Kirigami.Units.toolTipDelay
         Accessible.name: text
         onClicked: list.newTabRequested()
+
+        background: Item {
+            SideBarRowBackground {
+                anchors.fill: parent
+                anchors.leftMargin: Kirigami.Units.smallSpacing
+                anchors.rightMargin: Kirigami.Units.smallSpacing
+                isHovered: newTabButton.hovered
+            }
+        }
+
+        contentItem: RowLayout {
+            spacing: Kirigami.Units.largeSpacing
+
+            Item { visible: list.collapsed; Layout.fillWidth: true }
+
+            Kirigami.Icon {
+                source: "list-add"
+                color: Kirigami.Theme.disabledTextColor
+                isMask: true
+                Layout.preferredWidth: 16
+                Layout.preferredHeight: 16
+            }
+
+            Label {
+                visible: !list.collapsed
+                text: newTabButton.text
+                color: Kirigami.Theme.disabledTextColor
+                elide: Text.ElideRight
+                Layout.fillWidth: true
+            }
+
+            Item { visible: list.collapsed; Layout.fillWidth: true }
+        }
     }
 
     ScrollBar.vertical: ScrollBar { policy: list.collapsed ? ScrollBar.AlwaysOff : ScrollBar.AsNeeded }

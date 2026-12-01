@@ -11,6 +11,7 @@ Item {
     property bool showsEmblem: false
 
     readonly property bool isBusy: !!tab && tab.loading && !tab.crashed
+    readonly property real iconOpacity: info.isSleeping ? 0.5 : isBusy ? 0.6 : 1
 
     implicitWidth: 16
     implicitHeight: 16
@@ -22,38 +23,48 @@ Item {
 
     Kirigami.Icon {
         anchors.fill: parent
-        visible: !root.isBusy && !info.hasPageIcon
+        visible: !info.hasPageIcon
         source: info.iconSource
-        opacity: info.isSleeping ? 0.5 : 1
+        opacity: root.iconOpacity
     }
 
     SiteIcon {
         anchors.fill: parent
-        visible: !root.isBusy && info.hasPageIcon && pageIcon.status !== Image.Ready
+        visible: info.hasPageIcon && pageIcon.status !== Image.Ready
         pageUrl: root.tab?.url ?? ""
         fallback: info.iconSource
-        opacity: info.isSleeping ? 0.5 : 1
+        opacity: root.iconOpacity
     }
 
     Image {
         id: pageIcon
         anchors.fill: parent
-        visible: !root.isBusy && info.hasPageIcon && status === Image.Ready
+        visible: info.hasPageIcon && status === Image.Ready
         source: info.pageIconSource
         cache: false
         sourceSize.width: width
         sourceSize.height: height
         fillMode: Image.PreserveAspectFit
-        opacity: info.isSleeping ? 0.5 : 1
+        opacity: root.iconOpacity
     }
 
-    Kirigami.Icon {
-        visible: root.showsEmblem && info.hasSoundState
-        width: 10
-        height: 10
-        anchors { right: parent.right; bottom: parent.bottom; rightMargin: -3; bottomMargin: -3 }
-        source: info.isMuted ? "audio-volume-muted-symbolic" : "audio-volume-high-symbolic"
+    Rectangle {
+        visible: root.showsEmblem && info.hasSoundState && !info.isAgentTab
+        width: 12
+        height: 12
+        radius: 6
+        anchors { right: parent.right; bottom: parent.bottom; rightMargin: -2; bottomMargin: -2 }
+        color: Kirigami.Theme.backgroundColor
+        border.width: 1
+        border.color: Kirigami.Theme.disabledTextColor
         opacity: info.isSleeping ? 0.5 : 1
+
+        Kirigami.Icon {
+            anchors.centerIn: parent
+            width: 8
+            height: 8
+            source: info.isMuted ? "audio-volume-muted-symbolic" : "audio-volume-high-symbolic"
+        }
     }
 
     Rectangle {
@@ -61,7 +72,7 @@ Item {
         width: 12
         height: 12
         radius: 6
-        anchors { right: parent.right; bottom: parent.bottom; rightMargin: -4; bottomMargin: -4 }
+        anchors { right: parent.right; bottom: parent.bottom; rightMargin: -2; bottomMargin: -2 }
         color: Kirigami.Theme.neutralTextColor
 
         Kirigami.Icon {
@@ -74,9 +85,8 @@ Item {
         }
     }
 
-    BusyIndicator {
-        anchors.fill: parent
+    TabLoadingRing {
+        anchors.centerIn: parent
         visible: root.isBusy
-        running: visible
     }
 }

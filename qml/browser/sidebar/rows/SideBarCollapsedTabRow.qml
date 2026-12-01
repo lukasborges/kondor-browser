@@ -23,10 +23,10 @@ Item {
     z: drag.active ? 10 : 0
     transform: Translate { y: drag.shift + row.groupShift }
 
-    TabGroupBar {
-        isVertical: true
-        group: row.tab.group
-        anchors.topMargin: Kirigami.Units.smallSpacing
+    SideBarGroupBracket {
+        list: row.list
+        index: row.index
+        tab: row.tab
     }
 
     SideBarTabButton {

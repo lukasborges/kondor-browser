@@ -21,7 +21,7 @@ QtObject {
 PROBE_QML = """import QtQuick
 QtObject {
     property var sideBar
-    function list() { return sideBar.children[0].children[2] }
+    function list() { return sideBar.children[0].children[1] }
     function row(index) { return list().itemAtIndex(index) }
     function rowCount() { return list().count }
     function point(index) {

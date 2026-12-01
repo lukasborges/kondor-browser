@@ -17,6 +17,7 @@ Item {
     readonly property int tabCount: tabModel.groupRevision >= 0 ? tabModel.tabCountOf(group) : 0
     property real dragShift: 0
     readonly property bool isDragging: dragHandler.active
+    readonly property color groupColor: GroupColors.of(group.color, Kirigami.Theme)
 
     signal dragStarted()
     signal dragShifted(real shift)
@@ -43,17 +44,27 @@ Item {
 
     Rectangle {
         anchors.fill: parent
+        anchors.leftMargin: header.isIconOnly ? 0 : Kirigami.Units.smallSpacing
+        anchors.rightMargin: header.isIconOnly ? 0 : Kirigami.Units.smallSpacing
         radius: Kirigami.Units.cornerRadius
-        color: Qt.alpha(GroupColors.of(header.group.color, Kirigami.Theme), 0.2)
+        color: Qt.alpha(header.groupColor, 0.2)
         visible: hover.hovered
     }
 
+    Rectangle {
+        visible: !header.isIconOnly && !header.group.collapsed
+        width: 3
+        radius: 1.5
+        y: parent.height / 2
+        height: parent.height / 2 + Kirigami.Units.smallSpacing
+        color: header.groupColor
+    }
 
     RowLayout {
         anchors.fill: parent
-        anchors.leftMargin: Kirigami.Units.smallSpacing * 2
-        anchors.rightMargin: Kirigami.Units.smallSpacing
-        spacing: Kirigami.Units.smallSpacing
+        anchors.leftMargin: header.isIconOnly ? 0 : Kirigami.Units.smallSpacing * 2 + Kirigami.Units.largeSpacing + 3
+        anchors.rightMargin: header.isIconOnly ? 0 : Kirigami.Units.smallSpacing * 2
+        spacing: Kirigami.Units.largeSpacing + 3
 
         Item { visible: header.isIconOnly; Layout.fillWidth: true }
 
@@ -61,26 +72,39 @@ Item {
             Layout.preferredWidth: 10
             Layout.preferredHeight: 10
             radius: 5
-            color: GroupColors.of(header.group.color, Kirigami.Theme)
+            color: header.groupColor
         }
 
         Label {
             visible: !header.isIconOnly
             Layout.fillWidth: true
             text: header.group.name
-            font.bold: true
+            font.weight: Font.DemiBold
+            font.pointSize: Kirigami.Theme.smallFont.pointSize
+            color: Kirigami.Theme.disabledTextColor
             elide: Text.ElideRight
         }
 
-        Label {
+        Rectangle {
             visible: !header.isIconOnly && header.group.collapsed
-            text: header.tabCount
-            color: Kirigami.Theme.disabledTextColor
+            implicitWidth: Math.max(implicitHeight, countLabel.implicitWidth + Kirigami.Units.smallSpacing * 2)
+            implicitHeight: countLabel.implicitHeight + 2
+            radius: height / 2
+            color: Qt.alpha(header.groupColor, 0.25)
+
+            Label {
+                id: countLabel
+                anchors.centerIn: parent
+                text: header.tabCount
+                font: Kirigami.Theme.smallFont
+            }
         }
 
         Kirigami.Icon {
             visible: !header.isIconOnly
             source: header.group.collapsed ? "arrow-right" : "arrow-down"
+            color: Kirigami.Theme.disabledTextColor
+            isMask: true
             Layout.preferredWidth: 16
             Layout.preferredHeight: 16
         }
@@ -111,5 +135,5 @@ Item {
 
     ToolTip.visible: hover.hovered
     ToolTip.text: displayName
-    ToolTip.delay: 600
+    ToolTip.delay: Kirigami.Units.toolTipDelay
 }

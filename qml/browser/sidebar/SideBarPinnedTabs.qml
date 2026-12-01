@@ -1,22 +1,41 @@
 import QtQuick
+import QtQuick.Layouts
+import org.kde.kirigami as Kirigami
 import Kondor
 
-Flow {
+Rectangle {
     id: root
 
     required property TabModel tabModel
     required property var targetWindow
+    property bool collapsed: false
+
+    readonly property int maximumColumns: 4
 
     visible: tabModel.pinnedCount > 0
-    spacing: 2
+    implicitWidth: tiles.implicitWidth + Kirigami.Units.smallSpacing * 2
+    implicitHeight: tiles.implicitHeight + Kirigami.Units.smallSpacing * 2
+    radius: Kirigami.Units.cornerRadius
+    color: Qt.alpha(Kirigami.Theme.textColor, 0.07)
 
-    Repeater {
-        model: root.tabModel
+    GridLayout {
+        id: tiles
+        anchors.fill: parent
+        anchors.margins: Kirigami.Units.smallSpacing
+        columns: root.collapsed ? 1 : Math.max(1, Math.min(root.tabModel.pinnedCount, root.maximumColumns))
+        rowSpacing: Kirigami.Units.smallSpacing
+        columnSpacing: Kirigami.Units.smallSpacing
 
-        delegate: SideBarTabButton {
-            visible: tab.pinned
-            tabModel: root.tabModel
-            targetWindow: root.targetWindow
+        Repeater {
+            model: root.tabModel
+
+            delegate: SideBarTabButton {
+                visible: tab.pinned
+                tabModel: root.tabModel
+                targetWindow: root.targetWindow
+                Layout.fillWidth: !root.collapsed
+                Layout.alignment: Qt.AlignHCenter
+            }
         }
     }
 }
