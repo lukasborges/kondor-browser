@@ -118,4 +118,14 @@
         </translation>
     </message>
 </context>
+<context>
+    <name>SideBarBottomButtons</name>
+    <message numerus="yes">
+        <source>%n tab(s)</source>
+        <translation>
+            <numerusform>%n tab</numerusform>
+            <numerusform>%n tabs</numerusform>
+        </translation>
+    </message>
+</context>
 </TS>

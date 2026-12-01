@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import org.kde.kirigami as Kirigami
 import Kondor
 
 ToolButton {
@@ -12,6 +13,9 @@ ToolButton {
 
     readonly property bool isCurrent: index === tabModel.currentIndex
 
+    implicitWidth: Kirigami.Units.gridUnit * 2
+    implicitHeight: Kirigami.Units.gridUnit * 2
+    padding: 0
     checkable: true
     checked: isCurrent
     focusPolicy: Qt.NoFocus
@@ -19,7 +23,7 @@ ToolButton {
     Accessible.description: info.stateDescription
     ToolTip.visible: hovered
     ToolTip.text: info.isAgentTab ? info.title + "\n" + info.agentDescription : info.title
-    ToolTip.delay: 600
+    ToolTip.delay: Kirigami.Units.toolTipDelay
     onClicked: tabModel.setCurrentIndex(index)
     onToggled: checked = Qt.binding(() => isCurrent)
 
@@ -28,7 +32,18 @@ ToolButton {
         tab: button.tab
     }
 
-    contentItem: TabIcon { tab: button.tab; showsEmblem: true }
+    background: SideBarRowBackground {
+        isCurrent: button.isCurrent
+        isHovered: button.hovered
+    }
+
+    contentItem: Item {
+        TabIcon {
+            anchors.centerIn: parent
+            tab: button.tab
+            showsEmblem: true
+        }
+    }
 
     TapHandler {
         acceptedButtons: Qt.MiddleButton

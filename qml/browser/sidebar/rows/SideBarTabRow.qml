@@ -16,7 +16,7 @@ ItemDelegate {
 
     readonly property bool isPinned: tab?.pinned ?? false
     readonly property bool isCurrent: tabIndex === tabModel.currentIndex
-    readonly property color textColor: isCurrent ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
+    readonly property real controlSize: Kirigami.Units.gridUnit + Kirigami.Units.smallSpacing * 2
     readonly property bool hasKeyboardFocus: list.isFocusRingVisible && index === list.currentIndex
 
     required property bool isHidden
@@ -25,8 +25,16 @@ ItemDelegate {
     visible: height > 0
     width: ListView.view.width
     height: isPinned || isHidden ? 0 : implicitHeight
+    implicitHeight: Kirigami.Units.gridUnit * 2
+    leftPadding: Kirigami.Units.smallSpacing * 2 + Kirigami.Units.largeSpacing
+    rightPadding: Kirigami.Units.smallSpacing * 2
+    topPadding: 0
+    bottomPadding: 0
+    leftInset: 0
+    rightInset: 0
+    topInset: 0
+    bottomInset: 0
     z: drag.active ? 10 : 0
-    highlighted: isCurrent
     down: false
     focusPolicy: Qt.NoFocus
     Accessible.name: info.title
@@ -37,17 +45,10 @@ ItemDelegate {
         list.focusWithPointer()
     }
 
-    Binding {
-        when: row.tab.group !== null
-        target: row
-        property: "leftPadding"
-        value: row.horizontalPadding + Kirigami.Units.largeSpacing
-    }
-
-    TabGroupBar {
-        isVertical: true
-        group: row.tab.group
-        anchors.topMargin: Kirigami.Units.smallSpacing
+    SideBarGroupBracket {
+        list: row.list
+        index: row.index
+        tab: row.tab
     }
 
     TabInfo {
@@ -57,10 +58,10 @@ ItemDelegate {
 
     ToolTip.visible: hovered && info.isAgentTab
     ToolTip.text: info.agentDescription
-    ToolTip.delay: 600
+    ToolTip.delay: Kirigami.Units.toolTipDelay
 
     contentItem: RowLayout {
-        spacing: Kirigami.Units.smallSpacing
+        spacing: Kirigami.Units.largeSpacing
 
         TabIcon {
             tab: row.tab
@@ -73,46 +74,54 @@ ItemDelegate {
             visible: info.isAgentTab
         }
 
-        TabSoundButton {
-            visible: info.hasSoundState
-            tab: row.tab
-            iconColor: row.textColor
-        }
-
         Label {
             Layout.fillWidth: true
             text: info.title
             enabled: !info.isSleeping
-            color: enabled ? row.textColor : Kirigami.Theme.disabledTextColor
+            color: enabled ? Kirigami.Theme.textColor : Kirigami.Theme.disabledTextColor
+            font.weight: row.isCurrent ? Font.DemiBold : Font.Normal
             elide: Text.ElideRight
+        }
+
+        TabSoundButton {
+            visible: info.hasSoundState
+            tab: row.tab
+            Layout.preferredWidth: row.controlSize
+            Layout.preferredHeight: row.controlSize
         }
 
         ToolButton {
             enabled: row.isCurrent || row.hovered
             opacity: enabled ? 1 : 0
-            Layout.preferredWidth: 20
-            Layout.preferredHeight: 20
+            Layout.preferredWidth: row.controlSize
+            Layout.preferredHeight: row.controlSize
             flat: true
             display: AbstractButton.IconOnly
             icon.name: "window-close-symbolic"
-            icon.color: row.textColor
-            icon.width: 14
-            icon.height: 14
+            icon.width: 16
+            icon.height: 16
             ToolTip.visible: hovered
             ToolTip.text: qsTr("Close Tab")
-            ToolTip.delay: 600
+            ToolTip.delay: Kirigami.Units.toolTipDelay
             Accessible.name: ToolTip.text
             onClicked: row.targetWindow.closeTabFor(row.tab)
         }
     }
 
-    background: Rectangle {
-        radius: Kirigami.Units.cornerRadius
-        color: row.isCurrent ? Kirigami.Theme.highlightColor : row.hovered ? Qt.alpha(Kirigami.Theme.highlightColor, 0.3) : "transparent"
+    background: Item {
+        SideBarRowBackground {
+            anchors.fill: parent
+            anchors.leftMargin: Kirigami.Units.smallSpacing
+            anchors.rightMargin: Kirigami.Units.smallSpacing
+            isCurrent: row.isCurrent
+            isHovered: row.hovered
+        }
     }
 
     SideBarFocusRing {
         anchors.fill: row.background
+        anchors.leftMargin: Kirigami.Units.smallSpacing
+        anchors.rightMargin: Kirigami.Units.smallSpacing
         visible: row.hasKeyboardFocus
         radius: Kirigami.Units.cornerRadius
     }
