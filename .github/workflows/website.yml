@@ -1,0 +1,53 @@
+name: Website
+
+# Publishes website changes on GitHub Pages without a release. The Pages site also holds the
+# Flatpak repository, so the job reuses the one from the latest release's site archive.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+      - 'assets/screenshot.png'
+      - 'assets/screenshot-dark-sidebar.png'
+      - 'packaging/kondor.svg'
+      - 'scripts/website-site.sh'
+      - 'scripts/website-deploy-site.sh'
+      - '.github/workflows/website.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build the site
+        id: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/website-deploy-site.sh site
+
+      - name: Upload site
+        if: steps.site.outputs.skip != 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        if: steps.site.outputs.skip != 'true'
+        id: deployment
+        uses: actions/deploy-pages@v5
