@@ -72,7 +72,7 @@ Tips when editing:
 | #227 Bookmarks panel | `227-bookmarks-panel.qml`, `227b-bookmarks-panel-folder.qml`, `227c-bookmarks-panel-search.qml`, `227d-bookmarks-panel-empty.qml` (`common/BookmarksPanelMock.qml`) |
 | #229 Bookmarks bar | `229-bookmarks-bar-folder.qml`, `229b-bookmarks-bar-overflow.qml`, `229c-bookmarks-bar-context.qml` (`common/BookmarksBarMock.qml`) |
 | #241 New Tab page icon | `241-new-tab-page-icon.qml` (`common/TabStyleFrame.qml`) |
-| #242 Side bar collapsed | `242-side-bar-collapsed.qml` (`common/TabStyleFrame.qml`, `sideBarCollapsed`), `242b-side-bar-collapsed-redesign.qml`, `242c-side-bar-expanded-redesign.qml` (current vs proposed) |
+| #242 Side bar collapsed | `242-side-bar-collapsed.qml` (`common/TabStyleFrame.qml`, `sideBarCollapsed`), `242b-side-bar-collapsed-redesign.qml`, `242c-side-bar-expanded-redesign.qml` (current vs proposed), `242d-side-bar-emblems.qml` (tab emblems and cell spacing: current vs two proposals; B was chosen) |
 | #256 AI agent control | `256-remote-control-indicator.qml`, `256b-settings-remote-control.qml` (in `common/SettingsDialogMock.qml`, `withRemoteControl`) |
 | #257 Sleeping tabs | `257-sleeping-tabs.qml`, `257b-sleeping-tabs-vertical.qml` (`sleeping` flag in `common/TabStyleFrame.qml`), `257c-settings-sleeping-tabs.qml` (in `common/SettingsDialogMock.qml`, `withPerformance`) |
 | #260 Password generator | `260-password-suggestion.qml`, `260b-password-suggestion-hover.qml`, `260c-password-generate-menu.qml` (`common/SignUpPageMock.qml`, `common/SuggestedPasswordPopupMock.qml`) |
