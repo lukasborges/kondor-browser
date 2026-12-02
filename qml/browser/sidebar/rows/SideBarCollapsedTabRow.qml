@@ -36,6 +36,7 @@ Item {
         index: row.tabIndex
         tabModel: row.tabModel
         targetWindow: row.targetWindow
+        backdropColor: row.Kirigami.Theme.backgroundColor
         onClicked: row.list.focusWithPointer()
     }
 

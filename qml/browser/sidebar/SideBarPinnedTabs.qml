@@ -11,6 +11,7 @@ Rectangle {
     property bool collapsed: false
 
     readonly property int maximumColumns: 4
+    readonly property color tileBackdrop: Qt.tint(Kirigami.Theme.backgroundColor, color)
 
     visible: tabModel.pinnedCount > 0
     implicitWidth: tiles.implicitWidth + Kirigami.Units.smallSpacing * 2
@@ -33,6 +34,7 @@ Rectangle {
                 visible: tab.pinned
                 tabModel: root.tabModel
                 targetWindow: root.targetWindow
+                backdropColor: root.tileBackdrop
                 Layout.fillWidth: !root.collapsed
                 Layout.alignment: Qt.AlignHCenter
             }

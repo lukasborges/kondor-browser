@@ -123,14 +123,14 @@ ListView {
     footer: ItemDelegate {
         id: newTabButton
         width: ListView.view.width
-        implicitHeight: Kirigami.Units.gridUnit * 2
+        implicitHeight: Kirigami.Units.gridUnit * 2 + list.spacing
         leftPadding: list.collapsed ? 0 : Kirigami.Units.smallSpacing * 2 + Kirigami.Units.largeSpacing
         rightPadding: 0
-        topPadding: 0
+        topPadding: list.spacing
         bottomPadding: 0
         leftInset: 0
         rightInset: 0
-        topInset: 0
+        topInset: list.spacing
         bottomInset: 0
         text: qsTr("New Tab")
         focusPolicy: Qt.NoFocus

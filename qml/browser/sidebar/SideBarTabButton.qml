@@ -10,6 +10,7 @@ ToolButton {
     required property int index
     required property TabModel tabModel
     required property var targetWindow
+    required property color backdropColor
 
     readonly property bool isCurrent: index === tabModel.currentIndex
 
@@ -42,6 +43,7 @@ ToolButton {
             anchors.centerIn: parent
             tab: button.tab
             showsEmblem: true
+            emblemBackdrop: Qt.tint(button.backdropColor, button.background.color)
         }
     }
 
