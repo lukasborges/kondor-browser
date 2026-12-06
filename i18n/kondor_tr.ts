@@ -156,6 +156,13 @@
     </message>
 </context>
 <context>
+    <name>BackButton</name>
+    <message>
+        <source>Back</source>
+        <translation>Geri</translation>
+    </message>
+</context>
+<context>
     <name>BlockedPopupsPanel</name>
     <message>
         <source>Blocked Pop-ups</source>
@@ -397,6 +404,10 @@
 </context>
 <context>
     <name>BrowserActions</name>
+    <message>
+        <source>Home</source>
+        <translation>Başlangıç</translation>
+    </message>
     <message>
         <source>New Tab</source>
         <translation>Yeni sekme</translation>
@@ -1229,6 +1240,13 @@
     </message>
 </context>
 <context>
+    <name>ForwardButton</name>
+    <message>
+        <source>Forward</source>
+        <translation>İleri</translation>
+    </message>
+</context>
+<context>
     <name>GeneralPerformanceTab</name>
     <message>
         <source>Memory:</source>
@@ -1668,6 +1686,13 @@
     </message>
 </context>
 <context>
+    <name>MainMenuButton</name>
+    <message>
+        <source>Menu</source>
+        <translation>Menü</translation>
+    </message>
+</context>
+<context>
     <name>ManageLanguageRow</name>
     <message>
         <source>%1 MB</source>
@@ -1761,14 +1786,6 @@
 <context>
     <name>NavigationToolBar</name>
     <message>
-        <source>Back</source>
-        <translation>Geri</translation>
-    </message>
-    <message>
-        <source>Forward</source>
-        <translation>İleri</translation>
-    </message>
-    <message>
         <source>Stop</source>
         <translation>Durdur</translation>
     </message>
@@ -1777,16 +1794,8 @@
         <translation>Yeniden yükle</translation>
     </message>
     <message>
-        <source>Home</source>
-        <translation>Başlangıç</translation>
-    </message>
-    <message>
         <source>Downloads</source>
         <translation>İndirilenler</translation>
-    </message>
-    <message>
-        <source>Menu</source>
-        <translation>Menü</translation>
     </message>
 </context>
 <context>
@@ -3406,6 +3415,15 @@
     <message>
         <source>Close Tabs to the Right</source>
         <translation>Sağdaki sekmeleri kapat</translation>
+    </message>
+</context>
+<context>
+    <name>TabCountButton</name>
+    <message numerus="yes">
+        <source>%n tab(s)</source>
+        <translation>
+            <numerusform>%n sekme</numerusform>
+        </translation>
     </message>
 </context>
 <context>

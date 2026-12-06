@@ -58,6 +58,7 @@ class SideBarHarness:
         bar.setParentItem(self.window.contentItem())
         bar.setPosition(QPointF(0, 0))
         bar.setSize(self.window.size().toSizeF())
+        self.bar = bar
         self.probe = create_kept(engine, PROBE_QML, {"sideBar": bar})
         self.window.show()
         QTest.qWait(SETTLE_MS)

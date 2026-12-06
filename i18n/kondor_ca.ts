@@ -156,6 +156,13 @@
     </message>
 </context>
 <context>
+    <name>BackButton</name>
+    <message>
+        <source>Back</source>
+        <translation>Endarrere</translation>
+    </message>
+</context>
+<context>
     <name>BlockedPopupsPanel</name>
     <message>
         <source>Blocked Pop-ups</source>
@@ -397,6 +404,10 @@
 </context>
 <context>
     <name>BrowserActions</name>
+    <message>
+        <source>Home</source>
+        <translation>Inici</translation>
+    </message>
     <message>
         <source>New Tab</source>
         <translation>Pestanya nova</translation>
@@ -1230,6 +1241,13 @@
     </message>
 </context>
 <context>
+    <name>ForwardButton</name>
+    <message>
+        <source>Forward</source>
+        <translation>Endavant</translation>
+    </message>
+</context>
+<context>
     <name>GeneralPerformanceTab</name>
     <message>
         <source>Memory:</source>
@@ -1681,6 +1699,13 @@
     </message>
 </context>
 <context>
+    <name>MainMenuButton</name>
+    <message>
+        <source>Menu</source>
+        <translation>Menú</translation>
+    </message>
+</context>
+<context>
     <name>ManageLanguageRow</name>
     <message>
         <source>%1 MB</source>
@@ -1774,14 +1799,6 @@
 <context>
     <name>NavigationToolBar</name>
     <message>
-        <source>Back</source>
-        <translation>Endarrere</translation>
-    </message>
-    <message>
-        <source>Forward</source>
-        <translation>Endavant</translation>
-    </message>
-    <message>
         <source>Stop</source>
         <translation>Atura</translation>
     </message>
@@ -1790,16 +1807,8 @@
         <translation>Torna a carregar</translation>
     </message>
     <message>
-        <source>Home</source>
-        <translation>Inici</translation>
-    </message>
-    <message>
         <source>Downloads</source>
         <translation>Baixades</translation>
-    </message>
-    <message>
-        <source>Menu</source>
-        <translation>Menú</translation>
     </message>
 </context>
 <context>
@@ -3421,6 +3430,16 @@
     <message>
         <source>Close Tabs to the Right</source>
         <translation>Tanca les pestanyes de la dreta</translation>
+    </message>
+</context>
+<context>
+    <name>TabCountButton</name>
+    <message numerus="yes">
+        <source>%n tab(s)</source>
+        <translation>
+            <numerusform>%n pestanya</numerusform>
+            <numerusform>%n pestanyes</numerusform>
+        </translation>
     </message>
 </context>
 <context>

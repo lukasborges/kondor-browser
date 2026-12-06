@@ -156,6 +156,13 @@
     </message>
 </context>
 <context>
+    <name>BackButton</name>
+    <message>
+        <source>Back</source>
+        <translation>Indietro</translation>
+    </message>
+</context>
+<context>
     <name>BlockedPopupsPanel</name>
     <message>
         <source>Blocked Pop-ups</source>
@@ -397,6 +404,10 @@
 </context>
 <context>
     <name>BrowserActions</name>
+    <message>
+        <source>Home</source>
+        <translation>Home</translation>
+    </message>
     <message>
         <source>New Tab</source>
         <translation>Nuova scheda</translation>
@@ -1230,6 +1241,13 @@
     </message>
 </context>
 <context>
+    <name>ForwardButton</name>
+    <message>
+        <source>Forward</source>
+        <translation>Avanti</translation>
+    </message>
+</context>
+<context>
     <name>GeneralPerformanceTab</name>
     <message>
         <source>Memory:</source>
@@ -1681,6 +1699,13 @@
     </message>
 </context>
 <context>
+    <name>MainMenuButton</name>
+    <message>
+        <source>Menu</source>
+        <translation>Menu</translation>
+    </message>
+</context>
+<context>
     <name>ManageLanguageRow</name>
     <message>
         <source>%1 MB</source>
@@ -1774,14 +1799,6 @@
 <context>
     <name>NavigationToolBar</name>
     <message>
-        <source>Back</source>
-        <translation>Indietro</translation>
-    </message>
-    <message>
-        <source>Forward</source>
-        <translation>Avanti</translation>
-    </message>
-    <message>
         <source>Stop</source>
         <translation>Interrompi</translation>
     </message>
@@ -1790,16 +1807,8 @@
         <translation>Ricarica</translation>
     </message>
     <message>
-        <source>Home</source>
-        <translation>Home</translation>
-    </message>
-    <message>
         <source>Downloads</source>
         <translation>Download</translation>
-    </message>
-    <message>
-        <source>Menu</source>
-        <translation>Menu</translation>
     </message>
 </context>
 <context>
@@ -3421,6 +3430,16 @@
     <message>
         <source>Close Tabs to the Right</source>
         <translation>Chiudi schede a destra</translation>
+    </message>
+</context>
+<context>
+    <name>TabCountButton</name>
+    <message numerus="yes">
+        <source>%n tab(s)</source>
+        <translation>
+            <numerusform>%n scheda</numerusform>
+            <numerusform>%n schede</numerusform>
+        </translation>
     </message>
 </context>
 <context>

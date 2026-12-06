@@ -114,7 +114,8 @@ Rectangle {
         TextField {
             id: addressField
             Layout.alignment: Qt.AlignHCenter
-            Layout.preferredWidth: Kirigami.Units.gridUnit * 30
+            Layout.fillWidth: true
+            Layout.maximumWidth: Kirigami.Units.gridUnit * 30
             placeholderText: qsTr("Search or enter address")
 
             onAccepted: if (page.search(text)) text = ""
@@ -134,6 +135,7 @@ Rectangle {
             visible: page.showsTopSites && page.topSites.length === 0
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
             color: Kirigami.Theme.disabledTextColor
             text: qsTr("The sites you visit most will appear here.")
         }

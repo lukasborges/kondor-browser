@@ -98,7 +98,7 @@ Item {
     }
     Shortcut {
         sequence: "Ctrl+B"
-        onActivated: root.navigationBar.toggleBookmarksPanel()
+        onActivated: root.browserWindow.toggleBookmarksPanel()
     }
     Shortcut {
         sequence: "Ctrl+Shift+B"

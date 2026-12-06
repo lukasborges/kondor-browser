@@ -36,6 +36,8 @@ Item {
 """
 PAGE = "https://tickets.example.com/checkout"
 POPUP = "https://payment.example.net/3ds?session=1"
+WINDOW_WIDTH = 1000
+WINDOW_HEIGHT = 600
 
 
 class Scene:
@@ -46,6 +48,7 @@ class Scene:
         assert isinstance(created, QQuickItem), error_text(self.component)
         self.root = created
         self.window = QQuickWindow()
+        self.window.resize(WINDOW_WIDTH, WINDOW_HEIGHT)
         self.root.setParentItem(self.window.contentItem())
         self.window.show()
 

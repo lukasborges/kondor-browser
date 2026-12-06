@@ -24,6 +24,20 @@ QtObject {
     readonly property bool canCapture: hasPage && !tabs.currentTab.crashed
         && !showsErrorPage && hasLoadedPage
 
+    function goHome() {
+        if (!tabs.currentTab)
+            return
+        if (Settings.homePage.trim().length === 0)
+            tabs.currentTab.showNewTabPage()
+        else
+            tabs.currentTab.navigateTo(ProfileManager.resolveAddress(""))
+    }
+
+    readonly property Action homeAction: Action {
+        text: qsTr("Home")
+        icon.name: "go-home"
+        onTriggered: root.goHome()
+    }
     readonly property Action newTabAction: Action {
         text: qsTr("New Tab")
         icon.name: "tab-new"

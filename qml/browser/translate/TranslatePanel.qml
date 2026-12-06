@@ -13,7 +13,7 @@ ToolbarPopup {
 
     readonly property string state: translation.state
 
-    width: 360
+    preferredWidth: 360
     padding: Kirigami.Units.largeSpacing
 
     contentItem: ColumnLayout {

@@ -7,9 +7,12 @@ TabSearchPopup {
     required property var headerButton
     required property var sideBarButton
     required property bool tabsInSideBar
+    required property var windowLayout
 
     function show() {
-        if (tabsInSideBar)
+        if (windowLayout.isNarrow)
+            windowLayout.showTabsOverview()
+        else if (tabsInSideBar)
             openFor(sideBarButton, true)
         else
             openFor(headerButton, false)

@@ -30,7 +30,7 @@ SlidingPane {
 
         TabStrip {
             id: tabStrip
-            visible: !root.browserWindow.tabsInSideBar
+            visible: !root.browserWindow.tabsInSideBar && !root.browserWindow.windowLayout.isNarrow
             Layout.row: root.browserWindow.tabsBelowAddressBar ? 1 : 0
             Layout.fillWidth: true
             tabModel: root.tabModel

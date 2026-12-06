@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 
-Popup {
+FittedPopup {
     id: root
 
     property Item itemFocusedBeforeOpening: null

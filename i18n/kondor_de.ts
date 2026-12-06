@@ -156,6 +156,13 @@
     </message>
 </context>
 <context>
+    <name>BackButton</name>
+    <message>
+        <source>Back</source>
+        <translation>Zurück</translation>
+    </message>
+</context>
+<context>
     <name>BlockedPopupsPanel</name>
     <message>
         <source>Blocked Pop-ups</source>
@@ -397,6 +404,10 @@
 </context>
 <context>
     <name>BrowserActions</name>
+    <message>
+        <source>Home</source>
+        <translation>Startseite</translation>
+    </message>
     <message>
         <source>New Tab</source>
         <translation>Neuer Tab</translation>
@@ -1230,6 +1241,13 @@
     </message>
 </context>
 <context>
+    <name>ForwardButton</name>
+    <message>
+        <source>Forward</source>
+        <translation>Vorwärts</translation>
+    </message>
+</context>
+<context>
     <name>GeneralPerformanceTab</name>
     <message>
         <source>Memory:</source>
@@ -1681,6 +1699,13 @@
     </message>
 </context>
 <context>
+    <name>MainMenuButton</name>
+    <message>
+        <source>Menu</source>
+        <translation>Menü</translation>
+    </message>
+</context>
+<context>
     <name>ManageLanguageRow</name>
     <message>
         <source>%1 MB</source>
@@ -1774,14 +1799,6 @@
 <context>
     <name>NavigationToolBar</name>
     <message>
-        <source>Back</source>
-        <translation>Zurück</translation>
-    </message>
-    <message>
-        <source>Forward</source>
-        <translation>Vorwärts</translation>
-    </message>
-    <message>
         <source>Stop</source>
         <translation>Stopp</translation>
     </message>
@@ -1790,16 +1807,8 @@
         <translation>Neu laden</translation>
     </message>
     <message>
-        <source>Home</source>
-        <translation>Startseite</translation>
-    </message>
-    <message>
         <source>Downloads</source>
         <translation>Downloads</translation>
-    </message>
-    <message>
-        <source>Menu</source>
-        <translation>Menü</translation>
     </message>
 </context>
 <context>
@@ -3421,6 +3430,16 @@
     <message>
         <source>Close Tabs to the Right</source>
         <translation>Tabs rechts schließen</translation>
+    </message>
+</context>
+<context>
+    <name>TabCountButton</name>
+    <message numerus="yes">
+        <source>%n tab(s)</source>
+        <translation>
+            <numerusform>%n Tab</numerusform>
+            <numerusform>%n Tabs</numerusform>
+        </translation>
     </message>
 </context>
 <context>

@@ -156,6 +156,13 @@
     </message>
 </context>
 <context>
+    <name>BackButton</name>
+    <message>
+        <source>Back</source>
+        <translation>뒤로</translation>
+    </message>
+</context>
+<context>
     <name>BlockedPopupsPanel</name>
     <message>
         <source>Blocked Pop-ups</source>
@@ -397,6 +404,10 @@
 </context>
 <context>
     <name>BrowserActions</name>
+    <message>
+        <source>Home</source>
+        <translation>홈</translation>
+    </message>
     <message>
         <source>New Tab</source>
         <translation>새 탭</translation>
@@ -1229,6 +1240,13 @@
     </message>
 </context>
 <context>
+    <name>ForwardButton</name>
+    <message>
+        <source>Forward</source>
+        <translation>앞으로</translation>
+    </message>
+</context>
+<context>
     <name>GeneralPerformanceTab</name>
     <message>
         <source>Memory:</source>
@@ -1668,6 +1686,13 @@
     </message>
 </context>
 <context>
+    <name>MainMenuButton</name>
+    <message>
+        <source>Menu</source>
+        <translation>메뉴</translation>
+    </message>
+</context>
+<context>
     <name>ManageLanguageRow</name>
     <message>
         <source>%1 MB</source>
@@ -1761,14 +1786,6 @@
 <context>
     <name>NavigationToolBar</name>
     <message>
-        <source>Back</source>
-        <translation>뒤로</translation>
-    </message>
-    <message>
-        <source>Forward</source>
-        <translation>앞으로</translation>
-    </message>
-    <message>
         <source>Stop</source>
         <translation>중지</translation>
     </message>
@@ -1777,16 +1794,8 @@
         <translation>새로고침</translation>
     </message>
     <message>
-        <source>Home</source>
-        <translation>홈</translation>
-    </message>
-    <message>
         <source>Downloads</source>
         <translation>다운로드</translation>
-    </message>
-    <message>
-        <source>Menu</source>
-        <translation>메뉴</translation>
     </message>
 </context>
 <context>
@@ -3406,6 +3415,15 @@
     <message>
         <source>Close Tabs to the Right</source>
         <translation>오른쪽 탭 닫기</translation>
+    </message>
+</context>
+<context>
+    <name>TabCountButton</name>
+    <message numerus="yes">
+        <source>%n tab(s)</source>
+        <translation>
+            <numerusform>탭 %n개</numerusform>
+        </translation>
     </message>
 </context>
 <context>

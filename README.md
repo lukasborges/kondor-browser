@@ -82,6 +82,7 @@ See what's coming next on the [Roadmap](https://github.com/users/lukasborges/pro
 
 ### Made for KDE
 - **Breeze look** that follows your color scheme
+- **Adaptive layout**: narrow windows move tabs and buttons to a bottom bar
 - **KDE settings window**, dialogs and notifications
 - **KRunner search**: find open tabs, bookmarks and history with Alt+Space
 - **Media controls**: play, pause and skip from Plasma, the lock screen and the media keys

@@ -4,7 +4,7 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import Kondor
 
-Popup {
+FittedPopup {
     id: root
 
     required property TabModel tabs
@@ -86,7 +86,7 @@ Popup {
 
     x: parent.width - width
     y: parent.height
-    width: Kirigami.Units.gridUnit * 20
+    preferredWidth: Kirigami.Units.gridUnit * 20
     padding: Kirigami.Units.largeSpacing
     focus: true
 

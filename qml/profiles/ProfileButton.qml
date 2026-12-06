@@ -6,8 +6,9 @@ ToolButton {
     id: root
 
     required property var browserWindow
+    property bool hasRoom: true
 
-    visible: UserProfiles.hasSeveralProfiles
+    visible: hasRoom && UserProfiles.hasSeveralProfiles
     display: AbstractButton.TextBesideIcon
     text: UserProfiles.currentName
     icon.name: UserProfiles.currentIconName

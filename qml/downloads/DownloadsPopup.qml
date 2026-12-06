@@ -9,7 +9,7 @@ import Kondor
 ToolbarPopup {
     id: root
 
-    width: 440
+    preferredWidth: 440
     padding: 0
 
     contentItem: ColumnLayout {

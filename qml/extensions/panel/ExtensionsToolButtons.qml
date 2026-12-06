@@ -8,6 +8,7 @@ RowLayout {
 
     required property TabModel tabs
     required property var browserWindow
+    property bool showsPinned: true
 
     readonly property bool isPrivate: tabs.currentTab ? tabs.currentTab.isPrivate : false
 
@@ -20,7 +21,7 @@ RowLayout {
     }
 
     function pinnedExtensions(revision, pins) {
-        return ExtensionManager.pinnedActionExtensions(isPrivate)
+        return showsPinned ? ExtensionManager.pinnedActionExtensions(isPrivate) : []
     }
 
     Repeater {

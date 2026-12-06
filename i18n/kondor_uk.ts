@@ -156,6 +156,13 @@
     </message>
 </context>
 <context>
+    <name>BackButton</name>
+    <message>
+        <source>Back</source>
+        <translation>Назад</translation>
+    </message>
+</context>
+<context>
     <name>BlockedPopupsPanel</name>
     <message>
         <source>Blocked Pop-ups</source>
@@ -397,6 +404,10 @@
 </context>
 <context>
     <name>BrowserActions</name>
+    <message>
+        <source>Home</source>
+        <translation>Домівка</translation>
+    </message>
     <message>
         <source>New Tab</source>
         <translation>Нова вкладка</translation>
@@ -1231,6 +1242,13 @@
     </message>
 </context>
 <context>
+    <name>ForwardButton</name>
+    <message>
+        <source>Forward</source>
+        <translation>Вперед</translation>
+    </message>
+</context>
+<context>
     <name>GeneralPerformanceTab</name>
     <message>
         <source>Memory:</source>
@@ -1694,6 +1712,13 @@
     </message>
 </context>
 <context>
+    <name>MainMenuButton</name>
+    <message>
+        <source>Menu</source>
+        <translation>Меню</translation>
+    </message>
+</context>
+<context>
     <name>ManageLanguageRow</name>
     <message>
         <source>%1 MB</source>
@@ -1787,14 +1812,6 @@
 <context>
     <name>NavigationToolBar</name>
     <message>
-        <source>Back</source>
-        <translation>Назад</translation>
-    </message>
-    <message>
-        <source>Forward</source>
-        <translation>Вперед</translation>
-    </message>
-    <message>
         <source>Stop</source>
         <translation>Зупинити</translation>
     </message>
@@ -1803,16 +1820,8 @@
         <translation>Перезавантажити</translation>
     </message>
     <message>
-        <source>Home</source>
-        <translation>Домівка</translation>
-    </message>
-    <message>
         <source>Downloads</source>
         <translation>Завантажене</translation>
-    </message>
-    <message>
-        <source>Menu</source>
-        <translation>Меню</translation>
     </message>
 </context>
 <context>
@@ -3436,6 +3445,17 @@
     <message>
         <source>Close Tabs to the Right</source>
         <translation>Закрити вкладки праворуч</translation>
+    </message>
+</context>
+<context>
+    <name>TabCountButton</name>
+    <message numerus="yes">
+        <source>%n tab(s)</source>
+        <translation>
+            <numerusform>%n вкладка</numerusform>
+            <numerusform>%n вкладки</numerusform>
+            <numerusform>%n вкладок</numerusform>
+        </translation>
     </message>
 </context>
 <context>
