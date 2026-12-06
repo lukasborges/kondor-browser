@@ -10,10 +10,12 @@ Rectangle {
     required property var targetWindow
 
     property bool collapsed: false
+    property bool showsBottomButtons: true
 
     signal newTabRequested()
     signal tabSearchRequested()
     signal collapseToggleRequested()
+    signal tabChosen()
 
     readonly property alias searchButton: bottomButtons.searchButton
 
@@ -35,6 +37,7 @@ Rectangle {
             Layout.fillWidth: true
             Layout.margins: Kirigami.Units.smallSpacing
             Layout.bottomMargin: 0
+            onTabChosen: sideBar.tabChosen()
         }
 
         SideBarTabList {
@@ -45,14 +48,17 @@ Rectangle {
             Layout.fillHeight: true
             Layout.margins: Kirigami.Units.smallSpacing
             onNewTabRequested: sideBar.newTabRequested()
+            onTabChosen: sideBar.tabChosen()
         }
 
         Kirigami.Separator {
+            visible: sideBar.showsBottomButtons
             Layout.fillWidth: true
         }
 
         SideBarBottomButtons {
             id: bottomButtons
+            visible: sideBar.showsBottomButtons
             tabModel: sideBar.tabModel
             collapsed: sideBar.collapsed
             Layout.fillWidth: !sideBar.collapsed

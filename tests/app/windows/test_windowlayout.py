@@ -49,3 +49,19 @@ def test_new_window_starts_with_the_last_choice(kondor_engine: QQmlEngine) -> No
     second = new_layout(kondor_engine)
     assert second.property("isBookmarksBarShown") is False
     assert second.property("isSideBarCollapsed") == first.property("isSideBarCollapsed")
+
+
+def test_tabs_overview_toggles(kondor_engine: QQmlEngine) -> None:
+    layout = new_layout(kondor_engine)
+    call(layout, "toggleTabsOverview")
+    assert layout.property("isTabsOverviewShown") is True
+    call(layout, "toggleTabsOverview")
+    assert layout.property("isTabsOverviewShown") is False
+
+
+def test_widening_the_window_hides_the_tabs_overview(kondor_engine: QQmlEngine) -> None:
+    layout = new_layout(kondor_engine)
+    layout.setProperty("isNarrow", True)
+    call(layout, "showTabsOverview")
+    layout.setProperty("isNarrow", False)
+    assert layout.property("isTabsOverviewShown") is False

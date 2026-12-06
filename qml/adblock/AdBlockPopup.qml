@@ -12,7 +12,7 @@ ToolbarPopup {
     property int blockedCount: 0
     property bool siteAllowed: false
 
-    width: 340
+    preferredWidth: 340
     padding: Kirigami.Units.largeSpacing
 
     function refresh() {

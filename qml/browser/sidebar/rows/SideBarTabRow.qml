@@ -43,6 +43,7 @@ ItemDelegate {
     onClicked: {
         tabModel.setCurrentIndex(tabIndex)
         list.focusWithPointer()
+        list.tabChosen()
     }
 
     SideBarGroupBracket {

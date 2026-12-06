@@ -7,6 +7,7 @@ ToolButton {
 
     required property TabModel tabs
     required property var browserWindow
+    property bool opensUpward: false
 
     function togglePanel() {
         panel.opened ? panel.close() : panel.open()
@@ -20,11 +21,13 @@ ToolButton {
     ToolTip.text: qsTr("Bookmarks")
     ToolTip.delay: 600
     onClicked: togglePanel()
+    onVisibleChanged: if (!visible) panel.close()
 
     BookmarksPanel {
         id: panel
         objectName: "bookmarksPanel"
         tab: root.tabs.currentTab
         browserWindow: root.browserWindow
+        y: root.opensUpward ? -height : root.height
     }
 }

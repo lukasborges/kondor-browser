@@ -14,7 +14,7 @@ ToolbarPopup {
         return schemeEnd < 0 ? url : url.slice(schemeEnd + 3)
     }
 
-    width: 340
+    preferredWidth: 340
     padding: Kirigami.Units.largeSpacing
 
     contentItem: ColumnLayout {

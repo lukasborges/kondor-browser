@@ -18,6 +18,7 @@ ListView {
     readonly property alias groupDrag: groupDrag
 
     signal newTabRequested()
+    signal tabChosen()
 
     model: stripModel
     cacheBuffer: 100000
@@ -72,6 +73,7 @@ ListView {
     function activateKeyboardRow() {
         useKeyboard()
         tabModel.setCurrentIndex(stripModel.tabIndexAt(currentIndex))
+        tabChosen()
     }
 
     function isOtherTabAbove(row, group, top) {

@@ -11,7 +11,7 @@ ToolbarPopup {
     property Tab tab: null
     property var permissions: []
 
-    width: 360
+    preferredWidth: 360
     padding: Kirigami.Units.largeSpacing
 
     readonly property bool hasSiteSettings: tab !== null && tab.identity.host.length > 0

@@ -38,17 +38,9 @@ ToolBar {
             tabs.currentTab.reload()
     }
 
-    function goHome() {
-        if (!tabs.currentTab)
-            return
-        if (Settings.homePage.trim().length === 0)
-            tabs.currentTab.showNewTabPage()
-        else
-            tabs.currentTab.navigateTo(ProfileManager.resolveAddress(""))
-    }
-
-    readonly property bool isFirstBarUnderTitleBar:
-        root.browserWindow.tabsBelowAddressBar || root.browserWindow.tabsInSideBar
+    readonly property bool isNarrow: root.browserWindow.windowLayout.isNarrow
+    readonly property bool isFirstBarUnderTitleBar: isNarrow
+        || root.browserWindow.tabsBelowAddressBar || root.browserWindow.tabsInSideBar
 
     Kirigami.Theme.colorSet: isFirstBarUnderTitleBar ? Kirigami.Theme.Header : Kirigami.Theme.Window
     Kirigami.Theme.colorGroup: Window.active ? Kirigami.Theme.Active : Kirigami.Theme.Inactive
@@ -71,26 +63,14 @@ ToolBar {
             }
         }
 
-        ToolButton {
-            display: AbstractButton.IconOnly
-            icon.name: "go-previous"
-            enabled: root.tabs.currentTab ? root.tabs.currentTab.canGoBack : false
-            ToolTip.visible: hovered
-            Accessible.name: ToolTip.text
-            ToolTip.text: qsTr("Back")
-            ToolTip.delay: 600
-            onClicked: root.tabs.currentTab.goBack()
+        BackButton {
+            visible: !root.isNarrow
+            tabs: root.tabs
         }
 
-        ToolButton {
-            display: AbstractButton.IconOnly
-            icon.name: "go-next"
-            enabled: root.tabs.currentTab ? root.tabs.currentTab.canGoForward : false
-            ToolTip.visible: hovered
-            Accessible.name: ToolTip.text
-            ToolTip.text: qsTr("Forward")
-            ToolTip.delay: 600
-            onClicked: root.tabs.currentTab.goForward()
+        ForwardButton {
+            visible: !root.isNarrow
+            tabs: root.tabs
         }
 
         ToolButton {
@@ -115,13 +95,13 @@ ToolBar {
         }
 
         ToolButton {
+            visible: !root.isNarrow
             display: AbstractButton.IconOnly
-            icon.name: "go-home"
+            action: root.browserWindow.actions.homeAction
             ToolTip.visible: hovered
             Accessible.name: ToolTip.text
-            ToolTip.text: qsTr("Home")
+            ToolTip.text: text
             ToolTip.delay: 600
-            onClicked: root.goHome()
         }
 
         AddressBar {
@@ -163,12 +143,14 @@ ToolBar {
         }
 
         ExtensionsToolButtons {
+            showsPinned: !root.isNarrow
             tabs: root.tabs
             browserWindow: root.browserWindow
         }
 
         BookmarksToolButton {
             id: bookmarksButton
+            visible: !root.isNarrow
             tabs: root.tabs
             browserWindow: root.browserWindow
         }
@@ -178,22 +160,13 @@ ToolBar {
         }
 
         ProfileButton {
+            hasRoom: !root.isNarrow
             browserWindow: root.browserWindow
         }
 
-        ToolButton {
-            display: AbstractButton.IconOnly
-            icon.name: "application-menu"
-            ToolTip.visible: hovered
-            Accessible.name: ToolTip.text
-            ToolTip.text: qsTr("Menu")
-            ToolTip.delay: 600
-            onClicked: mainMenu.open()
-
-            MainMenu {
-                id: mainMenu
-                browserWindow: root.browserWindow
-            }
+        MainMenuButton {
+            visible: !root.isNarrow
+            browserWindow: root.browserWindow
         }
     }
 }

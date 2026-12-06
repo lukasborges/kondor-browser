@@ -90,3 +90,13 @@ def test_down_skips_separators_and_disabled_items(menu: MainMenuHarness) -> None
         QTest.keyClick(menu.window, Qt.Key.Key_Down)
 
     assert menu.evaluate("mainMenu.itemAt(mainMenu.currentIndex).text") == "Bookmarks"
+
+
+def test_home_row_is_hidden_by_default(menu: MainMenuHarness) -> None:
+    assert "Home" not in menu.rows_of("mainMenu")
+
+
+def test_narrow_window_menu_shows_home_before_bookmarks(menu: MainMenuHarness) -> None:
+    menu.evaluate("mainMenu.showsHome = true")
+    rows = menu.rows_of("mainMenu")
+    assert rows[rows.index("Bookmarks") - 1] == "Home"

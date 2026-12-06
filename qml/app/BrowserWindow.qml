@@ -8,7 +8,7 @@ ApplicationWindow {
     id: window
     width: 1280
     height: 820
-    minimumWidth: 640
+    minimumWidth: Kirigami.Units.gridUnit * 18
     minimumHeight: 480
     visible: true
 
@@ -26,13 +26,15 @@ ApplicationWindow {
     readonly property bool tabsBelowAddressBar: Settings.tabStyle === "below"
     readonly property bool tabsInSideBar: Settings.tabStyle === "vertical"
     property alias windowFullScreen: fullScreenControl.windowFullScreen
-    readonly property WindowLayout windowLayout: WindowLayout {}
+    readonly property WindowLayout windowLayout: WindowLayout {
+        isNarrow: window.width < Kirigami.Units.gridUnit * 30
+    }
     readonly property BrowserActions actions: BrowserActions {
         tabs: window.tabModel
         tabController: tabControl
         dialogs: windowDialogs
         fileDialogs: pageFileDialogs
-        pageArea: pageContent
+        pageArea: body.pageArea
         browserWindow: window
     }
 
@@ -52,6 +54,7 @@ ApplicationWindow {
     function openNewProfile() { windowDialogs.openNewProfile() }
     function openManageProfiles() { windowDialogs.openManageProfiles() }
     function openBookmarkEditor() { headerPane.toolBar.bookmarkEditor.openEditor() }
+    function toggleBookmarksPanel() { (windowLayout.isNarrow ? footer : headerPane.toolBar).toggleBookmarksPanel() }
     function closeTabAt(index) { tabControl.closeTabAt(index) }
     function closeTabFor(tab) { tabControl.closeTabFor(tab) }
     function openTabContextMenu(tab, position) { tabControl.openTabContextMenu(tab, position) }
@@ -104,8 +107,9 @@ ApplicationWindow {
         id: tabSearch
         browserWindow: window
         headerButton: headerPane.tabSearchButton
-        sideBarButton: sideBarPane.tabSearchButton
+        sideBarButton: body.sideBar.tabSearchButton
         tabsInSideBar: window.tabsInSideBar
+        windowLayout: window.windowLayout
     }
 
     BrowserShortcuts {
@@ -115,7 +119,7 @@ ApplicationWindow {
         tabController: tabControl
         dialogs: windowDialogs
         navigationBar: headerPane.toolBar
-        pageArea: pageContent
+        pageArea: body.pageArea
         fullScreen: fullScreenControl
     }
 
@@ -131,30 +135,21 @@ ApplicationWindow {
         onManageBookmarksRequested: window.openBookmarks()
     }
 
-    RowLayout {
+    footer: NarrowToolBar {
+        visible: window.windowLayout.isNarrow && !toolbarVisibility.areHidden && !fullScreenControl.pageFullScreen
+        tabs: window.tabModel
+        browserWindow: window
+    }
+
+    WindowBody {
+        id: body
         anchors.fill: parent
-        spacing: 0
-        LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
-        LayoutMirroring.childrenInherit: true
-
-        WindowSideBar {
-            id: sideBarPane
-            visible: window.tabsInSideBar && !fullScreenControl.pageFullScreen
-            tabModel: window.tabModel
-            targetWindow: window
-            areToolbarsHidden: toolbarVisibility.areHidden
-            isRevealed: toolbarVisibility.isRevealed
-            onNewTabRequested: tabControl.openNewTab(false)
-            onTabSearchRequested: tabSearch.show()
-        }
-
-        PageArea {
-            id: pageContent
-            tabs: window.tabModel
-            browserWindow: window
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-        }
+        tabModel: window.tabModel
+        browserWindow: window
+        toolbarVisibility: toolbarVisibility
+        isPageFullScreen: fullScreenControl.pageFullScreen
+        onNewTabRequested: tabControl.openNewTab(false)
+        onTabSearchRequested: tabSearch.show()
     }
 
     EdgeTrigger {
@@ -174,7 +169,7 @@ ApplicationWindow {
     ToolbarVisibility {
         id: toolbarVisibility
         targetWindow: window
-        panes: [headerPane, sideBarPane]
+        panes: [headerPane, body.sideBar]
         isPointerAtEdge: topEdgeTrigger.isHovered || leftEdgeTrigger.isHovered
         isHiddenByUser: window.windowLayout.areToolbarsHidden
         isWindowFullScreen: fullScreenControl.windowFullScreen

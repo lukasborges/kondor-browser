@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQml
 import org.kde.kirigami as Kirigami
 import Kondor
 
@@ -8,6 +9,7 @@ Menu {
     id: root
 
     required property var browserWindow
+    property bool showsHome: false
 
     readonly property var tab: root.browserWindow.tabModel.currentTab
     readonly property bool zoomEnabled: tab ? !tab.newTabPage && !tab.responsive.isActive : false
@@ -17,9 +19,27 @@ Menu {
         root.browserWindow.windowFullScreen = !root.browserWindow.windowFullScreen
     }
 
+    function indexOfMenu(submenu) {
+        for (let index = 0; index < count; ++index) {
+            if (itemAt(index).subMenu === submenu)
+                return index
+        }
+        return count
+    }
+
     onOpened: currentIndex = -1
 
     MenuKeyNavigation { menu: root }
+
+    Instantiator {
+        model: root.showsHome ? [root.browserWindow.actions.homeAction] : []
+        delegate: MenuItem {
+            required property Action modelData
+            action: modelData
+        }
+        onObjectAdded: function(index, object) { root.insertItem(root.indexOfMenu(bookmarksMenu), object) }
+        onObjectRemoved: function(index, object) { root.removeItem(object) }
+    }
 
     MenuItem { action: root.browserWindow.actions.newTabAction }
     MenuItem { action: root.browserWindow.actions.newPrivateTabAction }
@@ -33,6 +53,7 @@ Menu {
     MenuSeparator {}
 
     BookmarkMenu {
+        id: bookmarksMenu
         title: qsTr("Bookmarks")
         icon.name: "bookmarks"
         showCommands: true

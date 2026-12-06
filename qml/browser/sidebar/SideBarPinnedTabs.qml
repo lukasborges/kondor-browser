@@ -10,6 +10,8 @@ Rectangle {
     required property var targetWindow
     property bool collapsed: false
 
+    signal tabChosen()
+
     readonly property int maximumColumns: 4
     readonly property color tileBackdrop: Qt.tint(Kirigami.Theme.backgroundColor, color)
 
@@ -37,6 +39,7 @@ Rectangle {
                 backdropColor: root.tileBackdrop
                 Layout.fillWidth: !root.collapsed
                 Layout.alignment: Qt.AlignHCenter
+                onClicked: root.tabChosen()
             }
         }
     }

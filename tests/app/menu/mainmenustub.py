@@ -19,8 +19,10 @@ ApplicationWindow {
     function openBookmarks() {}
 
     TabModel { id: tabs }
+    readonly property WindowLayout windowLayout: WindowLayout {}
 
     readonly property QtObject actions: QtObject {
+        readonly property Action homeAction: Action { text: "Home"; icon.name: "go-home" }
         readonly property Action newTabAction: Action {
             text: "New Tab"
             shortcut: "Ctrl+T"

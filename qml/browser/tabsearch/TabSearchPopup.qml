@@ -45,7 +45,7 @@ ToolbarPopup {
     }
 
     popupType: Popup.Item
-    width: Kirigami.Units.gridUnit * 24
+    preferredWidth: Kirigami.Units.gridUnit * 24
     padding: Kirigami.Units.smallSpacing
     x: isBeside ? parent.width : parent.width - width
     y: isBeside ? parent.height - height : parent.height
