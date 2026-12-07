@@ -163,7 +163,7 @@ Rectangle {
             Layout.leftMargin: 2
             Layout.minimumWidth: implicitWidth
             display: AbstractButton.IconOnly
-            icon.name: "tab-new"
+            icon.name: "list-add"
             icon.width: 16
             icon.height: 16
             ToolTip.visible: hovered
