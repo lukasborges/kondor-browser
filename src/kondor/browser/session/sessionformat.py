@@ -37,8 +37,6 @@ def json_array(value: object) -> list[Any]:
 def tab_to_json(tab: SessionTab) -> JsonObject:
     url = NEW_TAB_PAGE_URL if tab.url.isEmpty() else tab.url.toString()
     entry: JsonObject = {"url": url, "title": tab.title}
-    if tab.has_agent_access:
-        entry.update({"agentAccess": True, "agentName": tab.agent_name})
     if tab.group != NO_GROUP:
         entry["group"] = tab.group
     return entry
@@ -64,10 +62,8 @@ def to_json(windows: list[SessionWindow]) -> bytes:
 def tab_from_json(entry: JsonObject) -> SessionTab:
     url_text = json_text(entry.get("url"))
     url = QUrl() if url_text == NEW_TAB_PAGE_URL else QUrl(url_text)
-    has_access = entry.get("agentAccess") is True
-    name = json_text(entry.get("agentName")) if has_access else ""
     position = json_int(entry["group"]) if "group" in entry else NO_GROUP
-    return SessionTab(url, json_text(entry.get("title")), has_access, name, position)
+    return SessionTab(url, json_text(entry.get("title")), position)
 
 
 def group_from_json(entry: JsonObject) -> SessionGroup:

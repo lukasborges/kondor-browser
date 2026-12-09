@@ -2185,25 +2185,6 @@
     </message>
 </context>
 <context>
-    <name>McpCommandRow</name>
-    <message>
-        <source>MCP server command</source>
-        <translation>Comando del server MCP</translation>
-    </message>
-    <message>
-        <source>Copy Command</source>
-        <translation>Copia comando</translation>
-    </message>
-    <message>
-        <source>Copied</source>
-        <translation>Copiato</translation>
-    </message>
-    <message>
-        <source>Command copied</source>
-        <translation>Comando copiato</translation>
-    </message>
-</context>
-<context>
     <name>NavigationToolBar</name>
     <message>
         <source>Stop</source>
@@ -2724,14 +2705,6 @@
         <source>Port:</source>
         <translation>Porta:</translation>
     </message>
-    <message>
-        <source>MCP server:</source>
-        <translation>Server MCP:</translation>
-    </message>
-    <message>
-        <source>Add it to an AI agent, such as Claude Code, as an MCP server.</source>
-        <translation>Aggiungilo a un agente IA, come Claude Code, come server MCP.</translation>
-    </message>
 </context>
 <context>
     <name>ProfileButton</name>
@@ -2907,20 +2880,9 @@
 </context>
 <context>
     <name>RemoteControlButton</name>
-    <message numerus="yes">
-        <source>%n agents are controlling Kondor</source>
-        <translation>
-            <numerusform>%n agente sta controllando Kondor</numerusform>
-            <numerusform>%n agenti stanno controllando Kondor</numerusform>
-        </translation>
-    </message>
     <message>
         <source>An automation tool is controlling Kondor</source>
         <translation>Uno strumento di automazione sta controllando Kondor</translation>
-    </message>
-    <message>
-        <source>%1 is controlling Kondor</source>
-        <translation>%1 sta controllando Kondor</translation>
     </message>
 </context>
 <context>
@@ -2932,14 +2894,6 @@
     <message>
         <source>Connected since %1</source>
         <translation>Connesso dalle %1</translation>
-    </message>
-    <message>
-        <source>Disconnect</source>
-        <translation>Disconnetti</translation>
-    </message>
-    <message>
-        <source>Disconnect %1</source>
-        <translation>Disconnetti %1</translation>
     </message>
 </context>
 <context>
@@ -3814,14 +3768,6 @@
         <translation>Disattiva audio scheda</translation>
     </message>
     <message>
-        <source>Remove Agent Access</source>
-        <translation>Rimuovi accesso dell&apos;agente</translation>
-    </message>
-    <message>
-        <source>Allow Agent Access</source>
-        <translation>Consenti accesso dell&apos;agente</translation>
-    </message>
-    <message>
         <source>Put Tab to Sleep</source>
         <translation>Sospendi scheda</translation>
     </message>
@@ -3950,18 +3896,6 @@
     <message>
         <source>playing sound</source>
         <translation>riproduce audio</translation>
-    </message>
-    <message>
-        <source>%1 is working in this tab</source>
-        <translation>%1 sta lavorando in questa scheda</translation>
-    </message>
-    <message>
-        <source>Opened by %1</source>
-        <translation>Aperta da %1</translation>
-    </message>
-    <message>
-        <source>Agents can use this tab</source>
-        <translation>Gli agenti possono usare questa scheda</translation>
     </message>
     <message>
         <source>Sleeping</source>

@@ -8,16 +8,13 @@ from PySide6.QtCore import (
     QObject,
     Qt,
     Signal,
-    Slot,
 )
-from PySide6.QtNetwork import QLocalSocket
 
 from kondor.app.crash.actionlog import ActionLog
 from kondor.app.remotecontrol.connections.connection import Connection
 
 NAME_ROLE = Qt.ItemDataRole.UserRole + 1
 SINCE_ROLE = NAME_ROLE + 1
-CAN_DISCONNECT_ROLE = NAME_ROLE + 2
 
 
 class ConnectionModel(QAbstractListModel):
@@ -34,7 +31,6 @@ class ConnectionModel(QAbstractListModel):
         return {
             NAME_ROLE: QByteArray(b"name"),
             SINCE_ROLE: QByteArray(b"connectedSince"),
-            CAN_DISCONNECT_ROLE: QByteArray(b"canDisconnect"),
         }
 
     def data(self, index: QModelIndex, role: int = Qt.ItemDataRole.DisplayRole) -> Any:
@@ -44,7 +40,6 @@ class ConnectionModel(QAbstractListModel):
         return {
             NAME_ROLE: connection.name,
             SINCE_ROLE: connection.since,
-            CAN_DISCONNECT_ROLE: connection.is_session(),
         }.get(role)
 
     def size(self) -> int:
@@ -69,22 +64,6 @@ class ConnectionModel(QAbstractListModel):
         self.countChanged.emit()
 
     def find_automation(self) -> Connection | None:
-        return next((item for item in self._connections if not item.is_session()), None)
+        return self._connections[0] if self._connections else None
 
-    def first_name(self) -> str:
-        return self._connections[0].name if self._connections else ""
-
-    def session_ports(self) -> set[int]:
-        return {port for item in self._connections for port in item.ports}
-
-    @Slot(int)
-    def disconnectAt(self, row: int) -> None:
-        socket = self.socket_at(row)
-        if socket is not None:
-            socket.disconnectFromServer()
-
-    def socket_at(self, row: int) -> QLocalSocket | None:
-        return self._connections[row].socket if 0 <= row < len(self._connections) else None
-
-    firstName = Property(str, first_name, notify=countChanged)
     count = Property(int, size, notify=countChanged)

@@ -91,7 +91,7 @@ See what's coming next on the [Roadmap](https://github.com/users/lukasborges/pro
 ### For developers
 - **Developer tools** (F12), docked on any side or in a window, and **view source**
 - **Responsive design mode** previews a page on Chrome's phone and tablet list, with pixel ratio
-- **Remote control** lets AI agents work in marked tabs of their own through a built-in MCP server (off by default)
+- **Remote control** opens the Chrome DevTools protocol to automation tools on this computer (off by default)
 - **Load unpacked extensions** with `--load-extension <dir>` (experimental, needs `--new-instance`); Kondor provides part of `chrome.tabs` and `chrome.windows` to them, and `chrome.debugger` while remote control is on ([details](docs/extensions-compatibility.md#the-chrome-support-layer))
 
 ## Keyboard shortcuts
@@ -178,29 +178,11 @@ unless you allow them. Authors: see [`docs/extensions/api.md`](docs/extensions/a
 
 ## Remote control
 
-AI agents and automation tools can read and control the pages of normal windows, with the agent's
-pointer shown on the page. Agents work only in tabs they open, which are marked, or in tabs you
-hand over with **Allow Agent Access**. Turn it on in **Settings → Privacy → Remote control** and click **Restart Now**,
-or start it once with `kondor --remote-control 9222`.
-
-Kondor has a built-in [MCP](https://modelcontextprotocol.io) server, so any MCP client needs no
-extra tools: add the command shown under **MCP server** in the same settings page. For example,
-with Claude Code:
-
-```bash
-claude mcp add kondor -- flatpak run io.github.lukasborges.Kondor --mcp
-```
-
-Other clients take the same command in their configuration:
-
-```json
-{ "mcpServers": { "kondor": { "command": "kondor", "args": ["--mcp"] } } }
-```
-
-The agent can list, open and navigate tabs, read a page, click, type, scroll and take screenshots.
-If Kondor is closed, the first call starts it. A toolbar icon shows while an agent is connected,
-and its popup can disconnect it. Any tool that speaks the Chrome DevTools protocol also works, for
-example `npx chrome-devtools-mcp@latest --browserUrl http://127.0.0.1:9222`.
+Automation tools can read and control the pages of normal windows through the Chrome DevTools
+protocol. Turn it on in **Settings → Privacy → Remote control** and click **Restart Now**, or start
+it once with `kondor --remote-control 9222`. Then point a tool at it, for example
+`npx chrome-devtools-mcp@latest --browserUrl http://127.0.0.1:9222`. A toolbar icon shows while a
+tool is connected.
 
 Private browsing is unavailable while remote control is on, and only programs on this computer can
 connect.

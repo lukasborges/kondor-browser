@@ -6,7 +6,6 @@ from PySide6.QtWidgets import QApplication
 from kondor.app.commandline.commandline import CommandLine, parse_command_line, resolve_urls
 from kondor.app.crash.crashrecorder import start_crash_recording
 from kondor.app.instance.singleinstance import SingleInstance
-from kondor.app.mcp.server import mcpmain
 from kondor.app.remotecontrol import remotecontrolstartup
 from kondor.app.restart.apprestart import AppRestart
 from kondor.app.restart.launchenvironment import remember_launch_environment
@@ -93,8 +92,6 @@ def select_profile_and_launch(app: QApplication, single_instance: SingleInstance
 
 
 def main() -> int:
-    if "--mcp" in sys.argv[1:]:
-        return mcpmain.run(sys.argv[1:])
     remember_launch_environment()
     install_logging_rules()
     app = start_application()

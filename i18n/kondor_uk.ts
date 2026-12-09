@@ -2199,25 +2199,6 @@
     </message>
 </context>
 <context>
-    <name>McpCommandRow</name>
-    <message>
-        <source>MCP server command</source>
-        <translation>Команда сервера MCP</translation>
-    </message>
-    <message>
-        <source>Copy Command</source>
-        <translation>Копіювати команду</translation>
-    </message>
-    <message>
-        <source>Copied</source>
-        <translation>Скопійовано</translation>
-    </message>
-    <message>
-        <source>Command copied</source>
-        <translation>Команду скопійовано</translation>
-    </message>
-</context>
-<context>
     <name>NavigationToolBar</name>
     <message>
         <source>Stop</source>
@@ -2738,14 +2719,6 @@
         <source>Port:</source>
         <translation>Порт:</translation>
     </message>
-    <message>
-        <source>MCP server:</source>
-        <translation>Сервер MCP:</translation>
-    </message>
-    <message>
-        <source>Add it to an AI agent, such as Claude Code, as an MCP server.</source>
-        <translation>Додайте її до ШІ-агента, наприклад Claude Code, як сервер MCP.</translation>
-    </message>
 </context>
 <context>
     <name>ProfileButton</name>
@@ -2921,21 +2894,9 @@
 </context>
 <context>
     <name>RemoteControlButton</name>
-    <message numerus="yes">
-        <source>%n agents are controlling Kondor</source>
-        <translation>
-            <numerusform>Kondor керує %n агент</numerusform>
-            <numerusform>Kondor керують %n агенти</numerusform>
-            <numerusform>Kondor керують %n агентів</numerusform>
-        </translation>
-    </message>
     <message>
         <source>An automation tool is controlling Kondor</source>
         <translation>Засіб автоматизації керує Kondor</translation>
-    </message>
-    <message>
-        <source>%1 is controlling Kondor</source>
-        <translation>%1 керує Kondor</translation>
     </message>
 </context>
 <context>
@@ -2947,14 +2908,6 @@
     <message>
         <source>Connected since %1</source>
         <translation>Підключено з %1</translation>
-    </message>
-    <message>
-        <source>Disconnect</source>
-        <translation>Від’єднати</translation>
-    </message>
-    <message>
-        <source>Disconnect %1</source>
-        <translation>Від’єднати %1</translation>
     </message>
 </context>
 <context>
@@ -3830,14 +3783,6 @@
         <translation>Вимкнути звук вкладки</translation>
     </message>
     <message>
-        <source>Remove Agent Access</source>
-        <translation>Вилучити доступ агента</translation>
-    </message>
-    <message>
-        <source>Allow Agent Access</source>
-        <translation>Дозволити доступ агента</translation>
-    </message>
-    <message>
         <source>Put Tab to Sleep</source>
         <translation>Перевести вкладку в сплячий режим</translation>
     </message>
@@ -3967,18 +3912,6 @@
     <message>
         <source>playing sound</source>
         <translation>відтворює звук</translation>
-    </message>
-    <message>
-        <source>%1 is working in this tab</source>
-        <translation>%1 працює в цій вкладці</translation>
-    </message>
-    <message>
-        <source>Opened by %1</source>
-        <translation>Відкрито агентом %1</translation>
-    </message>
-    <message>
-        <source>Agents can use this tab</source>
-        <translation>Агенти можуть використовувати цю вкладку</translation>
     </message>
     <message>
         <source>Sleeping</source>

@@ -4,4 +4,4 @@
 import QtQuick
 import "common"
 
-SettingsDialogMock { page: 3; withRemoteControl: true; withMcpCommand: true; withRestartNow: true }
+SettingsDialogMock { page: 3; withRemoteControl: true; withRestartNow: true }

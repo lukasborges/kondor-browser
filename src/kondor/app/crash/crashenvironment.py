@@ -2,15 +2,15 @@ import os
 import platform
 
 from kondor.app.aboutinfo import AboutInfo
-from kondor.app.remotecontrol import mcpcommand
 from kondor.app.remotecontrol.remotecontrol import RemoteControl
+from kondor.app.restart import launchcommand
 
 
 def application_lines() -> list[str]:
     about = AboutInfo.instance()
     remote = "on" if RemoteControl.instance().is_active() else "off"
     return [
-        f"Kondor: {about.application_version()} ({mcpcommand.install_type(os.environ)})",
+        f"Kondor: {about.application_version()} ({launchcommand.install_type(os.environ)})",
         f"Qt: {about.qt_runtime_version()}",
         f"Chromium: {about.chromium_version()}",
         f"Remote control: {remote}",

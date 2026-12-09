@@ -2185,25 +2185,6 @@
     </message>
 </context>
 <context>
-    <name>McpCommandRow</name>
-    <message>
-        <source>MCP server command</source>
-        <translation>Kommando för MCP-servern</translation>
-    </message>
-    <message>
-        <source>Copy Command</source>
-        <translation>Kopiera kommando</translation>
-    </message>
-    <message>
-        <source>Copied</source>
-        <translation>Kopierat</translation>
-    </message>
-    <message>
-        <source>Command copied</source>
-        <translation>Kommandot har kopierats</translation>
-    </message>
-</context>
-<context>
     <name>NavigationToolBar</name>
     <message>
         <source>Stop</source>
@@ -2724,14 +2705,6 @@
         <source>Port:</source>
         <translation>Port:</translation>
     </message>
-    <message>
-        <source>MCP server:</source>
-        <translation>MCP-server:</translation>
-    </message>
-    <message>
-        <source>Add it to an AI agent, such as Claude Code, as an MCP server.</source>
-        <translation>Lägg till det i en AI-agent, till exempel Claude Code, som MCP-server.</translation>
-    </message>
 </context>
 <context>
     <name>ProfileButton</name>
@@ -2907,20 +2880,9 @@
 </context>
 <context>
     <name>RemoteControlButton</name>
-    <message numerus="yes">
-        <source>%n agents are controlling Kondor</source>
-        <translation>
-            <numerusform>%n agent styr Kondor</numerusform>
-            <numerusform>%n agenter styr Kondor</numerusform>
-        </translation>
-    </message>
     <message>
         <source>An automation tool is controlling Kondor</source>
         <translation>Ett automatiseringsverktyg styr Kondor</translation>
-    </message>
-    <message>
-        <source>%1 is controlling Kondor</source>
-        <translation>%1 styr Kondor</translation>
     </message>
 </context>
 <context>
@@ -2932,14 +2894,6 @@
     <message>
         <source>Connected since %1</source>
         <translation>Ansluten sedan %1</translation>
-    </message>
-    <message>
-        <source>Disconnect</source>
-        <translation>Koppla från</translation>
-    </message>
-    <message>
-        <source>Disconnect %1</source>
-        <translation>Koppla från %1</translation>
     </message>
 </context>
 <context>
@@ -3814,14 +3768,6 @@
         <translation>Ljud av för fliken</translation>
     </message>
     <message>
-        <source>Remove Agent Access</source>
-        <translation>Ta bort agentåtkomst</translation>
-    </message>
-    <message>
-        <source>Allow Agent Access</source>
-        <translation>Tillåt agentåtkomst</translation>
-    </message>
-    <message>
         <source>Put Tab to Sleep</source>
         <translation>Försätt fliken i viloläge</translation>
     </message>
@@ -3950,18 +3896,6 @@
     <message>
         <source>playing sound</source>
         <translation>spelar upp ljud</translation>
-    </message>
-    <message>
-        <source>%1 is working in this tab</source>
-        <translation>%1 arbetar i den här fliken</translation>
-    </message>
-    <message>
-        <source>Opened by %1</source>
-        <translation>Öppnad av %1</translation>
-    </message>
-    <message>
-        <source>Agents can use this tab</source>
-        <translation>Agenter kan använda den här fliken</translation>
     </message>
     <message>
         <source>Sleeping</source>

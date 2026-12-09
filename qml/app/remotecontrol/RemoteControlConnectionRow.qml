@@ -7,10 +7,8 @@ import Kondor
 RowLayout {
     id: root
 
-    required property int index
     required property string name
     required property date connectedSince
-    required property bool canDisconnect
 
     readonly property string displayName: name === "" ? qsTr("Automation tool") : name
 
@@ -39,16 +37,5 @@ RowLayout {
             Layout.fillWidth: true
             elide: Text.ElideRight
         }
-    }
-
-    ToolButton {
-        visible: root.canDisconnect
-        display: AbstractButton.IconOnly
-        icon.name: "network-disconnect"
-        ToolTip.visible: hovered
-        ToolTip.text: qsTr("Disconnect")
-        ToolTip.delay: 600
-        Accessible.name: qsTr("Disconnect %1").arg(root.displayName)
-        onClicked: RemoteControl.connections.disconnectAt(root.index)
     }
 }

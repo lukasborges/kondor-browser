@@ -2171,25 +2171,6 @@
     </message>
 </context>
 <context>
-    <name>McpCommandRow</name>
-    <message>
-        <source>MCP server command</source>
-        <translation>MCP 서버 명령</translation>
-    </message>
-    <message>
-        <source>Copy Command</source>
-        <translation>명령 복사</translation>
-    </message>
-    <message>
-        <source>Copied</source>
-        <translation>복사됨</translation>
-    </message>
-    <message>
-        <source>Command copied</source>
-        <translation>명령을 복사함</translation>
-    </message>
-</context>
-<context>
     <name>NavigationToolBar</name>
     <message>
         <source>Stop</source>
@@ -2710,14 +2691,6 @@
         <source>Port:</source>
         <translation>포트:</translation>
     </message>
-    <message>
-        <source>MCP server:</source>
-        <translation>MCP 서버:</translation>
-    </message>
-    <message>
-        <source>Add it to an AI agent, such as Claude Code, as an MCP server.</source>
-        <translation>Claude Code와 같은 AI 에이전트에 MCP 서버로 추가하세요.</translation>
-    </message>
 </context>
 <context>
     <name>ProfileButton</name>
@@ -2893,19 +2866,9 @@
 </context>
 <context>
     <name>RemoteControlButton</name>
-    <message numerus="yes">
-        <source>%n agents are controlling Kondor</source>
-        <translation>
-            <numerusform>에이전트 %n개가 Kondor를 제어하고 있습니다</numerusform>
-        </translation>
-    </message>
     <message>
         <source>An automation tool is controlling Kondor</source>
         <translation>자동화 도구가 Kondor를 제어하고 있습니다</translation>
-    </message>
-    <message>
-        <source>%1 is controlling Kondor</source>
-        <translation>%1이(가) Kondor를 제어하고 있습니다</translation>
     </message>
 </context>
 <context>
@@ -2917,14 +2880,6 @@
     <message>
         <source>Connected since %1</source>
         <translation>%1부터 연결됨</translation>
-    </message>
-    <message>
-        <source>Disconnect</source>
-        <translation>연결 끊기</translation>
-    </message>
-    <message>
-        <source>Disconnect %1</source>
-        <translation>%1 연결 끊기</translation>
     </message>
 </context>
 <context>
@@ -3798,14 +3753,6 @@
         <translation>탭 음소거</translation>
     </message>
     <message>
-        <source>Remove Agent Access</source>
-        <translation>에이전트 접근 제거</translation>
-    </message>
-    <message>
-        <source>Allow Agent Access</source>
-        <translation>에이전트 접근 허용</translation>
-    </message>
-    <message>
         <source>Put Tab to Sleep</source>
         <translation>탭을 절전 상태로 전환</translation>
     </message>
@@ -3933,18 +3880,6 @@
     <message>
         <source>playing sound</source>
         <translation>소리 재생 중</translation>
-    </message>
-    <message>
-        <source>%1 is working in this tab</source>
-        <translation>%1이(가) 이 탭에서 작업 중입니다</translation>
-    </message>
-    <message>
-        <source>Opened by %1</source>
-        <translation>%1이(가) 엶</translation>
-    </message>
-    <message>
-        <source>Agents can use this tab</source>
-        <translation>에이전트가 이 탭을 사용할 수 있습니다</translation>
     </message>
     <message>
         <source>Sleeping</source>

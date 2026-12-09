@@ -2185,25 +2185,6 @@
     </message>
 </context>
 <context>
-    <name>McpCommandRow</name>
-    <message>
-        <source>MCP server command</source>
-        <translation>Opdracht van de MCP-server</translation>
-    </message>
-    <message>
-        <source>Copy Command</source>
-        <translation>Opdracht kopiëren</translation>
-    </message>
-    <message>
-        <source>Copied</source>
-        <translation>Gekopieerd</translation>
-    </message>
-    <message>
-        <source>Command copied</source>
-        <translation>Opdracht gekopieerd</translation>
-    </message>
-</context>
-<context>
     <name>NavigationToolBar</name>
     <message>
         <source>Stop</source>
@@ -2724,14 +2705,6 @@
         <source>Port:</source>
         <translation>Poort:</translation>
     </message>
-    <message>
-        <source>MCP server:</source>
-        <translation>MCP-server:</translation>
-    </message>
-    <message>
-        <source>Add it to an AI agent, such as Claude Code, as an MCP server.</source>
-        <translation>Voeg hem toe aan een AI-agent, zoals Claude Code, als MCP-server.</translation>
-    </message>
 </context>
 <context>
     <name>ProfileButton</name>
@@ -2907,20 +2880,9 @@
 </context>
 <context>
     <name>RemoteControlButton</name>
-    <message numerus="yes">
-        <source>%n agents are controlling Kondor</source>
-        <translation>
-            <numerusform>%n agent bestuurt Kondor</numerusform>
-            <numerusform>%n agenten besturen Kondor</numerusform>
-        </translation>
-    </message>
     <message>
         <source>An automation tool is controlling Kondor</source>
         <translation>Een automatiseringstool bestuurt Kondor</translation>
-    </message>
-    <message>
-        <source>%1 is controlling Kondor</source>
-        <translation>%1 bestuurt Kondor</translation>
     </message>
 </context>
 <context>
@@ -2932,14 +2894,6 @@
     <message>
         <source>Connected since %1</source>
         <translation>Verbonden sinds %1</translation>
-    </message>
-    <message>
-        <source>Disconnect</source>
-        <translation>Verbinding verbreken</translation>
-    </message>
-    <message>
-        <source>Disconnect %1</source>
-        <translation>Verbinding met %1 verbreken</translation>
     </message>
 </context>
 <context>
@@ -3814,14 +3768,6 @@
         <translation>Tabblad dempen</translation>
     </message>
     <message>
-        <source>Remove Agent Access</source>
-        <translation>Agenttoegang verwijderen</translation>
-    </message>
-    <message>
-        <source>Allow Agent Access</source>
-        <translation>Agenttoegang toestaan</translation>
-    </message>
-    <message>
         <source>Put Tab to Sleep</source>
         <translation>Tabblad in slaapstand zetten</translation>
     </message>
@@ -3950,18 +3896,6 @@
     <message>
         <source>playing sound</source>
         <translation>speelt geluid af</translation>
-    </message>
-    <message>
-        <source>%1 is working in this tab</source>
-        <translation>%1 werkt in dit tabblad</translation>
-    </message>
-    <message>
-        <source>Opened by %1</source>
-        <translation>Geopend door %1</translation>
-    </message>
-    <message>
-        <source>Agents can use this tab</source>
-        <translation>Agents kunnen dit tabblad gebruiken</translation>
     </message>
     <message>
         <source>Sleeping</source>

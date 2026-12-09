@@ -5,7 +5,7 @@ from kondor.app.restart import launchenvironment, restartlaunch
 
 
 def test_restart_words_end_with_restore_session_flag(monkeypatch):
-    monkeypatch.setattr(restartlaunch.mcpcommand, "launch_words", lambda env: ["kondor"])
+    monkeypatch.setattr(restartlaunch.launchcommand, "launch_words", lambda env: ["kondor"])
     assert restartlaunch.restart_words({}) == ["kondor", "--restore-session"]
 
 

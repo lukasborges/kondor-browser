@@ -2185,25 +2185,6 @@
     </message>
 </context>
 <context>
-    <name>McpCommandRow</name>
-    <message>
-        <source>MCP server command</source>
-        <translation>Commande du serveur MCP</translation>
-    </message>
-    <message>
-        <source>Copy Command</source>
-        <translation>Copier la commande</translation>
-    </message>
-    <message>
-        <source>Copied</source>
-        <translation>Copié</translation>
-    </message>
-    <message>
-        <source>Command copied</source>
-        <translation>Commande copiée</translation>
-    </message>
-</context>
-<context>
     <name>NavigationToolBar</name>
     <message>
         <source>Stop</source>
@@ -2724,14 +2705,6 @@
         <source>Port:</source>
         <translation>Port :</translation>
     </message>
-    <message>
-        <source>MCP server:</source>
-        <translation>Serveur MCP :</translation>
-    </message>
-    <message>
-        <source>Add it to an AI agent, such as Claude Code, as an MCP server.</source>
-        <translation>Ajoutez-la à un agent d&apos;IA, comme Claude Code, en tant que serveur MCP.</translation>
-    </message>
 </context>
 <context>
     <name>ProfileButton</name>
@@ -2907,20 +2880,9 @@
 </context>
 <context>
     <name>RemoteControlButton</name>
-    <message numerus="yes">
-        <source>%n agents are controlling Kondor</source>
-        <translation>
-            <numerusform>%n agent contrôle Kondor</numerusform>
-            <numerusform>%n agents contrôlent Kondor</numerusform>
-        </translation>
-    </message>
     <message>
         <source>An automation tool is controlling Kondor</source>
         <translation>Un outil d&apos;automatisation contrôle Kondor</translation>
-    </message>
-    <message>
-        <source>%1 is controlling Kondor</source>
-        <translation>%1 contrôle Kondor</translation>
     </message>
 </context>
 <context>
@@ -2932,14 +2894,6 @@
     <message>
         <source>Connected since %1</source>
         <translation>Connecté depuis %1</translation>
-    </message>
-    <message>
-        <source>Disconnect</source>
-        <translation>Déconnecter</translation>
-    </message>
-    <message>
-        <source>Disconnect %1</source>
-        <translation>Déconnecter %1</translation>
     </message>
 </context>
 <context>
@@ -3814,14 +3768,6 @@
         <translation>Couper le son de l’onglet</translation>
     </message>
     <message>
-        <source>Remove Agent Access</source>
-        <translation>Retirer l&apos;accès de l&apos;agent</translation>
-    </message>
-    <message>
-        <source>Allow Agent Access</source>
-        <translation>Autoriser l&apos;accès de l&apos;agent</translation>
-    </message>
-    <message>
         <source>Put Tab to Sleep</source>
         <translation>Mettre l’onglet en veille</translation>
     </message>
@@ -3950,18 +3896,6 @@
     <message>
         <source>playing sound</source>
         <translation>lecture du son</translation>
-    </message>
-    <message>
-        <source>%1 is working in this tab</source>
-        <translation>%1 travaille dans cet onglet</translation>
-    </message>
-    <message>
-        <source>Opened by %1</source>
-        <translation>Ouvert par %1</translation>
-    </message>
-    <message>
-        <source>Agents can use this tab</source>
-        <translation>Les agents peuvent utiliser cet onglet</translation>
     </message>
     <message>
         <source>Sleeping</source>

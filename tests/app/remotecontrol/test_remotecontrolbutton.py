@@ -23,7 +23,7 @@ Item {
 
 
 def tooltip_of(button: QObject) -> object:
-    expression = QQmlExpression(qmlContext(button), button, "describeConnections()")
+    expression = QQmlExpression(qmlContext(button), button, "ToolTip.text")
     return expression.evaluate()[0]
 
 
@@ -50,36 +50,19 @@ def test_is_hidden_while_nothing_is_connected(button: QObject) -> None:
     assert button.property("visible") is False
 
 
-def test_appears_with_the_agent_name_while_it_is_connected(
-    button: QObject, connections: ConnectionModel
-) -> None:
-    connections.add(Connection("Claude Code"))
-
-    assert button.property("visible") is True
-    assert tooltip_of(button) == "Claude Code is controlling Kondor"
-
-
-def test_names_an_automation_tool_without_a_name(
+def test_appears_while_an_automation_tool_is_connected(
     button: QObject, connections: ConnectionModel
 ) -> None:
     connections.add(Connection(""))
 
+    assert button.property("visible") is True
     assert tooltip_of(button) == "An automation tool is controlling Kondor"
-
-
-def test_counts_agents_when_several_are_connected(
-    button: QObject, connections: ConnectionModel
-) -> None:
-    connections.add(Connection("Claude Code"))
-    connections.add(Connection("opencode"))
-
-    assert tooltip_of(button) == "2 agents are controlling Kondor"
 
 
 def test_hides_again_when_the_last_connection_goes_away(
     button: QObject, connections: ConnectionModel
 ) -> None:
-    connections.add(Connection("Claude Code"))
+    connections.add(Connection(""))
     connections.remove(connections._connections[0])
 
     assert button.property("visible") is False

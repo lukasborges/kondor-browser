@@ -132,10 +132,10 @@ def test_a_tab_with_a_debugger_attached_stays_rendered(
 ) -> None:
     debugged = open_page(model, qtbot, "debugged")
     open_page(model, qtbot, "front")
-    debugged.agent.set_debugger_attached(True)
+    debugged.devTools.set_debugger_attached(True)
 
     qtbot.waitUntil(lambda: visible_titles(scene) == "debugged,front")
-    debugged.agent.set_debugger_attached(False)
+    debugged.devTools.set_debugger_attached(False)
     qtbot.waitUntil(lambda: visible_titles(scene) == "front")
 
 

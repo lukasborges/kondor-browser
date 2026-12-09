@@ -124,7 +124,6 @@ WebEngineView {
     }
 
     function openRequestedWindow(request) {
-        root.tab.agent.passOnTo(request)
         OpenerViews.noteOpener(request, root)
         if (opensInWindow(request))
             return WindowManager.newWindowForRequest(root.tab.profile, request)
@@ -187,7 +186,7 @@ WebEngineView {
 
     PageActionLog { tab: root.tab; webView: root }
 
-    PageAgent { tab: root.tab; webView: root }
+    PageDevToolsTarget { tab: root.tab; webView: root }
 
     PageChromeFrames { tab: root.tab; webView: root }
 }

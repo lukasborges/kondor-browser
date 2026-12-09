@@ -40,7 +40,7 @@ def debug_target(tab_id: int) -> DebugTarget:
     remote_control = RemoteControl.instance()
     if not remote_control.is_active():
         raise ChromeError(REMOTE_CONTROL_NEEDED)
-    target_id = str(find_tab(tab_id).tab.agent.targetId)
+    target_id = str(find_tab(tab_id).tab.devTools.targetId)
     if not target_id:
         raise ChromeError(f"Cannot attach to the tab with id: {tab_id}.")
     return DebugTarget(tab_id, target_id, remote_control.port_number())
@@ -57,7 +57,7 @@ def target_info(placed: PlacedTab, attached: bool) -> dict[str, Any]:
     tab = placed.tab
     return {
         "type": "page",
-        "id": str(tab.agent.targetId),
+        "id": str(tab.devTools.targetId),
         "tabId": TAB_IDS.id_of(tab),
         "url": tab.url.toString(),
         "title": tab.title,
@@ -67,7 +67,7 @@ def target_info(placed: PlacedTab, attached: bool) -> dict[str, Any]:
 
 def show_to_debugger(tab_id: int, attached: bool) -> None:
     with suppress(ChromeError):
-        find_tab(tab_id).tab.agent.set_debugger_attached(attached)
+        find_tab(tab_id).tab.devTools.set_debugger_attached(attached)
 
 
 class ChromeDebugger(QObject):

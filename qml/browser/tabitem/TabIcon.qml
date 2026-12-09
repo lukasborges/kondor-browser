@@ -51,9 +51,9 @@ Item {
 
     Rectangle {
         readonly property real ringWidth: 1.5
-        readonly property real dotSize: info.isAgentTab ? 8 : 10
+        readonly property real dotSize: 10
 
-        visible: root.showsEmblem && (info.isAgentTab || info.hasSoundState)
+        visible: root.showsEmblem && info.hasSoundState
         width: dotSize + ringWidth * 2
         height: width
         radius: width / 2
@@ -66,13 +66,12 @@ Item {
             width: parent.dotSize
             height: width
             radius: width / 2
-            color: info.isAgentTab ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.backgroundColor
-            border.width: info.isAgentTab ? 0 : 1
+            color: Kirigami.Theme.backgroundColor
+            border.width: 1
             border.color: Kirigami.Theme.disabledTextColor
 
             Kirigami.Icon {
                 anchors.centerIn: parent
-                visible: !info.isAgentTab
                 width: 7
                 height: 7
                 source: info.isMuted ? "audio-volume-muted-symbolic" : "audio-volume-high-symbolic"

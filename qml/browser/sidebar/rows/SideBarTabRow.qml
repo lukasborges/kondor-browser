@@ -57,10 +57,6 @@ ItemDelegate {
         tab: row.tab
     }
 
-    ToolTip.visible: hovered && info.isAgentTab
-    ToolTip.text: info.agentDescription
-    ToolTip.delay: Kirigami.Units.toolTipDelay
-
     contentItem: RowLayout {
         spacing: Kirigami.Units.largeSpacing
 
@@ -69,10 +65,6 @@ ItemDelegate {
             Layout.preferredWidth: 16
             Layout.preferredHeight: 16
             Layout.alignment: Qt.AlignHCenter
-        }
-
-        AgentTabIcon {
-            visible: info.isAgentTab
         }
 
         Label {

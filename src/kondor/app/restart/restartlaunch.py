@@ -2,14 +2,14 @@ from collections.abc import Mapping
 
 from PySide6.QtCore import QProcess, QProcessEnvironment, qWarning
 
-from kondor.app.remotecontrol import mcpcommand
+from kondor.app.restart import launchcommand
 from kondor.app.restart.launchenvironment import launch_environment
 
 RESTORE_SESSION_FLAG = "--restore-session"
 
 
 def restart_words(environment: Mapping[str, str]) -> list[str]:
-    return [*mcpcommand.launch_words(environment), RESTORE_SESSION_FLAG]
+    return [*launchcommand.launch_words(environment), RESTORE_SESSION_FLAG]
 
 
 def process_environment(environment: Mapping[str, str]) -> QProcessEnvironment:

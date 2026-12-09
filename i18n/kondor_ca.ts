@@ -2185,25 +2185,6 @@
     </message>
 </context>
 <context>
-    <name>McpCommandRow</name>
-    <message>
-        <source>MCP server command</source>
-        <translation>Ordre del servidor MCP</translation>
-    </message>
-    <message>
-        <source>Copy Command</source>
-        <translation>Copia l&apos;ordre</translation>
-    </message>
-    <message>
-        <source>Copied</source>
-        <translation>S&apos;ha copiat</translation>
-    </message>
-    <message>
-        <source>Command copied</source>
-        <translation>S&apos;ha copiat l&apos;ordre</translation>
-    </message>
-</context>
-<context>
     <name>NavigationToolBar</name>
     <message>
         <source>Stop</source>
@@ -2724,14 +2705,6 @@
         <source>Port:</source>
         <translation>Port:</translation>
     </message>
-    <message>
-        <source>MCP server:</source>
-        <translation>Servidor MCP:</translation>
-    </message>
-    <message>
-        <source>Add it to an AI agent, such as Claude Code, as an MCP server.</source>
-        <translation>Afegiu-la a un agent d&apos;IA, com ara Claude Code, com a servidor MCP.</translation>
-    </message>
 </context>
 <context>
     <name>ProfileButton</name>
@@ -2907,20 +2880,9 @@
 </context>
 <context>
     <name>RemoteControlButton</name>
-    <message numerus="yes">
-        <source>%n agents are controlling Kondor</source>
-        <translation>
-            <numerusform>%n agent està controlant el Kondor</numerusform>
-            <numerusform>%n agents estan controlant el Kondor</numerusform>
-        </translation>
-    </message>
     <message>
         <source>An automation tool is controlling Kondor</source>
         <translation>Una eina d&apos;automatització està controlant el Kondor</translation>
-    </message>
-    <message>
-        <source>%1 is controlling Kondor</source>
-        <translation>%1 està controlant el Kondor</translation>
     </message>
 </context>
 <context>
@@ -2932,14 +2894,6 @@
     <message>
         <source>Connected since %1</source>
         <translation>Connectat des de les %1</translation>
-    </message>
-    <message>
-        <source>Disconnect</source>
-        <translation>Desconnecta</translation>
-    </message>
-    <message>
-        <source>Disconnect %1</source>
-        <translation>Desconnecta %1</translation>
     </message>
 </context>
 <context>
@@ -3814,14 +3768,6 @@
         <translation>Silencia la pestanya</translation>
     </message>
     <message>
-        <source>Remove Agent Access</source>
-        <translation>Elimina l&apos;accés de l&apos;agent</translation>
-    </message>
-    <message>
-        <source>Allow Agent Access</source>
-        <translation>Permet l&apos;accés de l&apos;agent</translation>
-    </message>
-    <message>
         <source>Put Tab to Sleep</source>
         <translation>Posa la pestanya en repòs</translation>
     </message>
@@ -3950,18 +3896,6 @@
     <message>
         <source>playing sound</source>
         <translation>reproduint so</translation>
-    </message>
-    <message>
-        <source>%1 is working in this tab</source>
-        <translation>%1 està treballant en aquesta pestanya</translation>
-    </message>
-    <message>
-        <source>Opened by %1</source>
-        <translation>Oberta per %1</translation>
-    </message>
-    <message>
-        <source>Agents can use this tab</source>
-        <translation>Els agents poden usar aquesta pestanya</translation>
     </message>
     <message>
         <source>Sleeping</source>

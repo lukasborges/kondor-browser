@@ -2171,25 +2171,6 @@
     </message>
 </context>
 <context>
-    <name>McpCommandRow</name>
-    <message>
-        <source>MCP server command</source>
-        <translation>MCP サーバーのコマンド</translation>
-    </message>
-    <message>
-        <source>Copy Command</source>
-        <translation>コマンドをコピー</translation>
-    </message>
-    <message>
-        <source>Copied</source>
-        <translation>コピーしました</translation>
-    </message>
-    <message>
-        <source>Command copied</source>
-        <translation>コマンドをコピーしました</translation>
-    </message>
-</context>
-<context>
     <name>NavigationToolBar</name>
     <message>
         <source>Stop</source>
@@ -2710,14 +2691,6 @@
         <source>Port:</source>
         <translation>ポート:</translation>
     </message>
-    <message>
-        <source>MCP server:</source>
-        <translation>MCP サーバー:</translation>
-    </message>
-    <message>
-        <source>Add it to an AI agent, such as Claude Code, as an MCP server.</source>
-        <translation>Claude Code などの AI エージェントに MCP サーバーとして追加してください。</translation>
-    </message>
 </context>
 <context>
     <name>ProfileButton</name>
@@ -2893,19 +2866,9 @@
 </context>
 <context>
     <name>RemoteControlButton</name>
-    <message numerus="yes">
-        <source>%n agents are controlling Kondor</source>
-        <translation>
-            <numerusform>%n 個のエージェントが Kondor を操作しています</numerusform>
-        </translation>
-    </message>
     <message>
         <source>An automation tool is controlling Kondor</source>
         <translation>自動化ツールが Kondor を操作しています</translation>
-    </message>
-    <message>
-        <source>%1 is controlling Kondor</source>
-        <translation>%1 が Kondor を操作しています</translation>
     </message>
 </context>
 <context>
@@ -2917,14 +2880,6 @@
     <message>
         <source>Connected since %1</source>
         <translation>%1 から接続中</translation>
-    </message>
-    <message>
-        <source>Disconnect</source>
-        <translation>切断</translation>
-    </message>
-    <message>
-        <source>Disconnect %1</source>
-        <translation>%1 を切断</translation>
     </message>
 </context>
 <context>
@@ -3798,14 +3753,6 @@
         <translation>タブをミュート</translation>
     </message>
     <message>
-        <source>Remove Agent Access</source>
-        <translation>エージェントのアクセスを削除</translation>
-    </message>
-    <message>
-        <source>Allow Agent Access</source>
-        <translation>エージェントのアクセスを許可</translation>
-    </message>
-    <message>
         <source>Put Tab to Sleep</source>
         <translation>タブをスリープさせる</translation>
     </message>
@@ -3933,18 +3880,6 @@
     <message>
         <source>playing sound</source>
         <translation>音声を再生中</translation>
-    </message>
-    <message>
-        <source>%1 is working in this tab</source>
-        <translation>%1 がこのタブで作業中です</translation>
-    </message>
-    <message>
-        <source>Opened by %1</source>
-        <translation>%1 が開きました</translation>
-    </message>
-    <message>
-        <source>Agents can use this tab</source>
-        <translation>エージェントがこのタブを使用できます</translation>
     </message>
     <message>
         <source>Sleeping</source>

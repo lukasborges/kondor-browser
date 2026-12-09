@@ -81,14 +81,11 @@ Tips when editing:
 | #375 Pop-up blocker | `375-popup-blocked.qml`, `375b-popup-allowed-site-info.qml` |
 | #376 Browser identity per site | `376-site-browser-identity.qml`, `376b-custom-browser-identity.qml` |
 | #384 Hide the toolbars | `384-toolbars-hidden.qml`, `384b-toolbars-revealed.qml`, `384c-hide-toolbars-menu.qml` (`withHideToolbars` in `common/MainMenuMock.qml`), `384d-toolbars-hidden-hint.qml` |
-| #385 Agent pointer | `385-agent-pointer.qml` |
-| #398 Built-in MCP server | `398-mcp-agent-connected.qml`, `398b-settings-mcp-command.qml` (in `common/SettingsDialogMock.qml`, `withMcpCommand`) |
 | #403 Crash reports | `403-crash-report-bar.qml` |
 | #407 Tab search | `407-tab-search.qml` (in `common/TabStyleFrame.qml`, `withTabSearch`) |
 | #408 Tab groups | `408-tab-groups.qml`, `408b-tab-group-edit.qml`, `408c-tab-groups-vertical.qml` (groups in `common/TabStyleFrame.qml`) |
 | #409 HTTPS-only mode | `409-https-only-warning.qml`, `409b-settings-https-only.qml` (in `common/SettingsDialogMock.qml`, `withHttpsOnly`) |
 | #410 Page capture | `410-take-screenshot.qml`, `410b-screenshot-context-menu.qml` |
-| #417 Agent tabs and pointer from kondor --mcp | `417-agent-tab.qml` (in `common/TabStyleFrame.qml`, `agent`), `417b-agent-tab-menu.qml`, `417c-allow-agent-access.qml` |
 | #419 Restart Now | `419-restart-now.qml` (in `common/SettingsDialogMock.qml`, `withRestartNow`) |
 | #430 Responsive design mode | `430-responsive-mode.qml` |
 | #439 Responsive mode: Chrome devices and density | `430b-responsive-devices.qml` |

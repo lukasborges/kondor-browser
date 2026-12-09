@@ -1,8 +1,6 @@
 from PySide6.QtCore import Property, QObject, QUrl, Signal, Slot
 from PySide6.QtWebEngineQuick import QQuickWebEngineProfile
 
-from kondor.browser.agent.agenttabs import AgentTabs
-from kondor.browser.agent.tabagent import TabAgent
 from kondor.browser.devtools.tabdevtools import TabDevTools
 from kondor.browser.responsive.tabresponsive import TabResponsive
 from kondor.browser.tabs.assignandnotify import assign_and_notify
@@ -51,7 +49,6 @@ class Tab(TabViewState):
         self._is_private = profile is not None and profile.isOffTheRecord()
         self._init_page_state()
         self._create_feature_groups(profile)
-        self._create_agent_group()
 
     def _init_page_state(self) -> None:
         self._url = QUrl()
@@ -82,10 +79,6 @@ class Tab(TabViewState):
         self._responsive.reloadRequested.connect(self.reload)
         self._dev_tools = TabDevTools(self)
 
-    def _create_agent_group(self) -> None:
-        self._agent = TabAgent(self._is_private, self)
-        AgentTabs.instance().watch(self._agent)
-
     url = Property(QUrl, lambda self: self._url, notify=urlChanged)
     newTabPage = Property(bool, lambda self: self._new_tab_page, notify=newTabPageChanged)
     profile = Property(QObject, lambda self: self._profile, constant=True)
@@ -102,7 +95,6 @@ class Tab(TabViewState):
     identity = Property(TabIdentity, lambda self: self._identity, constant=True)
     responsive = Property(TabResponsive, lambda self: self._responsive, constant=True)
     devTools = Property(TabDevTools, lambda self: self._dev_tools, constant=True)
-    agent = Property(TabAgent, lambda self: self._agent, constant=True)
     sleep = Property(TabSleep, lambda self: self._sleep, constant=True)
     extensionItems = Property(TabExtensionItems, lambda self: self._extension_items, constant=True)
 
@@ -145,7 +137,6 @@ class Tab(TabViewState):
         if request is None:
             return
         self._pending_request = request
-        self._agent.inherit_for(request)
         self._set_new_tab_page(False)
 
     @Slot(bool)

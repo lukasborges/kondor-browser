@@ -2171,25 +2171,6 @@
     </message>
 </context>
 <context>
-    <name>McpCommandRow</name>
-    <message>
-        <source>MCP server command</source>
-        <translation>MCP 伺服器指令</translation>
-    </message>
-    <message>
-        <source>Copy Command</source>
-        <translation>複製指令</translation>
-    </message>
-    <message>
-        <source>Copied</source>
-        <translation>已複製</translation>
-    </message>
-    <message>
-        <source>Command copied</source>
-        <translation>指令已複製</translation>
-    </message>
-</context>
-<context>
     <name>NavigationToolBar</name>
     <message>
         <source>Stop</source>
@@ -2710,14 +2691,6 @@
         <source>Port:</source>
         <translation>連接埠:</translation>
     </message>
-    <message>
-        <source>MCP server:</source>
-        <translation>MCP 伺服器：</translation>
-    </message>
-    <message>
-        <source>Add it to an AI agent, such as Claude Code, as an MCP server.</source>
-        <translation>請將它作為 MCP 伺服器新增至 AI 代理程式（例如 Claude Code）。</translation>
-    </message>
 </context>
 <context>
     <name>ProfileButton</name>
@@ -2893,19 +2866,9 @@
 </context>
 <context>
     <name>RemoteControlButton</name>
-    <message numerus="yes">
-        <source>%n agents are controlling Kondor</source>
-        <translation>
-            <numerusform>%n 個代理程式正在控制 Kondor</numerusform>
-        </translation>
-    </message>
     <message>
         <source>An automation tool is controlling Kondor</source>
         <translation>自動化工具正在控制 Kondor</translation>
-    </message>
-    <message>
-        <source>%1 is controlling Kondor</source>
-        <translation>%1 正在控制 Kondor</translation>
     </message>
 </context>
 <context>
@@ -2917,14 +2880,6 @@
     <message>
         <source>Connected since %1</source>
         <translation>自 %1 起已連線</translation>
-    </message>
-    <message>
-        <source>Disconnect</source>
-        <translation>中斷連線</translation>
-    </message>
-    <message>
-        <source>Disconnect %1</source>
-        <translation>中斷 %1 的連線</translation>
     </message>
 </context>
 <context>
@@ -3798,14 +3753,6 @@
         <translation>將分頁靜音</translation>
     </message>
     <message>
-        <source>Remove Agent Access</source>
-        <translation>移除代理程式存取權</translation>
-    </message>
-    <message>
-        <source>Allow Agent Access</source>
-        <translation>允許代理程式存取</translation>
-    </message>
-    <message>
         <source>Put Tab to Sleep</source>
         <translation>讓分頁進入休眠</translation>
     </message>
@@ -3933,18 +3880,6 @@
     <message>
         <source>playing sound</source>
         <translation>正在播放聲音</translation>
-    </message>
-    <message>
-        <source>%1 is working in this tab</source>
-        <translation>%1 正在此分頁中作業</translation>
-    </message>
-    <message>
-        <source>Opened by %1</source>
-        <translation>由 %1 開啟</translation>
-    </message>
-    <message>
-        <source>Agents can use this tab</source>
-        <translation>代理程式可以使用此分頁</translation>
     </message>
     <message>
         <source>Sleeping</source>

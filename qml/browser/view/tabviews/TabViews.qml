@@ -26,7 +26,7 @@ Item {
             property bool sized: false
 
             anchors.fill: parent
-            visible: current || !sized || tab.agent.debuggerAttached
+            visible: current || !sized || tab.devTools.debuggerAttached
             opacity: current ? 1 : 0
             enabled: current
             z: current ? 0 : -1

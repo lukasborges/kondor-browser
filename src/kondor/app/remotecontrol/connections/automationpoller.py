@@ -36,7 +36,7 @@ class AutomationPoller(QObject):
         self._timer.start()
 
     def poll(self) -> None:
-        current = proctcp.remote_ports(self._table(), self._port) - self._model.session_ports()
+        current = proctcp.remote_ports(self._table(), self._port)
         self.show_automation(bool(self._stable.update(current)))
 
     def show_automation(self, is_present: bool) -> None:

@@ -2171,25 +2171,6 @@
     </message>
 </context>
 <context>
-    <name>McpCommandRow</name>
-    <message>
-        <source>MCP server command</source>
-        <translation>MCP sunucusu komutu</translation>
-    </message>
-    <message>
-        <source>Copy Command</source>
-        <translation>Komutu Kopyala</translation>
-    </message>
-    <message>
-        <source>Copied</source>
-        <translation>Kopyalandı</translation>
-    </message>
-    <message>
-        <source>Command copied</source>
-        <translation>Komut kopyalandı</translation>
-    </message>
-</context>
-<context>
     <name>NavigationToolBar</name>
     <message>
         <source>Stop</source>
@@ -2710,14 +2691,6 @@
         <source>Port:</source>
         <translation>Bağlantı noktası:</translation>
     </message>
-    <message>
-        <source>MCP server:</source>
-        <translation>MCP sunucusu:</translation>
-    </message>
-    <message>
-        <source>Add it to an AI agent, such as Claude Code, as an MCP server.</source>
-        <translation>Bunu Claude Code gibi bir yapay zekâ ajanına MCP sunucusu olarak ekleyin.</translation>
-    </message>
 </context>
 <context>
     <name>ProfileButton</name>
@@ -2893,19 +2866,9 @@
 </context>
 <context>
     <name>RemoteControlButton</name>
-    <message numerus="yes">
-        <source>%n agents are controlling Kondor</source>
-        <translation>
-            <numerusform>%n ajan Kondor&apos;u denetliyor</numerusform>
-        </translation>
-    </message>
     <message>
         <source>An automation tool is controlling Kondor</source>
         <translation>Bir otomasyon aracı Kondor&apos;u denetliyor</translation>
-    </message>
-    <message>
-        <source>%1 is controlling Kondor</source>
-        <translation>%1 Kondor&apos;u denetliyor</translation>
     </message>
 </context>
 <context>
@@ -2917,14 +2880,6 @@
     <message>
         <source>Connected since %1</source>
         <translation>%1 tarihinden beri bağlı</translation>
-    </message>
-    <message>
-        <source>Disconnect</source>
-        <translation>Bağlantıyı Kes</translation>
-    </message>
-    <message>
-        <source>Disconnect %1</source>
-        <translation>%1 bağlantısını kes</translation>
     </message>
 </context>
 <context>
@@ -3798,14 +3753,6 @@
         <translation>Sekmeyi Sessize Al</translation>
     </message>
     <message>
-        <source>Remove Agent Access</source>
-        <translation>Aracı Erişimini Kaldır</translation>
-    </message>
-    <message>
-        <source>Allow Agent Access</source>
-        <translation>Aracı Erişimine İzin Ver</translation>
-    </message>
-    <message>
         <source>Put Tab to Sleep</source>
         <translation>Sekmeyi uyut</translation>
     </message>
@@ -3933,18 +3880,6 @@
     <message>
         <source>playing sound</source>
         <translation>ses çalıyor</translation>
-    </message>
-    <message>
-        <source>%1 is working in this tab</source>
-        <translation>%1 bu sekmede çalışıyor</translation>
-    </message>
-    <message>
-        <source>Opened by %1</source>
-        <translation>%1 tarafından açıldı</translation>
-    </message>
-    <message>
-        <source>Agents can use this tab</source>
-        <translation>Aracılar bu sekmeyi kullanabilir</translation>
     </message>
     <message>
         <source>Sleeping</source>
