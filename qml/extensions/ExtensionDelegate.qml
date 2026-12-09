@@ -18,6 +18,8 @@ ItemDelegate {
     required property var permissions
     required property bool updateNeedsReview
     property string filterText: ""
+    readonly property bool isRetired: row.model.source !== "userscript"
+    readonly property var replacement: isRetired ? StoreInstall.replacementFor(row.id, row.name) : ({})
 
     signal configureRequested(string id)
     signal removeRequested(string id, string name)
@@ -76,10 +78,23 @@ ItemDelegate {
                 font: Kirigami.Theme.smallFont
                 elide: Text.ElideRight
             }
+            ExtensionStatusLine {
+                visible: row.isRetired
+                iconName: "dialog-information"
+                text: row.replacement.chromeId ? qsTr("Retired Kondor extension")
+                                               : qsTr("Retired Kondor extension · no replacement yet")
+            }
         }
 
         Button {
-            visible: row.updateNeedsReview
+            visible: row.isRetired && row.replacement.chromeId !== ""
+            text: qsTr("Replace…")
+            icon.name: "exchange-positions"
+            onClicked: StoreInstall.startReplacement(row.id, row.replacement.chromeId,
+                                                     row.replacement.name)
+        }
+        Button {
+            visible: row.updateNeedsReview && !row.isRetired
             text: qsTr("Update…")
             icon.name: "update-none"
             onClicked: row.reviewUpdate()

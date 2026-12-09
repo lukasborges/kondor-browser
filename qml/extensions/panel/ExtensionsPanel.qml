@@ -10,6 +10,7 @@ FittedPopup {
     required property var tab
 
     property var extensions: []
+    property var chromeActions: []
     property string currentId: ""
     property string requestedId: ""
 
@@ -20,6 +21,7 @@ FittedPopup {
 
     signal manageRequested()
     signal settingsRequested(string extensionId)
+    signal chromeActionRequested(string extensionId)
 
     function openAt(extensionId) {
         requestedId = extensionId
@@ -30,8 +32,22 @@ FittedPopup {
         return extensions.some(function(extension) { return extension.id === extensionId })
     }
 
+    function chromeEntry(action) {
+        return { id: action.id, name: action.name || action.title, iconSource: action.iconSource,
+                 siteToggle: false, items: [], isChrome: true }
+    }
+
+    function choose(extensionId) {
+        const chosen = extensions.find(extension => extension.id === extensionId)
+        if (!chosen || !chosen.isChrome)
+            return showActions(extensionId)
+        close()
+        chromeActionRequested(extensionId)
+    }
+
     function rebuild() {
-        extensions = tab ? ExtensionManager.actionExtensions(tab.isPrivate) : []
+        const native = tab ? ExtensionManager.actionExtensions(tab.isPrivate) : []
+        extensions = native.concat(chromeActions.map(chromeEntry))
         if (extensions.length === 0)
             close()
         else if (currentId !== "" && !hasExtension(currentId))
@@ -85,6 +101,8 @@ FittedPopup {
         function onRevisionChanged() { if (root.opened) root.rebuild() }
     }
 
+    onChromeActionsChanged: if (opened) rebuild()
+
     Connections {
         target: Settings
         function onPinnedExtensionsChanged() { if (root.opened) root.rebuild() }
@@ -100,7 +118,7 @@ FittedPopup {
             extensions: root.extensions
             tab: root.tab
             host: root.host
-            onExtensionChosen: function(extensionId) { root.showActions(extensionId) }
+            onExtensionChosen: function(extensionId) { root.choose(extensionId) }
             onManageRequested: root.closeAndRequest(root.manageRequested)
         }
 

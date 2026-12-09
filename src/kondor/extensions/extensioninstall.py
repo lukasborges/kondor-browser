@@ -1,6 +1,6 @@
 from PySide6.QtCore import QFileInfo, QUrl
 
-from kondor.extensions.extensionqueries import installed_version
+from kondor.extensions.extensionqueries import USER_SCRIPT_SOURCE, installed_version
 from kondor.extensions.installedextension import ExtensionContext, InstalledExtension, JsonMap, find
 from kondor.extensions.package.extensionpackage import ExtensionPackage
 from kondor.extensions.package.packagefile import PackageFile, StagedPackage
@@ -10,7 +10,6 @@ from kondor.extensions.userscripts.userscriptpackage import (
     write_user_script_package,
 )
 
-USER_SCRIPT_SOURCE = "userscript"
 CATALOG_SOURCE = "catalog"
 FILE_SOURCE = "file"
 USER_SCRIPT_SUFFIX = ".user.js"

@@ -12,6 +12,9 @@ ColumnLayout {
     id: root
 
     property bool autoUpdate: true
+    property TabModel tabModel: null
+    readonly property var chromeExtensions: chromeListFor(ChromeExtensions.revision)
+    readonly property var retired: retiredFor(ExtensionManager.revision, extensionList.count)
     signal autoUpdateToggled(bool checked)
 
     spacing: Kirigami.Units.largeSpacing
@@ -22,8 +25,30 @@ ColumnLayout {
         removeDialog.open()
     }
 
-    function openCatalog() {
-        catalogDialog.open()
+    function chromeListFor(revision) {
+        return ChromeExtensions.extensions()
+    }
+
+    function retiredFor(revision, count) {
+        return ExtensionManager.retiredExtensions()
+    }
+
+    function openInTab(url) {
+        if (tabModel)
+            tabModel.addTab(false, url)
+    }
+
+    function confirmChromeRemoval(id, name) {
+        removeChromeDialog.extensionId = id
+        removeChromeDialog.extensionName = name
+        removeChromeDialog.open()
+    }
+
+    function installFile(location) {
+        if (location.toLowerCase().endsWith(".crx"))
+            StoreInstall.startFromFile(location)
+        else
+            ExtensionManager.inspectFile(location)
     }
 
     RowLayout {
@@ -38,13 +63,24 @@ ColumnLayout {
         Button {
             text: qsTr("Get New Extensions…")
             icon.name: "get-hot-new-stuff"
-            onClicked: root.openCatalog()
+            onClicked: root.openInTab(StoreInstall.storeUrl)
+        }
+        Button {
+            text: qsTr("Add from Link…")
+            icon.name: "list-add"
+            onClicked: addFromLinkDialog.open()
         }
         Button {
             text: qsTr("Install from File…")
             icon.name: "document-import"
             onClicked: installFileDialog.open()
         }
+    }
+
+    ExtensionsMigrationMessage {
+        retiredCount: root.retired.length
+        Layout.fillWidth: true
+        onReplaceRequested: replaceDialog.open()
     }
 
     Frame {
@@ -66,6 +102,14 @@ ColumnLayout {
             clip: true
             model: ExtensionManager
 
+            header: ChromeExtensionList {
+                width: extensionList.width
+                extensions: root.chromeExtensions
+                filterText: filterField.text
+                onOptionsRequested: function(url) { root.openInTab(url) }
+                onRemoveRequested: function(id, name) { root.confirmChromeRemoval(id, name) }
+            }
+
             delegate: ExtensionDelegate {
                 filterText: filterField.text
                 onConfigureRequested: function(id) { configureDialog.openFor(id) }
@@ -75,14 +119,14 @@ ColumnLayout {
             Kirigami.PlaceholderMessage {
                 anchors.centerIn: parent
                 width: parent.width - Kirigami.Units.gridUnit * 4
-                visible: extensionList.count === 0
+                visible: extensionList.count === 0 && root.chromeExtensions.length === 0
                 icon.name: "preferences-plugin"
                 text: qsTr("No extensions installed")
-                explanation: qsTr("Extensions add features to Kondor. Get them from the Kondor extensions catalog, or install a .kondorext file.")
+                explanation: qsTr("Extensions add features to Kondor. Get them from the Chrome Web Store.")
                 helpfulAction: Kirigami.Action {
                     text: qsTr("Get New Extensions…")
                     icon.name: "get-hot-new-stuff"
-                    onTriggered: root.openCatalog()
+                    onTriggered: root.openInTab(StoreInstall.storeUrl)
                 }
             }
         }
@@ -99,9 +143,9 @@ ColumnLayout {
         title: qsTr("Install Extension")
         fileMode: FileDialog.OpenFile
         currentFolder: StandardPaths.writableLocation(StandardPaths.DownloadLocation)
-        nameFilters: [qsTr("Kondor extensions and user scripts (*.kondorext *.user.js)"),
-                      qsTr("Kondor extensions (*.kondorext)"), qsTr("All files (*)")]
-        onAccepted: ExtensionManager.inspectFile(selectedFile.toString())
+        nameFilters: [qsTr("Extensions and user scripts (*.crx *.kondorext *.user.js)"),
+                      qsTr("Chrome extensions (*.crx)"), qsTr("All files (*)")]
+        onAccepted: root.installFile(selectedFile.toString())
     }
 
     ConfirmDialog {
@@ -115,10 +159,29 @@ ColumnLayout {
         onAccepted: ExtensionManager.remove(removeDialog.extensionId)
     }
 
-    ExtensionCatalogDialog {
-        id: catalogDialog
+    ConfirmDialog {
+        id: removeChromeDialog
+        property string extensionId: ""
+        property string extensionName: ""
+        title: qsTr("Remove Extension")
+        message: qsTr("Remove the extension “%1” and its data?").arg(removeChromeDialog.extensionName)
+        acceptText: qsTr("Remove")
+        acceptIcon: "edit-delete"
+        onAccepted: ChromeExtensions.remove(removeChromeDialog.extensionId)
+    }
+
+    AddFromLinkDialog {
+        id: addFromLinkDialog
         parent: Overlay.overlay
     }
+
+    ReplaceExtensionsDialog {
+        id: replaceDialog
+        parent: Overlay.overlay
+        retired: root.retired
+    }
+
+    ChromeInstallDialog {}
 
     InstallExtensionDialog {
         id: installDialog

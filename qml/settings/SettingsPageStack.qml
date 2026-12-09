@@ -74,6 +74,7 @@ StackLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
             autoUpdate: root.draft.extensionsAutoUpdate
+            tabModel: root.tabModel
             onAutoUpdateToggled: function(checked) { root.draft.extensionsAutoUpdate = checked }
         }
     }

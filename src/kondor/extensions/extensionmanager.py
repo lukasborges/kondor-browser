@@ -148,6 +148,10 @@ class ExtensionManager(ExtensionInstalls):
     def actionExtensions(self, is_private: bool) -> list[JsonMap]:
         return extensionqueries.action_extensions(self._context, is_private)
 
+    @Slot(result="QVariantList")
+    def retiredExtensions(self) -> list[JsonMap]:
+        return extensionqueries.retired_extensions(self._context)
+
     @Slot(bool, result=bool)
     def hasActionExtensions(self, is_private: bool) -> bool:
         return bool(self.actionExtensions(is_private))

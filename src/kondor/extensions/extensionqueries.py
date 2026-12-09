@@ -8,6 +8,8 @@ from kondor.extensions.installedextension import ExtensionContext, InstalledExte
 from kondor.extensions.state.extensionaccess import ExtensionAccess
 from kondor.extensions.state.extensionpins import only_pinned
 
+USER_SCRIPT_SOURCE = "userscript"
+
 
 def has_visible_action(entry: InstalledExtension, is_private: bool) -> bool:
     return (
@@ -79,3 +81,15 @@ def has_permission(entries: list[InstalledExtension], extension_id: str, permiss
 def display_name(context: ExtensionContext, extension_id: str) -> str:
     entry = find(context.entries, extension_id)
     return entry.package.name(context.locale) if entry else extension_id
+
+
+def retired_extensions(context: ExtensionContext) -> list[JsonMap]:
+    retired = [entry for entry in context.entries if entry.source != USER_SCRIPT_SOURCE]
+    return [
+        {
+            "id": e.package.id(),
+            "name": e.package.name(context.locale),
+            "iconSource": e.package.icon_source(),
+        }
+        for e in retired
+    ]

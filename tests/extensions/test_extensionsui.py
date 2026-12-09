@@ -6,6 +6,8 @@ from PySide6.QtCore import Q_ARG, Q_RETURN_ARG, QMetaObject, QObject, QPoint, Qt
 from PySide6.QtQml import QJSValue, QQmlEngine
 from pytestqt.qtbot import QtBot
 
+from kondor.browser.tabs.tabmodel import TabModel
+from kondor.extensions.chrome.storeinstall.storeinstall import StoreInstall
 from kondor.extensions.extensionmanager import ExtensionManager
 from tests.extensions.extensionsharness import install_sample
 from tests.qmlsupport import error_text, load_component
@@ -16,7 +18,7 @@ import Kondor
 ApplicationWindow {
     visible: true
     width: 700; height: 400
-    ExtensionsPage { anchors.fill: parent }
+    ExtensionsPage { objectName: "extensionsPage"; anchors.fill: parent }
 }
 """
 FINDER_QML = """import QtQuick
@@ -93,10 +95,13 @@ def test_extensions_page_lists_installed(qtbot: QtBot, page: Page, work: str) ->
     assert page.call("rowIsEnabled", extension_list, 0)
 
 
-def test_empty_list_button_opens_catalog(qtbot: QtBot, page: Page) -> None:
+def test_empty_list_button_opens_the_chrome_web_store(qtbot: QtBot, page: Page) -> None:
+    tabs = TabModel()
+    page.item("extensionsPage").setProperty("tabModel", tabs)
     parent = page.item("extensionList").parent()
     qtbot.waitUntil(lambda: page.call("itemWithText", parent, "Get New Extensions…") is not None)
     button = page.call("itemWithText", parent, "Get New Extensions…")
     center = page.call("center", button)
     qtbot.mouseClick(page.window, Qt.MouseButton.LeftButton, pos=point_of(center))
-    qtbot.waitUntil(lambda: is_dialog_open(page.window, "Get New Extensions"))
+    qtbot.waitUntil(lambda: tabs.rowCount() == 1)
+    assert tabs.currentTab.url.toString().startswith(StoreInstall.instance().storeUrl)

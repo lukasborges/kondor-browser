@@ -23,8 +23,9 @@ from kondor.browser.favicons.tabiconprovider import TabIconProvider
 from kondor.browser.popups.openerviews import OpenerViews
 from kondor.browser.profile.profilemanager import ProfileManager
 from kondor.extensions.catalog.extensioncatalog import ExtensionCatalog
+from kondor.extensions.chrome.installed.chromeextensions import ChromeExtensions
+from kondor.extensions.chrome.storeinstall.storeupdates import StoreUpdates
 from kondor.extensions.extensionmanager import ExtensionManager
-from kondor.extensions.install.extensionloader import ExtensionLoader
 
 FAVICON_PROVIDER = "kondor-favicon"
 TAB_ICON_PROVIDER = "kondor-tabicon"
@@ -61,11 +62,12 @@ def register_profiles_with_extensions() -> None:
         extensions.register_profile(profile)
 
 
-def load_unpacked_extensions(app: QApplication, directories: list[str]) -> None:
-    if not directories:
-        return
-    loader = ExtensionLoader(app)
-    loader.load(ProfileManager.instance().defaultProfile(), directories)
+def load_chrome_extensions(directories: list[str]) -> None:
+    profile = ProfileManager.instance().defaultProfile()
+    extensions = ChromeExtensions.instance()
+    extensions.load_installed(profile)
+    extensions.load_folders(profile, directories)
+    StoreUpdates.instance().start()
 
 
 def forwards_to_running_instance(
@@ -86,7 +88,7 @@ def start_browser(app: QApplication, command_line: CommandLine) -> None:
     register_all_types()
     AdBlockManager.instance().start()
     register_profiles_with_extensions()
-    load_unpacked_extensions(app, command_line.extension_directories)
+    load_chrome_extensions(command_line.extension_directories)
 
 
 def set_up_favicons(engine: QQmlApplicationEngine) -> None:

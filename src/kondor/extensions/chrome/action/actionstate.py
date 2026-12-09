@@ -93,11 +93,18 @@ def default_values(found: tuple[Values, Values], folder: Path, name: str) -> Val
     icon = best_icon(declared.get("default_icon")) or best_icon(manifest.get("icons"))
     return {
         "title": title_of(declared, name),
+        "name": name,
         "icon": icon_url(folder, icon),
         "popup": str(declared.get("default_popup", "")),
-        "text": "",
-        "color": DEFAULT_BADGE_COLOR,
         "enabled": True,
+    } | {"text": "", "color": DEFAULT_BADGE_COLOR}
+
+
+def shown_badge(action: ExtensionAction, tab_id: int | None) -> Values:
+    return {
+        "badgeText": str(action.value("text", tab_id)),
+        "badgeColor": css_color(action.value("color", tab_id)),
+        "badgeTextColor": css_color(action.value("textColor", tab_id)),
     }
 
 
@@ -105,10 +112,8 @@ def shown(action: ExtensionAction, tab_id: int | None) -> Values:
     return {
         "id": action.extension_id,
         "title": str(action.value("title", tab_id)),
+        "name": str(action.value("name", tab_id)),
         "iconSource": str(action.value("icon", tab_id)),
         "popupUrl": popup_url(action.extension_id, action.value("popup", tab_id)),
-        "badgeText": str(action.value("text", tab_id)),
-        "badgeColor": css_color(action.value("color", tab_id)),
-        "badgeTextColor": css_color(action.value("textColor", tab_id)),
         "enabled": bool(action.value("enabled", tab_id)),
-    }
+    } | shown_badge(action, tab_id)

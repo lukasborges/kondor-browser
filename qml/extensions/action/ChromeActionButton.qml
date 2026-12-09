@@ -8,6 +8,7 @@ ToolButton {
 
     required property string modelData
     property var actionState: ({})
+    property int iconSize: Kirigami.Units.iconSizes.smallMedium
     required property Tab tab
     required property TabModel tabs
 
@@ -26,6 +27,8 @@ ToolButton {
     icon.name: actionState.iconSource === "" ? "plugins" : ""
     icon.source: actionState.iconSource
     icon.color: "transparent"
+    icon.width: iconSize
+    icon.height: iconSize
     checked: popup.opened
     ToolTip.visible: hovered
     ToolTip.text: actionState.title

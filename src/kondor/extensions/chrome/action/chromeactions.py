@@ -46,6 +46,10 @@ class ChromeActions(QObject):
         self._actions[extension_id] = ExtensionAction(extension_id, folder, defaults)
         self.bump()
 
+    def forget(self, extension_id: str) -> None:
+        if self._actions.pop(extension_id, None) is not None:
+            self.bump()
+
     def action_of(self, extension_id: str) -> ExtensionAction:
         action = self._actions.get(extension_id)
         if action is None:

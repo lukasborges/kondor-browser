@@ -20,7 +20,7 @@ def test_translators_are_installed_before_singletons_are_registered(
         "discard_position_cache",
         "publish_startup_arguments",
         "register_profiles_with_extensions",
-        "load_unpacked_extensions",
+        "load_chrome_extensions",
     ):
         monkeypatch.setattr(appstartup, name, lambda *_: None)
     monkeypatch.setattr(

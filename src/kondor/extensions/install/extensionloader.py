@@ -102,11 +102,14 @@ def register_with_the_chrome_layer(info: QWebEngineExtensionInfo) -> None:
 
 class ExtensionLoader(QObject):
     loadFinished = Signal(str, bool)
+    extensionFinished = Signal(str, object)
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
         self._profile: QQuickWebEngineProfile | None = None
         self._waker: ExtensionWaker | None = None
+        self._requested: dict[str, str] = {}
+        self._watched: list[QWebEngineExtensionManager] = []
 
     @staticmethod
     def is_supported() -> bool:
@@ -116,10 +119,8 @@ class ExtensionLoader(QObject):
         if directories:
             self.load_into(profile, directories)
 
-    def handle_load_finished(
-        self, info: QWebEngineExtensionInfo, requested: dict[str, str], manager: Any
-    ) -> None:
-        directory = requested.get(QDir.cleanPath(info.path()), info.path())
+    def handle_load_finished(self, info: QWebEngineExtensionInfo, manager: Any) -> None:
+        directory = self._requested.pop(QDir.cleanPath(info.path()), info.path())
         if info.isLoaded():
             enable_loaded_extension(info, manager)
             log_loaded(info)
@@ -127,6 +128,7 @@ class ExtensionLoader(QObject):
         else:
             log_failed(info, directory)
         self.loadFinished.emit(directory, info.isLoaded())
+        self.extensionFinished.emit(directory, info)
 
     def wake_if_wrapped(self, info: QWebEngineExtensionInfo) -> None:
         if self._profile is None or not is_wrapped(info.path()):
@@ -142,8 +144,13 @@ class ExtensionLoader(QObject):
         if manager is None:
             return
         requested = requested_directories(directories)
-        manager.loadFinished.connect(
-            lambda info: self.handle_load_finished(info, requested, manager)
-        )
+        self._requested.update(requested)
+        self.watch(manager)
         for path in requested:
             manager.loadExtension(path)
+
+    def watch(self, manager: QWebEngineExtensionManager) -> None:
+        if any(watched is manager for watched in self._watched):
+            return
+        self._watched.append(manager)
+        manager.loadFinished.connect(lambda info: self.handle_load_finished(info, manager))

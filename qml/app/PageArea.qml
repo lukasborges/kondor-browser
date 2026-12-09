@@ -53,6 +53,13 @@ ColumnLayout {
         Layout.fillWidth: true
     }
 
+    ChromeStoreBar {
+        tab: root.tabs.currentTab
+        Layout.fillWidth: true
+    }
+
+    ChromeInstallDialog {}
+
     FindBar {
         id: findBar
         tab: root.tabs.currentTab
