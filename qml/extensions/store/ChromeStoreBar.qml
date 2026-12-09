@@ -22,10 +22,15 @@ InlineBar {
         return ChromeExtensions.isInstalled(extensionId)
     }
 
+    color: Kirigami.ColorUtils.tintWithAlpha(Kirigami.Theme.backgroundColor,
+                                             Kirigami.Theme.highlightColor, 0.25)
+    implicitHeight: addButton.implicitHeight + 2 * Kirigami.Units.largeSpacing
+    spacing: Kirigami.Units.largeSpacing
+
     Kirigami.Icon {
         source: "plugins"
-        Layout.preferredWidth: Kirigami.Units.iconSizes.small
-        Layout.preferredHeight: Kirigami.Units.iconSizes.small
+        Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
+        Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
     }
 
     Label {
@@ -38,7 +43,9 @@ InlineBar {
     }
 
     Button {
+        id: addButton
         objectName: "addToKondorButton"
+        highlighted: true
         text: qsTr("Add to Kondor…")
         icon.name: "list-add"
         enabled: StoreInstall.state === "idle"

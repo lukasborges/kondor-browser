@@ -1,6 +1,5 @@
 import hashlib
 import json
-import re
 import shutil
 from pathlib import Path
 from typing import Any
@@ -13,8 +12,10 @@ from kondor.extensions.chrome.startup.extensionwaker import (
     WAKE_SCRIPT,
     WAKE_SCRIPT_SOURCE,
 )
+from kondor.extensions.chrome.wrap.bridgepolicy import allow_bridge
 from kondor.extensions.chrome.wrap.copyversion import mark_copy_version, true_version_script
 from kondor.extensions.chrome.wrap.localemessages import locale_script
+from kondor.extensions.chrome.wrap.pages import SHIM_NAME, wrap_pages
 from kondor.extensions.chrome.wrap.scriptinghosts import content_shim_entry
 
 SHIM_RESOURCES = (
@@ -39,12 +40,12 @@ SHIM_RESOURCES = (
     ":/scripts/chrometaburls.js",
     ":/scripts/chrometabscripts.js",
     ":/scripts/chromesessions.js",
+    ":/scripts/chromenative.js",
     ":/scripts/chromei18n.js",
     ":/scripts/chromepageresources.js",
     ":/scripts/chromestoragechanges.js",
     ":/scripts/chromestorageevents.js",
 )
-SHIM_NAME = "kondor-chrome-shim.js"
 CONTENT_SHIM_RESOURCES = (
     ":/scripts/chrometrueversion.js",
     ":/scripts/chromecontentshim.js",
@@ -63,8 +64,6 @@ PAGE_WORLD = "MAIN"
 WRAPPER_PREFIX = "kondor-background-"
 CONFIG_NAME = "kondor-bridge.json"
 WRAPPED_FOLDER = "chrome-extensions"
-SHIM_TAG = f'<script src="/{SHIM_NAME}"></script>'
-HEAD_PATTERN = re.compile(r"<head[^>]*>", re.IGNORECASE)
 
 
 def resource_text(resource: str) -> str:
@@ -146,25 +145,14 @@ def wrap_content_scripts(manifest: dict[str, Any]) -> None:
         manifest["content_scripts"] = [shim_entry, *entries]
 
 
-def wrap_manifest(target: Path) -> None:
+def wrap_manifest(target: Path, port: int) -> None:
     manifest_path = target / "manifest.json"
     manifest = read_manifest(manifest_path)
+    allow_bridge(manifest, port)
     wrap_background(target, manifest)
     mark_copy_version(manifest)
     wrap_content_scripts(manifest)
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-
-
-def with_shim_tag(html: str) -> str:
-    head = HEAD_PATTERN.search(html)
-    if head is None:
-        return SHIM_TAG + html
-    return html[: head.end()] + SHIM_TAG + html[head.end() :]
-
-
-def wrap_pages(target: Path) -> None:
-    for page in target.rglob("*.html"):
-        page.write_text(with_shim_tag(page.read_text(encoding="utf-8")), encoding="utf-8")
 
 
 def write_wake_page(target: Path) -> None:
@@ -192,7 +180,7 @@ def wrap_extension(source: Path, port: int, token: str) -> Path:
     shutil.copytree(source, target)
     write_shims(target)
     (target / CONFIG_NAME).write_text(bridge_config(port, token), encoding="utf-8")
-    wrap_manifest(target)
+    wrap_manifest(target, port)
     wrap_pages(target)
     write_wake_page(target)
     return target

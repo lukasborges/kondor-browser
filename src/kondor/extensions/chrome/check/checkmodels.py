@@ -30,5 +30,6 @@ class ExtensionCheck:
     options_page: str
     capabilities: list[Capability]
     missing: list[str]
+    limited: list[str]
     needs_remote_control: bool
     verdict: str

@@ -7,15 +7,13 @@ from kondor.extensions.chrome import chromewrap
 from kondor.extensions.chrome.chromewrap import (
     CONFIG_NAME,
     CONTENT_SHIM_NAME,
-    SHIM_NAME,
-    SHIM_TAG,
     WRAPPER_PREFIX,
     is_chrome_extension,
     is_wrapped,
-    with_shim_tag,
     wrap_extension,
 )
 from kondor.extensions.chrome.startup.extensionwaker import WAKE_PAGE, WAKE_SCRIPT
+from kondor.extensions.chrome.wrap.pages import SHIM_NAME, SHIM_TAG, with_shim_tag
 
 PORT = 4321
 TOKEN = "secret"

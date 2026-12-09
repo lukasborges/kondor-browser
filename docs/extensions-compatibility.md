@@ -93,6 +93,9 @@ Kondor now fills in part of the browser-layer APIs itself, for extensions loaded
     folder you pass is never changed.
   - In the copy, a wrapper service worker loads `kondor-chrome-shim.js` before the extension's own
     worker. Every extension page loads the shim first too.
+  - If the extension's own content security policy limits connections (`connect-src` or
+    `default-src`), the copy's policy also allows the WebSocket to Kondor. Without this, an
+    extension such as Grammarly could not reach any `chrome.*` call Kondor answers.
   - Every manifest content script entry loads `kondor-content-shim.js` first, except entries
     that run in the page's world (`"world": "MAIN"`) and entries with only CSS. This smaller
     shim adds the `storage.sync` alias and the messages between the extension and the tab. It
@@ -508,6 +511,15 @@ Kondor now fills in part of the browser-layer APIs itself, for extensions loaded
     - Qt WebEngine has a `storage.managed` of its own, but every call of it fails with
       "\"managed\" is not available in this instance of Chrome", which extensions such as
       Tampermonkey take for a slow store and retry.
+  - Native messaging: `runtime.connectNative` and `runtime.sendNativeMessage`, with the
+    `nativeMessaging` permission.
+    - Kondor reads the host's manifest (`<name>.json`) from `NativeMessagingHosts` under
+      `~/.config/kondor/`, `~/.config/google-chrome/` and `~/.config/chromium/`, then from
+      `/etc/opt/chrome/native-messaging-hosts/` and `/etc/chromium/native-messaging-hosts/`.
+    - The host starts only if its `allowed_origins` lists the extension. It gets the
+      extension's origin as its argument and talks over stdin and stdout, as in Chrome.
+    - A host that the app installs for another browser only (Firefox, Brave, Edge) is not
+      found; copy or link its manifest into `~/.config/kondor/NativeMessagingHosts/`.
   - `sessions`: `getRecentlyClosed`, `restore` and `getDevices`, on the tabs Kondor keeps for
     "Reopen Closed Tab" in each window, the newest first, up to 25. `restore` without a
     `sessionId` reopens the newest one. Closed windows are not kept, so every session is a tab,
@@ -1103,7 +1115,8 @@ Kondor installs Chrome extensions itself; it starts with none installed.
 - **Where they come from.** A bar on a Chrome Web Store detail page offers "Add to Kondor…". Settings → Extensions also has "Add from Link…", for a store link or an extension ID, and "Install from File…", for a `.crx`. "Get New Extensions…" opens the store in a tab.
 - **Download.** Kondor asks Google's update service for the package, with the `prodversion` of the Chromium inside Qt WebEngine. It unpacks the CRX2 or CRX3 file and refuses members outside the folder. It also writes the package's public key into `manifest.json`, so the id stays the store's.
 - **Check before adding.** Kondor reads the manifest and scans the extension's scripts:
-  - **Missing.** It counts a feature as missing only if it is a known `chrome.*` API Kondor lacks, such as `proxy`, `history` or native messaging. It also counts blocking `webRequest` with no `declarativeNetRequest` to fall back on.
+  - **Missing.** A feature is missing when the manifest requires a known `chrome.*` API Kondor lacks, such as `proxy` or `history`, through a permission or a manifest key. It also counts blocking `webRequest` with no `declarativeNetRequest` to fall back on.
+  - **Limited.** A lacking API that the scripts use without a required permission, such as one behind an optional permission, does not stop the extension. The add dialog names it as a feature that will not work.
   - **Remote Control.** It needs Remote Control when the extension uses `debugger`. The dialog then offers to turn it on.
   - **Verdict.** The add dialog lists what the extension will be able to do. An extension that would not work still shows "Add Anyway".
 - **Where they live.** Files go in `<AppData>/chrome-extensions/<id>/`, and records in `installs.json` there. They load at every start; turned-off ones are not loaded.

@@ -22,7 +22,11 @@ NEEDS_MESSAGE = QT_TRANSLATE_NOOP(
 REMOTE_MESSAGE = QT_TRANSLATE_NOOP(
     "ExtensionCheck", "To control pages, this extension needs Remote Control, which is off."
 )
+LIMITED_MESSAGE = QT_TRANSLATE_NOOP(
+    "ExtensionCheck", "Some of its features will not work in Kondor yet: %1."
+)
 LABEL_SEPARATOR = ", "
+NOTE_SEPARATOR = " "
 
 
 def waits_for_remote_control(check: ExtensionCheck, remote_control_on: bool) -> bool:
@@ -40,9 +44,14 @@ def summary(check: ExtensionCheck, remote_control_on: bool) -> str:
 def install_message(check: ExtensionCheck, remote_control_on: bool) -> str:
     if check.verdict == UNSUPPORTED:
         return translate(NEEDS_MESSAGE).replace("%1", LABEL_SEPARATOR.join(check.missing))
-    if waits_for_remote_control(check, remote_control_on):
-        return translate(REMOTE_MESSAGE)
-    return ""
+    return NOTE_SEPARATOR.join(install_notes(check, remote_control_on))
+
+
+def install_notes(check: ExtensionCheck, remote_control_on: bool) -> list[str]:
+    limited = translate(LIMITED_MESSAGE).replace("%1", LABEL_SEPARATOR.join(check.limited))
+    waits = waits_for_remote_control(check, remote_control_on)
+    notes = [limited if check.limited else "", translate(REMOTE_MESSAGE) if waits else ""]
+    return [note for note in notes if note]
 
 
 def icon_url(check: ExtensionCheck) -> str:
@@ -63,6 +72,7 @@ def check_as_values(check: ExtensionCheck, remote_control_on: bool) -> dict[str,
     return description_values(check) | {
         "capabilities": [asdict(capability) for capability in check.capabilities],
         "missing": list(check.missing),
+        "limited": list(check.limited),
         "needsRemoteControl": check.needs_remote_control,
         "verdict": check.verdict,
         "message": install_message(check, remote_control_on),

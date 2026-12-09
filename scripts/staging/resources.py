@@ -145,6 +145,11 @@ RESOURCE_GROUPS = (
     ),
     ResourceGroup(
         "/scripts",
+        "src/kondor/extensions/chrome/nativemessaging",
+        ("src/kondor/extensions/chrome/nativemessaging/chromenative.js",),
+    ),
+    ResourceGroup(
+        "/scripts",
         "src/kondor/browser/media",
         (
             "src/kondor/browser/media/mediasession.js",

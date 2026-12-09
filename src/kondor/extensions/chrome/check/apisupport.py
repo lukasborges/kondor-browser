@@ -38,7 +38,6 @@ SUPPORTED_NAMESPACES = frozenset(
     }
 )
 OPTIONAL_NAMESPACES = frozenset({"dom", "fontSettings", "theme", "webRequest"})
-NATIVE_MESSAGING: str = QT_TRANSLATE_NOOP("ExtensionCheck", "talking to apps on your computer")
 BLOCKING_WEB_REQUESTS: str = QT_TRANSLATE_NOOP("ExtensionCheck", "blocking web requests")
 MISSING_NAMESPACES: dict[str, str] = {
     "accessibilityFeatures": QT_TRANSLATE_NOOP("ExtensionCheck", "accessibility settings"),
@@ -65,11 +64,6 @@ MISSING_NAMESPACES: dict[str, str] = {
     "tts": QT_TRANSLATE_NOOP("ExtensionCheck", "text to speech"),
     "ttsEngine": QT_TRANSLATE_NOOP("ExtensionCheck", "text-to-speech voices"),
     "vpnProvider": QT_TRANSLATE_NOOP("ExtensionCheck", "VPN connections"),
-}
-MISSING_PERMISSIONS: dict[str, str] = MISSING_NAMESPACES | {"nativeMessaging": NATIVE_MESSAGING}
-MISSING_MEMBERS: dict[tuple[str, str], str] = {
-    ("runtime", "connectNative"): NATIVE_MESSAGING,
-    ("runtime", "sendNativeMessage"): NATIVE_MESSAGING,
 }
 MISSING_MANIFEST_KEYS: dict[str, str] = {
     "chrome_settings_overrides": QT_TRANSLATE_NOOP(

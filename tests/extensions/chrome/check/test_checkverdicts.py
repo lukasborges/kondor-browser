@@ -16,10 +16,25 @@ def test_unknown_or_firefox_only_namespaces_are_ignored(tmp_path: Path) -> None:
     assert check.verdict == "works"
 
 
-def test_missing_api_in_code_makes_it_unsupported(tmp_path: Path) -> None:
+def test_missing_api_used_only_in_code_limits_the_extension(tmp_path: Path) -> None:
     code = "if (chrome.tts) chrome.tts.speak('hi'); browser.proxy.settings.set({});"
     check = check_extension(write_extension(tmp_path, {}, {"lib/a.mjs": code}))
-    assert (check.verdict, check.missing) == ("unsupported", ["proxy settings", "text to speech"])
+    assert (check.verdict, check.missing) == ("works", [])
+    assert check.limited == ["proxy settings", "text to speech"]
+
+
+def test_a_feature_behind_an_optional_permission_limits_the_extension(tmp_path: Path) -> None:
+    manifest = {"optional_permissions": ["privacy"]}
+    code = "chrome.privacy.services.passwordSavingEnabled.get({});"
+    check = check_extension(write_extension(tmp_path, manifest, {"a.js": code}))
+    assert (check.verdict, check.missing, check.limited) == ("works", [], ["privacy settings"])
+
+
+def test_a_required_feature_is_not_also_listed_as_limited(tmp_path: Path) -> None:
+    code = "chrome.proxy.settings.set({}); chrome.tts.speak('hi');"
+    check = check_extension(write_extension(tmp_path, {"permissions": ["proxy"]}, {"a.js": code}))
+    assert (check.verdict, check.missing) == ("unsupported", ["proxy settings"])
+    assert check.limited == ["text to speech"]
 
 
 def test_missing_permission_and_manifest_key_are_listed(tmp_path: Path) -> None:
@@ -29,10 +44,11 @@ def test_missing_permission_and_manifest_key_are_listed(tmp_path: Path) -> None:
     assert check.missing == expected
 
 
-def test_native_messaging_member_is_missing(tmp_path: Path) -> None:
-    code = "chrome.runtime.connectNative('app'); chrome.runtime.sendMessage({});"
-    check = check_extension(write_extension(tmp_path, {}, {"a.js": code}))
-    assert check.missing == ["talking to apps on your computer"]
+def test_native_messaging_is_not_missing(tmp_path: Path) -> None:
+    code = "chrome.runtime.connectNative('app'); chrome.runtime.sendNativeMessage('app', {});"
+    manifest = {"permissions": ["nativeMessaging"]}
+    check = check_extension(write_extension(tmp_path, manifest, {"a.js": code}))
+    assert (check.verdict, check.missing) == ("works", [])
 
 
 def test_blocking_web_requests_without_net_request_is_unsupported(tmp_path: Path) -> None:

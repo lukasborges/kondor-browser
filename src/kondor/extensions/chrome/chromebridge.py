@@ -21,6 +21,8 @@ from kondor.extensions.chrome.downloads.downloadcalls import DOWNLOAD_PREFIX
 from kondor.extensions.chrome.identity.identitycalls import IDENTITY_PREFIX
 from kondor.extensions.chrome.menus.chromemenus import ChromeMenus
 from kondor.extensions.chrome.menus.menucalls import MENU_PREFIX
+from kondor.extensions.chrome.nativemessaging.nativecalls import NATIVE_PREFIX
+from kondor.extensions.chrome.nativemessaging.nativeports import NativePorts
 from kondor.extensions.chrome.navigation.chromenavigation import ChromeNavigation
 from kondor.extensions.chrome.netrequest.netrequestcalls import NET_REQUEST_PREFIX
 from kondor.extensions.chrome.notifications.chromenotifications import ChromeNotifications
@@ -57,6 +59,7 @@ CALLS_NAMING_THE_CALLER = (
     SCRIPTING_PREFIX,
     PAGE_SCRIPTS_METHOD,
     INSTALL_METHOD,
+    NATIVE_PREFIX,
 )
 
 
@@ -141,6 +144,7 @@ class ChromeBridge(QObject):
         if client in self._clients:
             self._clients.remove(client)
         self._debugger.forget_client(client)
+        NativePorts.instance().keep_only([left.extension_id() for left in self._clients])
         client.socket.deleteLater()
 
     def broadcast(self, event: str, args: list[Any]) -> None:

@@ -20,7 +20,7 @@ from kondor.extensions.chrome.check.manifestinfo import (
     localized,
     options_page,
 )
-from kondor.extensions.chrome.check.missingfeatures import missing_labels
+from kondor.extensions.chrome.check.missingfeatures import limited_labels, missing_labels
 
 __all__ = [
     "Capability",
@@ -56,11 +56,12 @@ def described(folder: Path, manifest: dict[str, Any]) -> dict[str, Any]:
 
 def assessed(manifest: dict[str, Any], uses: frozenset[tuple[str, str]]) -> dict[str, Any]:
     permissions = permissions_of(manifest)
-    missing = missing_labels(manifest, permissions, uses)
+    missing = missing_labels(manifest, permissions)
     remote = uses_remote_control(permissions, uses)
     return {
         "capabilities": capabilities_of(manifest, permissions),
         "missing": missing,
+        "limited": limited_labels(uses, missing),
         "needs_remote_control": remote,
         "verdict": verdict_of(missing, remote),
     }

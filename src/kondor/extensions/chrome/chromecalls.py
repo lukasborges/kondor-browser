@@ -17,6 +17,7 @@ from kondor.extensions.chrome.frames.framecalls import FRAME_HANDLERS
 from kondor.extensions.chrome.groups.chromegroupcalls import GROUP_HANDLERS
 from kondor.extensions.chrome.identity.identitycalls import IDENTITY_HANDLERS
 from kondor.extensions.chrome.menus.menucalls import MENU_HANDLERS
+from kondor.extensions.chrome.nativemessaging.nativecalls import NATIVE_HANDLERS
 from kondor.extensions.chrome.navigation.navigationcalls import NAVIGATION_HANDLERS
 from kondor.extensions.chrome.netrequest.netrequestcalls import NET_REQUEST_HANDLERS
 from kondor.extensions.chrome.notifications.notificationcalls import NOTIFICATION_HANDLERS
@@ -53,6 +54,7 @@ HANDLERS: Mapping[str, Callable[[list[Any]], Any]] = {
     **OFFSCREEN_HANDLERS,
     **TAB_EXTRA_HANDLERS,
     **SESSION_HANDLERS,
+    **NATIVE_HANDLERS,
 }
 
 

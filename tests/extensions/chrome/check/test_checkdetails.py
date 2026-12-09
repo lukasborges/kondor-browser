@@ -5,6 +5,7 @@ from kondor.extensions.chrome.check.checktext import check_as_values, install_me
 from kondor.extensions.chrome.check.extensioncheck import check_extension
 from tests.extensions.chrome.check.checkfolder import write_extension, write_file
 
+REMOTE = "To control pages, this extension needs Remote Control, which is off."
 MESSAGES = '﻿{"AppName": {"message": "Héllo"}, "desc": {"message": "Does things"}}'
 
 
@@ -45,6 +46,15 @@ def test_unsupported_texts_name_the_missing_features(tmp_path: Path) -> None:
     check = checked(tmp_path, {"permissions": ["proxy", "tts"]})
     assert summary(check, True) == "Does not work in Kondor yet: needs proxy settings"
     assert "it needs proxy settings, text to speech, which" in install_message(check, True)
+
+
+def test_limited_features_are_named_only_when_installing(tmp_path: Path) -> None:
+    code = {"a.js": "chrome.privacy.services; chrome.debugger.attach({});"}
+    check = check_extension(write_extension(tmp_path, {}, code))
+    limited = "Some of its features will not work in Kondor yet: privacy settings."
+    assert (summary(check, True), install_message(check, True)) == ("", limited)
+    assert install_message(check, False) == f"{limited} {REMOTE}"
+    assert check_as_values(check, True)["limited"] == ["privacy settings"]
 
 
 def test_partial_texts_depend_on_remote_control(tmp_path: Path) -> None:
