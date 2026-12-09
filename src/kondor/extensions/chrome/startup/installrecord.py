@@ -7,6 +7,7 @@ from PySide6.QtCore import QStandardPaths
 
 from kondor.extensions.chrome.menus.chromemenus import ChromeMenus
 from kondor.extensions.chrome.registered.registeredscripts import RegisteredScripts
+from kondor.extensions.chrome.startup.replacedworker import REPLACED_METHOD, worker_replaced
 
 RECORD_NAME = "chrome-extension-versions.json"
 INSTALL_METHOD = "kondor.installDetails"
@@ -49,4 +50,7 @@ def install_details(args: list[Any]) -> dict[str, str] | None:
     return {"reason": "update", "previousVersion": previous}
 
 
-INSTALL_HANDLERS: Mapping[str, Callable[[list[Any]], Any]] = {INSTALL_METHOD: install_details}
+INSTALL_HANDLERS: Mapping[str, Callable[[list[Any]], Any]] = {
+    INSTALL_METHOD: install_details,
+    REPLACED_METHOD: worker_replaced,
+}

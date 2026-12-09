@@ -152,3 +152,22 @@ def test_world_code_is_refused_outside_the_user_script_worlds(
         assert frames.worldCodeAsked(tab, f"kondor-world abc {world} alert(1)") == {}
     assert frames.worldCodeAsked(private_tab(model), "kondor-world abc 130 alert(1)") == {}
     assert frames.worldCodeAsked(tab, "kondor-page abc alert(1)") == {}
+
+
+def test_known_frame_gets_its_code_run_in_the_world_that_asked(
+    frames: ChromeFrames, model: TabModel
+) -> None:
+    tab = normal_tab(model)
+    frames.noteConsoleMessage(tab, INFO_LEVEL, "kondor-frame abc top")
+    asked = frames.ownCodeAsked(tab, "kondor-own abc let a = 1; a + 1")
+    assert asked["code"] == "let a = 1; a + 1"
+    assert asked["probe"].endswith('__kondorContent.nonce === "abc"')
+
+
+def test_own_code_is_refused_from_another_tab_or_an_unknown_frame(
+    frames: ChromeFrames, model: TabModel
+) -> None:
+    frames.noteConsoleMessage(normal_tab(model), INFO_LEVEL, "kondor-frame abc top")
+    assert frames.ownCodeAsked(private_tab(model), "kondor-own abc alert(1)") == {}
+    assert frames.ownCodeAsked(normal_tab(model), "kondor-own other alert(1)") == {}
+    assert frames.ownCodeAsked(normal_tab(model), "hello from the page") == {}

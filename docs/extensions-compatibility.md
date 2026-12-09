@@ -103,6 +103,13 @@ Kondor now fills in part of the browser-layer APIs itself, for extensions loaded
       starts, and the browser keeps a service worker's policy from the session that registered
       it, so a policy naming one port blocked the worker again after the next restart.
     - The worker's file name follows the policy, so a changed policy registers the worker again.
+    - When the worker's file name changes, which happens after a Kondor update, the browser
+      still holds the worker registered under the old name. It starts that one first, it fails
+      (`chrome is not defined`), and the browser then delivers no message to the extension's
+      worker until it stops: Bitwarden's popup stayed on its spinner. The new worker now takes
+      over at once (`skipWaiting`), and Kondor reloads the extension once when that happens.
+      Pages already open keep the content scripts of the worker that went away until they are
+      reloaded.
   - Every manifest content script entry loads `kondor-content-shim.js` first, except entries
     that run in the page's world (`"world": "MAIN"`) and entries with only CSS. This smaller
     shim adds the `storage.sync` alias and the messages between the extension and the tab. It
@@ -231,6 +238,11 @@ Kondor now fills in part of the browser-layer APIs itself, for extensions loaded
       page's console and answers `null`.
   - `scripting`: `executeScript`, `insertCSS` and `removeCSS`, from the service worker and the
     extension's pages. Qt WebEngine has no `chrome.scripting` at all.
+    - On a page whose content security policy refuses `eval` (GitHub, Instagram), the code
+      and the files of `executeScript` used to be refused in the extension's world too, so
+      Bitwarden's autofill script never ran and filling failed. Kondor now runs that code from
+      the browser, which the page's policy does not reach, in the world of the extension that
+      asked.
     - An extension gets one more content script when Kondor copies it: the shim alone, in every
       frame of the hosts in `host_permissions` and `optional_host_permissions`, at
       `document_start`. That script receives the code from the service worker and runs it.

@@ -8,7 +8,7 @@ ToolButton {
 
     required property string modelData
     property var actionState: ({})
-    property int iconSize: Kirigami.Units.iconSizes.smallMedium
+    property int iconSize: Kirigami.Units.iconSizes.small
     required property Tab tab
     required property TabModel tabs
 

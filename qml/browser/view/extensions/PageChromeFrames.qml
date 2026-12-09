@@ -7,6 +7,8 @@ Item {
 
     required property Tab tab
     required property WebEngineView webView
+    readonly property int firstExtensionWorld: 257
+    readonly property int lastExtensionWorld: 272
 
     visible: false
 
@@ -15,10 +17,35 @@ Item {
         frame.children.forEach(child => root.runInEveryFrame(child, code, world))
     }
 
-    function noteConsoleMessage(level, message) {
+    function runWhereProbed(frame, asked, world) {
+        if (world > root.lastExtensionWorld)
+            return
+        frame.runJavaScript(asked.probe, world, found => {
+            if (found === true)
+                frame.runJavaScript(asked.code, world, () => {})
+            else
+                root.runWhereProbed(frame, asked, world + 1)
+        })
+    }
+
+    function runInOwnWorld(frame, asked) {
+        root.runWhereProbed(frame, asked, root.firstExtensionWorld)
+        frame.children.forEach(child => root.runInOwnWorld(child, asked))
+    }
+
+    function ranAsExtensionCode(message) {
+        const own = ChromeFrames.ownCodeAsked(root.tab, message)
+        if (own.code !== undefined)
+            root.runInOwnWorld(root.webView.mainFrame, own)
         const asked = ChromeFrames.worldCodeAsked(root.tab, message)
         if (asked.code !== undefined)
-            return root.runInEveryFrame(root.webView.mainFrame, asked.code, asked.world)
+            root.runInEveryFrame(root.webView.mainFrame, asked.code, asked.world)
+        return own.code !== undefined || asked.code !== undefined
+    }
+
+    function noteConsoleMessage(level, message) {
+        if (root.ranAsExtensionCode(message))
+            return
         const code = ChromeFrames.pageCodeAsked(root.tab, message)
         if (code === "")
             ChromeFrames.noteConsoleMessage(root.tab, level, message)

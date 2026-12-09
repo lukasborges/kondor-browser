@@ -28,8 +28,8 @@ function __kondorRunHere(request) {
     const asFunction = (code) => "__kondorSettle(" + id + ", () => (" + code + "))";
     if (request.kind === "code")
         return __kondorRunCode(id, request.codes[0]);
-    request.codes.forEach((code) => setTimeout(request.kind === "func" ? asFunction(code) : code, 0));
-    setTimeout(() => __kondorFinishUnlessStarted(id), 0);
+    request.codes.forEach((code) => __kondorRunText(request.kind === "func" ? asFunction(code) : code));
+    __kondorRunText("__kondorFinishUnlessStarted(" + id + ")");
 }
 
 function __kondorPageCode(request, token) {

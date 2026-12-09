@@ -21,6 +21,7 @@ from kondor.extensions.chrome.wrap.scriptinghosts import content_shim_entry
 SHIM_RESOURCES = (
     ":/scripts/chrometrueversion.js",
     ":/scripts/chromekept.js",
+    ":/scripts/chrometakeover.js",
     ":/scripts/chromeshim.js",
     ":/scripts/chromemessaging.js",
     ":/scripts/chromepageports.js",
@@ -55,6 +56,7 @@ CONTENT_SHIM_RESOURCES = (
     ":/scripts/chromecontentshim.js",
     ":/scripts/chromecontentports.js",
     ":/scripts/chromeanswers.js",
+    ":/scripts/chromecontentrun.js",
     ":/scripts/chromecontentscripting.js",
     ":/scripts/chromecontentcode.js",
     ":/scripts/chromecontentuserworld.js",

@@ -17,6 +17,7 @@ from kondor.extensions.chrome.installed.loadedextensions import (
     manager_of,
     status_entry,
 )
+from kondor.extensions.chrome.startup.replacedworker import ReplacedWorkers
 from kondor.extensions.install.extensionloader import ExtensionLoader
 
 FOLDER_SOURCE = "folder"
@@ -43,6 +44,7 @@ class ChromeExtensions(QObject):
     def new_loader(self) -> ExtensionLoader:
         loader = ExtensionLoader(self)
         loader.extensionFinished.connect(self.handle_load_finished)
+        ReplacedWorkers.instance().reload_with(self.replace_loaded)
         return loader
 
     @classmethod

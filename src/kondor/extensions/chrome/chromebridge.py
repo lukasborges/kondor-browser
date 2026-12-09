@@ -37,6 +37,7 @@ from kondor.extensions.chrome.registered.registeredcalls import (
 )
 from kondor.extensions.chrome.sidepanel.sidepanelcalls import SIDE_PANEL_PREFIX
 from kondor.extensions.chrome.startup.installrecord import INSTALL_METHOD
+from kondor.extensions.chrome.startup.replacedworker import REPLACED_METHOD
 from kondor.extensions.chrome.tabextras.tabextracalls import CAPTURE_PREFIX
 from kondor.extensions.chrome.userscripts.userscriptcalls import USER_SCRIPTS_PREFIX
 
@@ -60,6 +61,7 @@ CALLS_NAMING_THE_CALLER = (
     SCRIPTING_PREFIX,
     PAGE_SCRIPTS_METHOD,
     INSTALL_METHOD,
+    REPLACED_METHOD,
     NATIVE_PREFIX,
 )
 

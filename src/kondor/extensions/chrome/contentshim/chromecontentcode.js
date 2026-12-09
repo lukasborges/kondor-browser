@@ -22,18 +22,21 @@ function __kondorSplitLast(code) {
 }
 
 function __kondorRunStatements(id, code) {
-    setTimeout(code, 0);
-    setTimeout(() => __kondorFinishUnlessStarted(id), 0);
+    __kondorRunText(code);
+    __kondorRunText("__kondorFinishUnlessStarted(" + id + ")");
+}
+
+function __kondorRetryAsStatements(id) {
+    const job = globalThis.__kondorContent.jobs.get(id);
+    if (job && !job.started)
+        __kondorRunStatements(id, job.code);
 }
 
 function __kondorRunCode(id, code) {
     const split = __kondorSplitLast(code);
     if (split === null)
         return __kondorRunStatements(id, code);
-    setTimeout(split.before + "\n__kondorSettle(" + id + ", () => (\n" + split.last + "\n));", 0);
-    setTimeout(() => {
-        const job = globalThis.__kondorContent.jobs.get(id);
-        if (job && !job.started)
-            __kondorRunStatements(id, code);
-    }, 0);
+    globalThis.__kondorContent.jobs.get(id).code = code;
+    __kondorRunText(split.before + "\n__kondorSettle(" + id + ", () => (\n" + split.last + "\n));");
+    __kondorRunText("__kondorRetryAsStatements(" + id + ")");
 }

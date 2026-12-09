@@ -12,6 +12,7 @@ MARKER_WORDS = 3
 PAGE_CODE_MARKER = "kondor-page"
 WORLD_CODE_MARKER = "kondor-world"
 WORLD_MARKER_WORDS = 4
+OWN_CODE_MARKER = "kondor-own"
 FIRST_SCRIPT_WORLD = 128
 LAST_SCRIPT_WORLD = 255
 TOP_FRAME = "top"
@@ -24,6 +25,10 @@ PAGE_CONSOLE = QLoggingCategory("js", QtMsgType.QtWarningMsg)
 
 def is_script_world(word: str) -> bool:
     return word.isdigit() and FIRST_SCRIPT_WORLD <= int(word) <= LAST_SCRIPT_WORLD
+
+
+def own_world_probe(nonce: str) -> str:
+    return f'Boolean(globalThis.__kondorContent) && globalThis.__kondorContent.nonce === "{nonce}"'
 
 
 @dataclass(frozen=True)
@@ -96,6 +101,16 @@ class ChromeFrames(QObject):
         if frame is None or frame.tab is not tab or not is_script_world(words[2]):
             return {}
         return {"code": words[3], "world": int(words[2])}
+
+    @Slot(QObject, str, result="QVariantMap")
+    def ownCodeAsked(self, tab: QObject, message: str) -> dict[str, Any]:
+        words = message.split(" ", MARKER_WORDS - 1)
+        if len(words) != MARKER_WORDS or words[0] != OWN_CODE_MARKER:
+            return {}
+        frame = self.frame(words[1])
+        if frame is None or frame.tab is not tab or not words[1].isalnum():
+            return {}
+        return {"probe": own_world_probe(words[1]), "code": words[2]}
 
     def frame_id_for(self, is_top: bool) -> int:
         if is_top:

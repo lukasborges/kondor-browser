@@ -9,6 +9,7 @@ from tests.extensions.chrome.tabextras.shimscene import CHROME_FOLDER, Scene, op
 
 pytestmark = pytest.mark.no_qt_log
 SCRIPT_PATH = CHROME_FOLDER / "contentshim/chromecontentcode.js"
+RUN_PATH = CHROME_FOLDER / "contentshim/chromecontentrun.js"
 STUBS = """
 window.__kondorContent = { jobs: new Map() };
 window.__kondorSettle = (id, run) => {
@@ -29,7 +30,9 @@ RAN = 2
 
 @pytest.fixture
 def scene(kondor_engine: QQmlEngine, qtbot: QtBot) -> Iterator[Scene]:
-    yield from opened_scene(kondor_engine, qtbot, STUBS + SCRIPT_PATH.read_text())
+    yield from opened_scene(
+        kondor_engine, qtbot, STUBS + RUN_PATH.read_text() + SCRIPT_PATH.read_text()
+    )
 
 
 def answer(scene: Scene, code: str) -> object:

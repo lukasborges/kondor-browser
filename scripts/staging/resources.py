@@ -67,6 +67,7 @@ RESOURCE_GROUPS = (
         (
             "src/kondor/extensions/chrome/contentshim/chromecontentshim.js",
             "src/kondor/extensions/chrome/contentshim/chromecontentscripting.js",
+            "src/kondor/extensions/chrome/contentshim/chromecontentrun.js",
             "src/kondor/extensions/chrome/contentshim/chromecontentcode.js",
             "src/kondor/extensions/chrome/contentshim/chromecontentuserworld.js",
             "src/kondor/extensions/chrome/contentshim/chromecontentuserscripts.js",
@@ -160,7 +161,10 @@ RESOURCE_GROUPS = (
     ResourceGroup(
         "/scripts",
         "src/kondor/extensions/chrome/kept",
-        ("src/kondor/extensions/chrome/kept/chromekept.js",),
+        (
+            "src/kondor/extensions/chrome/kept/chromekept.js",
+            "src/kondor/extensions/chrome/kept/chrometakeover.js",
+        ),
     ),
     ResourceGroup(
         "/scripts",
