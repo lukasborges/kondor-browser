@@ -572,7 +572,10 @@ Kondor now fills in part of the browser-layer APIs itself, for extensions loaded
     pages and to content scripts (`net::ERR_ACCESS_DENIED`), even when the manifest lists it in
     `web_accessible_resources`. When a content script adds a `<link>` to one of its extension's
     files, the shim asks the service worker for the file. The worker answers only for files that
-    the manifest lists, and the link gets the text as a `blob:` URL. `url()` references inside
+    the manifest lists, and the link gets the text as a `blob:` URL. This also covers links
+    inside a shadow root the content script creates, which is where Grammarly puts the styles
+    of its underlines and cards. The link fails once before it gets the text, so an extension
+    that logs the failure still does. `url()` references inside
     that style sheet, and `<script>` or `<img>` elements pointing at extension files, still
     fail.
   - `tabs.group` and `tabs.ungroup`, and `tabGroups`: `get`, `query`, `update` (`title`, `color`,

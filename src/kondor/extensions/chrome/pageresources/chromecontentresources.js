@@ -41,15 +41,29 @@ function __kondorResourceLinksIn(node) {
     return own.concat(Array.from(node.querySelectorAll("link[href^='chrome-extension:']")));
 }
 
-function __kondorResourceWatch(frame) {
-    const swap = (link) => __kondorResourceSwap(frame, link);
+function __kondorResourceObserve(root, swap) {
     new MutationObserver((records) => records.forEach((record) => {
         if (record.type === "attributes")
             __kondorResourceLinksIn(record.target).forEach(swap);
         record.addedNodes.forEach((node) => __kondorResourceLinksIn(node).forEach(swap));
-    })).observe(document, {
+    })).observe(root, {
         childList: true, subtree: true, attributes: true, attributeFilter: ["href"]
     });
+}
+
+function __kondorResourceWatchShadows(swap) {
+    const attach = Element.prototype.attachShadow;
+    Element.prototype.attachShadow = function (...args) {
+        const root = attach.apply(this, args);
+        __kondorResourceObserve(root, swap);
+        return root;
+    };
+}
+
+function __kondorResourceWatch(frame) {
+    const swap = (link) => __kondorResourceSwap(frame, link);
+    __kondorResourceObserve(document, swap);
+    __kondorResourceWatchShadows(swap);
     __kondorResourceLinksIn(document.documentElement).forEach(swap);
 }
 

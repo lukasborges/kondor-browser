@@ -52,3 +52,14 @@ def test_a_link_to_another_extension_is_left_alone(scene: Scene) -> None:
         other.href = 'chrome-extension://xyz/a.css'; document.head.appendChild(other); 0""")
     scene.qtbot.wait(200)
     assert scene.run("JSON.stringify(asked)") == "[]"
+
+
+def test_a_link_inside_a_shadow_root_gets_its_text_too(scene: Scene) -> None:
+    scene.run("""const host = document.createElement('div'); document.body.appendChild(host);
+        window.shadow = host.attachShadow({ mode: 'open' });
+        shadow.innerHTML = '<p id="styled">text</p>';
+        const inner = document.createElement('link'); inner.rel = 'stylesheet';
+        inner.href = 'chrome-extension://abc/data/general/shadow.css';
+        shadow.appendChild(inner); window.inner = inner; 0""")
+    scene.qtbot.waitUntil(lambda: str(scene.run("inner.href")).startswith("blob:"))
+    assert scene.run("JSON.stringify(asked)") == '["data/general/shadow.css"]'
