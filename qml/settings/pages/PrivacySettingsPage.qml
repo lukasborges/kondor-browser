@@ -19,15 +19,6 @@ ScrollView {
         root.sitePermissionsWindow.showWindow()
     }
 
-    function describeAdBlockLists() {
-        if (AdBlockManager.updating)
-            return qsTr("Updating lists…")
-        if (isNaN(AdBlockManager.lastUpdate.getTime()))
-            return qsTr("Lists not downloaded yet")
-        const updated = AdBlockManager.lastUpdate.toLocaleString(Qt.locale(), Locale.ShortFormat)
-        return qsTr("Lists last updated: %1").arg(updated)
-    }
-
     Component {
         id: sitePermissionsComponent
         SitePermissionsDialog {}
@@ -51,24 +42,6 @@ ScrollView {
                 target: cookiesCheck
                 property: "checked"
                 value: root.draft.blockThirdPartyCookies
-            }
-
-            CheckBox {
-                id: adBlockCheck
-                Kirigami.FormData.label: qsTr("Ads and trackers:")
-                text: qsTr("Block ads and trackers")
-                onToggled: root.draft.adBlockEnabled = checked
-            }
-
-            Binding {
-                target: adBlockCheck
-                property: "checked"
-                value: root.draft.adBlockEnabled
-            }
-
-            Label {
-                text: root.describeAdBlockLists()
-                color: Kirigami.Theme.disabledTextColor
             }
 
             CheckBox {

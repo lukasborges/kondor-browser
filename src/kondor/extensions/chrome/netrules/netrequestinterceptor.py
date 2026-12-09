@@ -1,6 +1,6 @@
 from typing import Any, Protocol
 
-from PySide6.QtCore import QObject, QUrl
+from PySide6.QtCore import QUrl
 from PySide6.QtWebEngineCore import QWebEngineUrlRequestInfo, QWebEngineUrlRequestInterceptor
 
 from kondor.extensions.chrome.netrules.rulecondition import Request
@@ -87,12 +87,7 @@ def apply_outcome(info: QWebEngineUrlRequestInfo, outcome: Outcome) -> None:
 
 
 class NetRequestInterceptor(QWebEngineUrlRequestInterceptor):
-    def __init__(self, inner: QWebEngineUrlRequestInterceptor, parent: QObject | None) -> None:
-        super().__init__(parent)
-        self._inner = inner
-
     def interceptRequest(self, info: QWebEngineUrlRequestInfo) -> None:
-        self._inner.interceptRequest(info)
         for source in SOURCES:
             if source.has_rules() and is_web_request(info):
                 apply_outcome(info, source.outcome_for(request_of(info)))

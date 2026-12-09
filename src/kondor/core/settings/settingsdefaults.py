@@ -55,8 +55,6 @@ FACTORIES: dict[str, Callable[[], object]] = {
     "readerSerif": constant(True),
     "spellCheckEnabled": constant(True),
     "spellCheckLanguages": system_spell_check_languages,
-    "adBlockEnabled": constant(True),
-    "adBlockAllowList": empty_list,
     "offerToSavePasswords": constant(True),
     "passwordNeverSaveSites": empty_list,
     "extensionsAutoUpdate": constant(True),

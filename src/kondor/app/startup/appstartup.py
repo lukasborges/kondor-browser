@@ -5,7 +5,6 @@ from PySide6.QtCore import qWarning
 from PySide6.QtQml import QQmlApplicationEngine
 from PySide6.QtWidgets import QApplication
 
-from kondor.adblock.adblockmanager import AdBlockManager
 from kondor.app.commandline.commandline import CommandLine
 from kondor.app.commandline.startupargs import StartupArgs
 from kondor.app.instance.singleinstance import SingleInstance, StartResult
@@ -86,7 +85,6 @@ def start_browser(app: QApplication, command_line: CommandLine) -> None:
     publish_startup_arguments(command_line)
     set_up_language_and_style(app)
     register_all_types()
-    AdBlockManager.instance().start()
     register_profiles_with_extensions()
     load_chrome_extensions(command_line.extension_directories)
 

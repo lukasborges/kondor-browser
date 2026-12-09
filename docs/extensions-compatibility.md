@@ -10,7 +10,8 @@ spike ([spec](specs/0088-browser-extensions-spike.md)). It records only what was
 - Each run used a fresh isolated profile (temporary `XDG_CONFIG_HOME`, `XDG_DATA_HOME` and
   `XDG_CACHE_HOME`), with `./build/kondor --new-instance --load-extension <dir> <page>`.
 - The built-in ad blocker (#20) was turned off for these runs (`[AdBlock] Enabled=false`). Otherwise
-  it blocks the same requests and hides what uBlock Origin Lite does.
+  it blocks the same requests and hides what uBlock Origin Lite does. It has since been removed:
+  an ad blocker now comes from the Chrome Web Store.
 - Measurements came from the Chrome DevTools Protocol (`QTWEBENGINE_REMOTE_DEBUGGING`) on the page,
   the extension's service worker and the popup page:
   - **Isolated worlds:** the content-script worlds of the page were listed. A world named after the
@@ -355,7 +356,7 @@ Kondor now fills in part of the browser-layer APIs itself, for extensions loaded
     `updateEnabledRulesets`, `getEnabledRulesets`, `updateStaticRules`, `getDisabledRuleIds`,
     `isRegexSupported`, `getMatchedRules` and `getAvailableStaticRuleCount`, with Chrome's
     constants.
-    - Kondor applies the rules itself, to the requests of normal tabs, after its own ad blocker.
+    - Kondor applies the rules itself, to the requests of normal tabs.
       Qt WebEngine has a `declarativeNetRequest` of its own, but it applies no ruleset.
     - Conditions: `urlFilter` (with `||`, `|`, `^` and `*`), `regexFilter`, case sensitivity,
       `resourceTypes` and `excludedResourceTypes`, `requestMethods`, `domainType`, the request
@@ -688,7 +689,7 @@ support layer?
 | JSON Viewer (#115) | JSONVue `chklaanhfefbnpoihckbnefhakgolnmc`, because JSON Formatter is not available | 0.2.3 / MV3 | `contextMenus`, `runtime`, `storage.local`, `tabs.sendMessage` | Yes. A JSON document is a collapsible tree with links, and its "Copy path", "Copy value" and "Copy JSON value" menu items copy. | Nothing found. | Switch now |
 | Clean Links (#117) | ClearURLs `lckanjgmijmafbedllaakclkaicjfmnk` | — | — | Not measured: it is no longer on the Chrome Web Store. | — | Keep the Kondor extension |
 | Mouse Gestures (#118) | crxMouse Chrome Gestures `jlgkpaicikihijadgifklkbpdajbkhjo` | 7.9.0 / MV3 | `action`, `bookmarks`, `contextMenus`, `downloads`, `permissions`, `runtime`, `scripting`, `sessions`, `storage` (`local`, `sync`), `tabs` (`duplicate`, `captureVisibleTab`, `setZoom`…), `webRequest`, `windows` | Yes. A right-button drag to the left goes back, and its close, reopen and left-tab gestures work. | It sends tracking events and runs code it keeps in storage. | Keep the Kondor extension |
-| Ad blocker (built into Kondor, not a catalog extension) | uBlock Origin Lite `ddkjiahejlhfcafbddmgiahcphecmpfh` | 2026.1204.2038 / MV3 | `action`, `alarms`, `commands`, `declarativeNetRequest`, `offscreen`, `permissions`, `runtime`, `scripting`, `storage`, `tabs`, `userScripts`, `windows` | Yes. With Kondor's ad blocker off, it blocked the same 5 ad and tracker scripts that Kondor's ad blocker blocks on a test page. Its popup opens. | Nothing found. It adds nothing measured over Kondor's ad blocker. Its cosmetic filters and scriptlets were not measured. | Keep the Kondor extension (the built-in ad blocker) |
+| Ad blocker (built into Kondor, not a catalog extension) | uBlock Origin Lite `ddkjiahejlhfcafbddmgiahcphecmpfh` | 2026.1204.2038 / MV3 | `action`, `alarms`, `commands`, `declarativeNetRequest`, `offscreen`, `permissions`, `runtime`, `scripting`, `storage`, `tabs`, `userScripts`, `windows` | Yes. With Kondor's ad blocker off, it blocked the same 5 ad and tracker scripts that Kondor's ad blocker blocks on a test page. Its popup opens. | Nothing found. It adds nothing measured over Kondor's ad blocker. Its cosmetic filters and scriptlets were not measured. | Switch now: the built-in ad blocker was removed |
 
 **What would unlock most of them:**
 1. Load the shim's `storage.sync` alias in content scripts too. Done: see "Measured again".
@@ -795,6 +796,11 @@ support layer?
   the buttons and only updates them, and rebuilds them only when the list of extensions or the tab
   changes. Dark Reader's popup stayed open after `chrome.action.setBadgeText({text: "5"})` from
   its worker.
+- **Kondor's own ad blocker is gone.** The address bar's shield, the "Block ads and trackers"
+  setting and the EasyList downloads are removed, since uBlock Origin Lite blocks the same requests
+  (see the table above). Extension network rules still apply to normal tabs, after HTTPS-only.
+  The old `[AdBlock]` settings stay in the file unused, and the downloaded lists stay in
+  `~/.local/share/KDE/Kondor/adblock/` until the user deletes them.
 - **Kondor's ad blocker no longer filters requests made by extensions,** that is requests whose
   initiator is a `chrome-extension://` page or service worker, as in Chrome, where an ad blocker
   does not see other extensions' requests. Consent-O-Matic's worker then fetched its rule list

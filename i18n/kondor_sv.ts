@@ -45,44 +45,6 @@
     </message>
 </context>
 <context>
-    <name>AdBlockButton</name>
-    <message>
-        <source>Ad and Tracker Blocking</source>
-        <translation>Blockering av annonser och spårare</translation>
-    </message>
-</context>
-<context>
-    <name>AdBlockPopup</name>
-    <message>
-        <source>Updating lists…</source>
-        <translation>Uppdaterar listor …</translation>
-    </message>
-    <message>
-        <source>Lists not downloaded yet</source>
-        <translation>Listorna har inte hämtats ännu</translation>
-    </message>
-    <message>
-        <source>Lists updated %1</source>
-        <translation>Listor uppdaterade: %1</translation>
-    </message>
-    <message>
-        <source>Blocked on this page: %1</source>
-        <translation>Blockerat på den här sidan: %1</translation>
-    </message>
-    <message>
-        <source>Blocking enabled on this site</source>
-        <translation>Blockering aktiverad på den här webbplatsen</translation>
-    </message>
-    <message>
-        <source>Ad and tracker blocking is turned off in Settings.</source>
-        <translation>Blockering av annonser och spårare är avstängd i inställningarna.</translation>
-    </message>
-    <message>
-        <source>Update Lists Now</source>
-        <translation>Uppdatera listor nu</translation>
-    </message>
-</context>
-<context>
     <name>AddFromLinkDialog</name>
     <message>
         <source>Add Extension from Link</source>
@@ -2699,32 +2661,12 @@
 <context>
     <name>PrivacySettingsPage</name>
     <message>
-        <source>Updating lists…</source>
-        <translation>Uppdaterar listor …</translation>
-    </message>
-    <message>
-        <source>Lists not downloaded yet</source>
-        <translation>Listorna har inte hämtats ännu</translation>
-    </message>
-    <message>
-        <source>Lists last updated: %1</source>
-        <translation>Listorna uppdaterades senast: %1</translation>
-    </message>
-    <message>
         <source>Cookies:</source>
         <translation>Kakor:</translation>
     </message>
     <message>
         <source>Block third-party cookies</source>
         <translation>Blockera tredjepartskakor</translation>
-    </message>
-    <message>
-        <source>Ads and trackers:</source>
-        <translation>Annonser och spårare:</translation>
-    </message>
-    <message>
-        <source>Block ads and trackers</source>
-        <translation>Blockera annonser och spårare</translation>
     </message>
     <message>
         <source>On exit:</source>

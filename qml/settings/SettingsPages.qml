@@ -44,7 +44,7 @@ QtObject {
                        qsTr("Site permissions:"), qsTr("Manage Site Permissions…"),
                        qsTr("Remote control:"), qsTr("Allow automation tools to control pages"),
                        qsTr("Port:")],
-            options: ["blockThirdPartyCookies", "clearDataOnExit", "adBlockEnabled",
+            options: ["blockThirdPartyCookies", "clearDataOnExit",
                       "blockPopups", "httpsOnly",
                       "remoteControlEnabled", "remoteControlPort"]
         },

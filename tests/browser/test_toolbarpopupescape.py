@@ -26,7 +26,7 @@ ApplicationWindow {
     WebEngineView { y: 200; width: 500; height: 150 }
 }
 """
-POPUPS = ["SiteInfoPopup", "AdBlockPopup", "DownloadsPopup"]
+POPUPS = ["SiteInfoPopup", "DownloadsPopup"]
 
 
 def open_popup_window(

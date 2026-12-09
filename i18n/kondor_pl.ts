@@ -45,44 +45,6 @@
     </message>
 </context>
 <context>
-    <name>AdBlockButton</name>
-    <message>
-        <source>Ad and Tracker Blocking</source>
-        <translation>Blokowanie reklam i elementów śledzących</translation>
-    </message>
-</context>
-<context>
-    <name>AdBlockPopup</name>
-    <message>
-        <source>Updating lists…</source>
-        <translation>Aktualizowanie list…</translation>
-    </message>
-    <message>
-        <source>Lists not downloaded yet</source>
-        <translation>Listy nie zostały jeszcze pobrane</translation>
-    </message>
-    <message>
-        <source>Lists updated %1</source>
-        <translation>Listy zaktualizowano: %1</translation>
-    </message>
-    <message>
-        <source>Blocked on this page: %1</source>
-        <translation>Zablokowano na tej stronie: %1</translation>
-    </message>
-    <message>
-        <source>Blocking enabled on this site</source>
-        <translation>Blokowanie włączone na tej witrynie</translation>
-    </message>
-    <message>
-        <source>Ad and tracker blocking is turned off in Settings.</source>
-        <translation>Blokowanie reklam i elementów śledzących jest wyłączone w ustawieniach.</translation>
-    </message>
-    <message>
-        <source>Update Lists Now</source>
-        <translation>Zaktualizuj listy teraz</translation>
-    </message>
-</context>
-<context>
     <name>AddFromLinkDialog</name>
     <message>
         <source>Add Extension from Link</source>
@@ -2713,32 +2675,12 @@
 <context>
     <name>PrivacySettingsPage</name>
     <message>
-        <source>Updating lists…</source>
-        <translation>Aktualizowanie list…</translation>
-    </message>
-    <message>
-        <source>Lists not downloaded yet</source>
-        <translation>Listy nie zostały jeszcze pobrane</translation>
-    </message>
-    <message>
-        <source>Lists last updated: %1</source>
-        <translation>Ostatnia aktualizacja list: %1</translation>
-    </message>
-    <message>
         <source>Cookies:</source>
         <translation>Ciasteczka:</translation>
     </message>
     <message>
         <source>Block third-party cookies</source>
         <translation>Blokuj ciasteczka firm trzecich</translation>
-    </message>
-    <message>
-        <source>Ads and trackers:</source>
-        <translation>Reklamy i elementy śledzące:</translation>
-    </message>
-    <message>
-        <source>Block ads and trackers</source>
-        <translation>Blokuj reklamy i elementy śledzące</translation>
     </message>
     <message>
         <source>On exit:</source>

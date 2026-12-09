@@ -52,7 +52,6 @@ Tips when editing:
 | #16 Developer tools | `16-devtools.qml`; position: `16b-devtools-dock-side.qml`, `16c-devtools-position-menu.qml`, `16d-devtools-separate-window.qml` (shared mock in `common/DevToolsMock.qml`) |
 | #17 Print / save as PDF | `00-main-menu.qml` |
 | #18 Crashed page | `18-crashed-tab.qml` |
-| #20 Ad and tracker blocking | `20-adblock.qml` |
 | #21 Passwords | `21-passwords.qml`, `21b-passwords-settings.qml`, `21c-passwords-never-saved.qml`, `21d-passwords-wallet-denied.qml` (Settings page, in `common/SettingsDialogMock.qml`) |
 | #22 Reader mode | `22-reader-mode.qml` |
 | #23 Spell checking | `23-spellcheck.qml` |

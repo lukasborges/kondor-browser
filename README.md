@@ -17,7 +17,7 @@ Kondor Browser runs the modern web on the same engine as Chrome, and it looks an
 ## Highlights
 
 - **Native on Plasma**: Breeze look, KDE dialogs, your color scheme
-- **Private**: blocks ads and trackers out of the box; private tabs leave no trace
+- **Private**: private tabs leave no trace; add an ad blocker from the Chrome Web Store
 - **All built in**: passwords, reader mode, downloads and developer tools
 
 ## Download
@@ -54,7 +54,6 @@ See what's coming next on the [Roadmap](https://github.com/users/lukasborges/pro
 - **New Tab page** with your most visited sites
 
 ### Privacy and security
-- **Ad and tracker blocking** built in
 - **Private tabs and windows** that leave no trace
 - **Passwords** saved in KWallet, filled in for you, searchable and importable
 - **Password generator**: strong passwords suggested on sign-up forms, saved automatically

@@ -45,44 +45,6 @@
     </message>
 </context>
 <context>
-    <name>AdBlockButton</name>
-    <message>
-        <source>Ad and Tracker Blocking</source>
-        <translation>Блокування реклами та трекерів</translation>
-    </message>
-</context>
-<context>
-    <name>AdBlockPopup</name>
-    <message>
-        <source>Updating lists…</source>
-        <translation>Оновлення списків…</translation>
-    </message>
-    <message>
-        <source>Lists not downloaded yet</source>
-        <translation>Списки ще не завантажено</translation>
-    </message>
-    <message>
-        <source>Lists updated %1</source>
-        <translation>Списки оновлено: %1</translation>
-    </message>
-    <message>
-        <source>Blocked on this page: %1</source>
-        <translation>Заблоковано на цій сторінці: %1</translation>
-    </message>
-    <message>
-        <source>Blocking enabled on this site</source>
-        <translation>Блокування увімкнено на цьому сайті</translation>
-    </message>
-    <message>
-        <source>Ad and tracker blocking is turned off in Settings.</source>
-        <translation>Блокування реклами та трекерів вимкнено в налаштуваннях.</translation>
-    </message>
-    <message>
-        <source>Update Lists Now</source>
-        <translation>Оновити списки зараз</translation>
-    </message>
-</context>
-<context>
     <name>AddFromLinkDialog</name>
     <message>
         <source>Add Extension from Link</source>
@@ -2713,32 +2675,12 @@
 <context>
     <name>PrivacySettingsPage</name>
     <message>
-        <source>Updating lists…</source>
-        <translation>Оновлення списків…</translation>
-    </message>
-    <message>
-        <source>Lists not downloaded yet</source>
-        <translation>Списки ще не завантажено</translation>
-    </message>
-    <message>
-        <source>Lists last updated: %1</source>
-        <translation>Останнє оновлення списків: %1</translation>
-    </message>
-    <message>
         <source>Cookies:</source>
         <translation>Файли cookie:</translation>
     </message>
     <message>
         <source>Block third-party cookies</source>
         <translation>Блокувати сторонні файли cookie</translation>
-    </message>
-    <message>
-        <source>Ads and trackers:</source>
-        <translation>Реклама й трекери:</translation>
-    </message>
-    <message>
-        <source>Block ads and trackers</source>
-        <translation>Блокувати рекламу та трекери</translation>
     </message>
     <message>
         <source>On exit:</source>

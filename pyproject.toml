@@ -12,7 +12,6 @@ include = [
     "tests/**/*.py",
     "scripts/build.py",
     "scripts/staging/**/*.py",
-    "scripts/bench-adblock.py",
     "scripts/update-translations.py",
     "scripts/check-translations.py",
 ]

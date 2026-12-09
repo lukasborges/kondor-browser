@@ -16,7 +16,6 @@ QtObject {
     property int tabSleepMinutes: 30
     property bool clearDataOnExit: false
     property bool blockThirdPartyCookies: false
-    property bool adBlockEnabled: true
     property bool blockPopups: true
     property bool httpsOnly: false
     property bool searchSuggestions: false
@@ -31,7 +30,7 @@ QtObject {
         "homePage", "searchEngine", "customSearchUrl", "downloadDirectory",
         "askWhereToSave", "startupBehavior", "showTopSites", "tabStyle", "tabSleepEnabled",
         "tabSleepMinutes", "clearDataOnExit",
-        "blockThirdPartyCookies", "adBlockEnabled", "blockPopups", "httpsOnly", "searchSuggestions",
+        "blockThirdPartyCookies", "blockPopups", "httpsOnly", "searchSuggestions",
         "spellCheckEnabled", "spellCheckLanguages", "offerToSavePasswords",
         "extensionsAutoUpdate", "remoteControlEnabled", "remoteControlPort"
     ]
@@ -39,7 +38,7 @@ QtObject {
     readonly property var values: [homePage, searchEngine, customSearchUrl,
         downloadDirectory, askWhereToSave, startupBehavior, showTopSites,
         tabStyle, tabSleepEnabled, tabSleepMinutes, clearDataOnExit, blockThirdPartyCookies,
-        adBlockEnabled, blockPopups, httpsOnly, searchSuggestions,
+        blockPopups, httpsOnly, searchSuggestions,
         spellCheckEnabled, spellCheckLanguages, offerToSavePasswords, extensionsAutoUpdate,
         remoteControlEnabled, remoteControlPort]
 

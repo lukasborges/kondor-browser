@@ -1,4 +1,3 @@
-from kondor.adblock import qmltypes as adblock
 from kondor.app import qmltypes as app
 from kondor.bookmarks import qmltypes as bookmarks
 from kondor.browser import qmltypes as browser
@@ -12,7 +11,6 @@ from kondor.site import qmltypes as site
 
 FEATURE_TYPES = (
     core,
-    adblock,
     downloads,
     history,
     bookmarks,

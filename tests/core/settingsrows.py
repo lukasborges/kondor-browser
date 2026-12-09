@@ -1,8 +1,6 @@
 from collections.abc import Callable
 from typing import NamedTuple
 
-from PySide6.QtCore import QDateTime, QTimeZone
-
 from kondor.core.settings.settingsdefaults import default_download_directory
 
 
@@ -14,7 +12,6 @@ class StorageRow(NamedTuple):
 
 TEXT = "changed"
 LIST = ["a.example"]
-LAST_UPDATE = QDateTime.fromSecsSinceEpoch(1000000, QTimeZone(QTimeZone.Initialization.UTC))
 
 STORAGE_ROWS = (
     StorageRow("homePage", "General/HomePage", TEXT),
@@ -38,9 +35,6 @@ STORAGE_ROWS = (
     StorageRow("tabSleepMinutes", "Tabs/SleepAfterMinutes", 60),
     StorageRow("readerFontSize", "Reader/FontSize", 24),
     StorageRow("readerSerif", "Reader/Serif", False),
-    StorageRow("adBlockLastUpdate", "AdBlock/LastUpdate", LAST_UPDATE),
-    StorageRow("adBlockEnabled", "AdBlock/Enabled", False),
-    StorageRow("adBlockAllowList", "AdBlock/AllowList", LIST),
     StorageRow("offerToSavePasswords", "Passwords/OfferToSave", False),
     StorageRow("passwordNeverSaveSites", "Passwords/NeverSave", LIST),
     StorageRow("extensionsAutoUpdate", "Extensions/AutoUpdate", False),

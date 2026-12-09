@@ -12,11 +12,6 @@ Row {
 
     readonly property alias bookmarkEditor: bookmarkButton.editor
 
-    AdBlockButton {
-        tabs: root.tabs
-        addressField: root.addressField
-    }
-
     ZoomButton { tabs: root.tabs }
 
     PasswordButton {

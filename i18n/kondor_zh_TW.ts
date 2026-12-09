@@ -45,44 +45,6 @@
     </message>
 </context>
 <context>
-    <name>AdBlockButton</name>
-    <message>
-        <source>Ad and Tracker Blocking</source>
-        <translation>廣告和追蹤器封鎖</translation>
-    </message>
-</context>
-<context>
-    <name>AdBlockPopup</name>
-    <message>
-        <source>Updating lists…</source>
-        <translation>正在更新清單…</translation>
-    </message>
-    <message>
-        <source>Lists not downloaded yet</source>
-        <translation>清單尚未下載</translation>
-    </message>
-    <message>
-        <source>Lists updated %1</source>
-        <translation>清單已更新：%1</translation>
-    </message>
-    <message>
-        <source>Blocked on this page: %1</source>
-        <translation>此頁面已封鎖：%1</translation>
-    </message>
-    <message>
-        <source>Blocking enabled on this site</source>
-        <translation>在此網站上啟用封鎖</translation>
-    </message>
-    <message>
-        <source>Ad and tracker blocking is turned off in Settings.</source>
-        <translation>廣告和追蹤器封鎖已在設定中關閉。</translation>
-    </message>
-    <message>
-        <source>Update Lists Now</source>
-        <translation>立即更新清單</translation>
-    </message>
-</context>
-<context>
     <name>AddFromLinkDialog</name>
     <message>
         <source>Add Extension from Link</source>
@@ -2685,32 +2647,12 @@
 <context>
     <name>PrivacySettingsPage</name>
     <message>
-        <source>Updating lists…</source>
-        <translation>正在更新清單…</translation>
-    </message>
-    <message>
-        <source>Lists not downloaded yet</source>
-        <translation>清單尚未下載</translation>
-    </message>
-    <message>
-        <source>Lists last updated: %1</source>
-        <translation>清單上次更新：%1</translation>
-    </message>
-    <message>
         <source>Cookies:</source>
         <translation>Cookie：</translation>
     </message>
     <message>
         <source>Block third-party cookies</source>
         <translation>封鎖第三方 Cookie</translation>
-    </message>
-    <message>
-        <source>Ads and trackers:</source>
-        <translation>廣告和追蹤器：</translation>
-    </message>
-    <message>
-        <source>Block ads and trackers</source>
-        <translation>封鎖廣告和追蹤器</translation>
     </message>
     <message>
         <source>On exit:</source>

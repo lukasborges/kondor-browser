@@ -45,44 +45,6 @@
     </message>
 </context>
 <context>
-    <name>AdBlockButton</name>
-    <message>
-        <source>Ad and Tracker Blocking</source>
-        <translation>Advertenties en trackers blokkeren</translation>
-    </message>
-</context>
-<context>
-    <name>AdBlockPopup</name>
-    <message>
-        <source>Updating lists…</source>
-        <translation>Lijsten worden bijgewerkt…</translation>
-    </message>
-    <message>
-        <source>Lists not downloaded yet</source>
-        <translation>Lijsten nog niet gedownload</translation>
-    </message>
-    <message>
-        <source>Lists updated %1</source>
-        <translation>Lijsten bijgewerkt: %1</translation>
-    </message>
-    <message>
-        <source>Blocked on this page: %1</source>
-        <translation>Geblokkeerd op deze pagina: %1</translation>
-    </message>
-    <message>
-        <source>Blocking enabled on this site</source>
-        <translation>Blokkeren ingeschakeld op deze site</translation>
-    </message>
-    <message>
-        <source>Ad and tracker blocking is turned off in Settings.</source>
-        <translation>Het blokkeren van advertenties en trackers is uitgeschakeld in de instellingen.</translation>
-    </message>
-    <message>
-        <source>Update Lists Now</source>
-        <translation>Lijsten nu bijwerken</translation>
-    </message>
-</context>
-<context>
     <name>AddFromLinkDialog</name>
     <message>
         <source>Add Extension from Link</source>
@@ -2699,32 +2661,12 @@
 <context>
     <name>PrivacySettingsPage</name>
     <message>
-        <source>Updating lists…</source>
-        <translation>Lijsten worden bijgewerkt…</translation>
-    </message>
-    <message>
-        <source>Lists not downloaded yet</source>
-        <translation>Lijsten nog niet gedownload</translation>
-    </message>
-    <message>
-        <source>Lists last updated: %1</source>
-        <translation>Lijsten voor het laatst bijgewerkt: %1</translation>
-    </message>
-    <message>
         <source>Cookies:</source>
         <translation>Cookies:</translation>
     </message>
     <message>
         <source>Block third-party cookies</source>
         <translation>Cookies van derden blokkeren</translation>
-    </message>
-    <message>
-        <source>Ads and trackers:</source>
-        <translation>Advertenties en trackers:</translation>
-    </message>
-    <message>
-        <source>Block ads and trackers</source>
-        <translation>Advertenties en trackers blokkeren</translation>
     </message>
     <message>
         <source>On exit:</source>

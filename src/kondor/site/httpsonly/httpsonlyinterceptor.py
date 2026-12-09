@@ -11,7 +11,7 @@ class HttpsOnlyInterceptor(QWebEngineUrlRequestInterceptor):
     def __init__(
         self,
         state: ProfileHttpsOnly,
-        inner: QWebEngineUrlRequestInterceptor,
+        inner: QWebEngineUrlRequestInterceptor | None,
         parent: QObject,
     ) -> None:
         super().__init__(parent)
@@ -19,7 +19,8 @@ class HttpsOnlyInterceptor(QWebEngineUrlRequestInterceptor):
         self._inner = inner
 
     def interceptRequest(self, info: QWebEngineUrlRequestInfo) -> None:
-        self._inner.interceptRequest(info)
+        if self._inner is not None:
+            self._inner.interceptRequest(info)
         if self._should_upgrade(info):
             info.redirect(self._state.record_upgrade(info.requestUrl()))
 

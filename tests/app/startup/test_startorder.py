@@ -3,15 +3,6 @@ import pytest
 from kondor.app.startup import appstartup
 
 
-class StubAdBlock:
-    @staticmethod
-    def instance() -> "StubAdBlock":
-        return StubAdBlock()
-
-    def start(self) -> None:
-        pass
-
-
 def test_translators_are_installed_before_singletons_are_registered(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -27,7 +18,6 @@ def test_translators_are_installed_before_singletons_are_registered(
         appstartup, "set_up_language_and_style", lambda *_: calls.append("language")
     )
     monkeypatch.setattr(appstartup, "register_all_types", lambda: calls.append("register"))
-    monkeypatch.setattr(appstartup, "AdBlockManager", StubAdBlock)
     command_line = type("C", (), {"extension_directories": []})()
     appstartup.start_browser(None, command_line)  # type: ignore[arg-type]
     assert calls == ["language", "register"]

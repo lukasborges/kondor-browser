@@ -3,8 +3,12 @@ from dataclasses import dataclass, field
 from functools import cached_property
 from typing import Any
 
-from kondor.adblock.filters.filterpattern import host_matches, registrable_domain, url_tokens
 from kondor.extensions.chrome.netrules.urlfilter import filter_regex, filter_token
+from kondor.extensions.chrome.netrules.urlpattern import (
+    host_matches,
+    registrable_domain,
+    url_tokens,
+)
 
 MAIN_FRAME = "main_frame"
 FIRST_PARTY = "firstParty"

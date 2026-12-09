@@ -1,7 +1,5 @@
 from typing import NamedTuple
 
-from PySide6.QtCore import QDateTime
-
 STRING_LIST = "QStringList"
 
 
@@ -54,9 +52,6 @@ STORED_OPTIONS = (
     TAB_SLEEP_MINUTES_OPTION,
     READER_FONT_SIZE,
     option("Reader/Serif", "readerSerif", bool),
-    option("AdBlock/Enabled", "adBlockEnabled", bool),
-    string_list_option("AdBlock/AllowList", "adBlockAllowList"),
-    option("AdBlock/LastUpdate", "adBlockLastUpdate", QDateTime),
     option("Passwords/OfferToSave", "offerToSavePasswords", bool),
     string_list_option("Passwords/NeverSave", "passwordNeverSaveSites"),
     option("Extensions/AutoUpdate", "extensionsAutoUpdate", bool),

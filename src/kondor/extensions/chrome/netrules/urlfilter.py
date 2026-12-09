@@ -1,6 +1,6 @@
 import re
 
-from kondor.adblock.filters.filterpattern import token_of
+from kondor.extensions.chrome.netrules.urlpattern import token_of
 
 DOMAIN_ANCHOR = "||"
 ANCHOR = "|"

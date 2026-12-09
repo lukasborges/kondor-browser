@@ -45,44 +45,6 @@
     </message>
 </context>
 <context>
-    <name>AdBlockButton</name>
-    <message>
-        <source>Ad and Tracker Blocking</source>
-        <translation>Bloqueig d&apos;anuncis i rastrejadors</translation>
-    </message>
-</context>
-<context>
-    <name>AdBlockPopup</name>
-    <message>
-        <source>Updating lists…</source>
-        <translation>S&apos;estan actualitzant les llistes…</translation>
-    </message>
-    <message>
-        <source>Lists not downloaded yet</source>
-        <translation>Llistes encara no baixades</translation>
-    </message>
-    <message>
-        <source>Lists updated %1</source>
-        <translation>Llistes actualitzades: %1</translation>
-    </message>
-    <message>
-        <source>Blocked on this page: %1</source>
-        <translation>Bloquejats en aquesta pàgina: %1</translation>
-    </message>
-    <message>
-        <source>Blocking enabled on this site</source>
-        <translation>Bloqueig activat en aquest lloc</translation>
-    </message>
-    <message>
-        <source>Ad and tracker blocking is turned off in Settings.</source>
-        <translation>El bloqueig d&apos;anuncis i rastrejadors està desactivat a la configuració.</translation>
-    </message>
-    <message>
-        <source>Update Lists Now</source>
-        <translation>Actualitza les llistes ara</translation>
-    </message>
-</context>
-<context>
     <name>AddFromLinkDialog</name>
     <message>
         <source>Add Extension from Link</source>
@@ -2699,32 +2661,12 @@
 <context>
     <name>PrivacySettingsPage</name>
     <message>
-        <source>Updating lists…</source>
-        <translation>S&apos;estan actualitzant les llistes…</translation>
-    </message>
-    <message>
-        <source>Lists not downloaded yet</source>
-        <translation>Llistes encara no baixades</translation>
-    </message>
-    <message>
-        <source>Lists last updated: %1</source>
-        <translation>Llistes actualitzades per última vegada: %1</translation>
-    </message>
-    <message>
         <source>Cookies:</source>
         <translation>Galetes:</translation>
     </message>
     <message>
         <source>Block third-party cookies</source>
         <translation>Bloca les galetes de tercers</translation>
-    </message>
-    <message>
-        <source>Ads and trackers:</source>
-        <translation>Anuncis i rastrejadors:</translation>
-    </message>
-    <message>
-        <source>Block ads and trackers</source>
-        <translation>Bloqueja anuncis i rastrejadors</translation>
     </message>
     <message>
         <source>On exit:</source>

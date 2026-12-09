@@ -10,7 +10,7 @@
   </developer>
   <description>
     <p>Kondor Browser is a small web browser that looks and behaves like a native KDE Plasma application: Breeze style, Breeze icons and your system color scheme.</p>
-    <p>It blocks ads and trackers, keeps private tabs off the disk, and has reader mode, a download manager, bookmarks, history, site permissions and developer tools built in.</p>
+    <p>It keeps private tabs off the disk, runs extensions from the Chrome Web Store, and has reader mode, a download manager, bookmarks, history, site permissions and developer tools built in.</p>
   </description>
   <launchable type="desktop-id">io.github.lukasborges.Kondor.desktop</launchable>
   <url type="homepage">https://github.com/lukasborges/kondor-browser</url>

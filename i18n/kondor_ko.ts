@@ -45,44 +45,6 @@
     </message>
 </context>
 <context>
-    <name>AdBlockButton</name>
-    <message>
-        <source>Ad and Tracker Blocking</source>
-        <translation>광고 및 추적기 차단</translation>
-    </message>
-</context>
-<context>
-    <name>AdBlockPopup</name>
-    <message>
-        <source>Updating lists…</source>
-        <translation>목록을 업데이트하는 중…</translation>
-    </message>
-    <message>
-        <source>Lists not downloaded yet</source>
-        <translation>목록을 아직 다운로드하지 않았습니다</translation>
-    </message>
-    <message>
-        <source>Lists updated %1</source>
-        <translation>목록 업데이트: %1</translation>
-    </message>
-    <message>
-        <source>Blocked on this page: %1</source>
-        <translation>이 페이지에서 차단됨: %1</translation>
-    </message>
-    <message>
-        <source>Blocking enabled on this site</source>
-        <translation>이 사이트에서 차단 사용</translation>
-    </message>
-    <message>
-        <source>Ad and tracker blocking is turned off in Settings.</source>
-        <translation>광고 및 추적기 차단이 설정에서 꺼져 있습니다.</translation>
-    </message>
-    <message>
-        <source>Update Lists Now</source>
-        <translation>지금 목록 업데이트</translation>
-    </message>
-</context>
-<context>
     <name>AddFromLinkDialog</name>
     <message>
         <source>Add Extension from Link</source>
@@ -2685,32 +2647,12 @@
 <context>
     <name>PrivacySettingsPage</name>
     <message>
-        <source>Updating lists…</source>
-        <translation>목록을 업데이트하는 중…</translation>
-    </message>
-    <message>
-        <source>Lists not downloaded yet</source>
-        <translation>목록을 아직 다운로드하지 않았습니다</translation>
-    </message>
-    <message>
-        <source>Lists last updated: %1</source>
-        <translation>목록 마지막 업데이트: %1</translation>
-    </message>
-    <message>
         <source>Cookies:</source>
         <translation>쿠키:</translation>
     </message>
     <message>
         <source>Block third-party cookies</source>
         <translation>타사 쿠키 차단</translation>
-    </message>
-    <message>
-        <source>Ads and trackers:</source>
-        <translation>광고 및 추적기:</translation>
-    </message>
-    <message>
-        <source>Block ads and trackers</source>
-        <translation>광고 및 추적기 차단</translation>
     </message>
     <message>
         <source>On exit:</source>
