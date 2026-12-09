@@ -410,6 +410,20 @@ Kondor now fills in part of the browser-layer APIs itself, for extensions loaded
       document may be created.", and the address must be a page of the extension.
     - `reasons` and `justification` are not checked, and the document is not closed for being
       idle, such as when its audio ends.
+  - `tabCapture`: not offered, and Kondor cannot offer it on Qt WebEngine 6.11. Volume Master
+    (`jghecgabfgfdldnmbfkhmffcabddioke`, 2.4.0) asks its worker for
+    `tabCapture.getMediaStreamId` and then, in an offscreen document, calls `getUserMedia` with
+    `chromeMediaSource: "tab"` and that id.
+    - Qt WebEngine has no `chrome.tabCapture` in the worker or in the extension's pages.
+    - `getUserMedia` with `chromeMediaSource: "tab"` is rejected by the engine itself with
+      `AbortError: Error starting tab capture`, for any id, including ids in Chromium's own
+      `web-contents-media-stream://` form. Chromium only accepts an id that the browser side
+      registered first, and Qt WebEngine exports nothing that registers one: its permissions
+      stop at microphone, camera and screen capture.
+    - Screen capture (`desktopMediaRequested`) gives no audio of a single tab, and would not
+      silence the tab, which tab capture does.
+    - Carrying a tab's sound to the extension over WebRTC from a content script was not built:
+      it delays the sound against the picture and gives silence for media from other origins.
   - `cookies`: `get`, `getAll`, `set`, `remove` and `getAllCookieStores`, with the `onChanged`
     event and Chrome's `OnChangedCause` and `SameSiteStatus` constants.
     - It works on the cookies of normal tabs, in one store with the id `"0"`. Cookies of
