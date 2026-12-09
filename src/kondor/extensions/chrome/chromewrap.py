@@ -38,6 +38,9 @@ SHIM_RESOURCES = (
     ":/scripts/chrometabscripts.js",
     ":/scripts/chromesessions.js",
     ":/scripts/chromei18n.js",
+    ":/scripts/chromepageresources.js",
+    ":/scripts/chromestoragechanges.js",
+    ":/scripts/chromestorageevents.js",
 )
 SHIM_NAME = "kondor-chrome-shim.js"
 CONTENT_SHIM_RESOURCES = (
@@ -48,6 +51,9 @@ CONTENT_SHIM_RESOURCES = (
     ":/scripts/chromecontentuserscripts.js",
     ":/scripts/chromemanagedstorage.js",
     ":/scripts/chromei18n.js",
+    ":/scripts/chromecontentresources.js",
+    ":/scripts/chromestoragechanges.js",
+    ":/scripts/chromecontentstorage.js",
 )
 CONTENT_SHIM_NAME = "kondor-content-shim.js"
 PAGE_WORLD = "MAIN"

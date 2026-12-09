@@ -57,12 +57,21 @@ function __kondorFrameDisconnected(frame) {
     frame.connected = false;
 }
 
-function __kondorFrameReceived(frame, message) {
+function __kondorFrameHandled(frame, message) {
     if (message.kondorMessage)
-        return __kondorFrameDeliver(frame, message);
-    if (message.kondorRun)
-        return __kondorFrameRun(frame, message);
-    if (!message.kondorReady)
+        __kondorFrameDeliver(frame, message);
+    else if (message.kondorRun)
+        __kondorFrameRun(frame, message);
+    else if (message.kondorResourceFor)
+        __kondorResourceAnswered(message);
+    else if (message.kondorStorage)
+        __kondorStorageDispatch(message.kondorStorage, message.area);
+    return Boolean(message.kondorMessage || message.kondorRun || message.kondorResourceFor
+        || message.kondorStorage);
+}
+
+function __kondorFrameReceived(frame, message) {
+    if (__kondorFrameHandled(frame, message) || !message.kondorReady)
         return;
     frame.info = message.kondorReady;
     frame.connected = true;

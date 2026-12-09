@@ -521,6 +521,18 @@ Kondor now fills in part of the browser-layer APIs itself, for extensions loaded
   - `storage.sync` is an alias of `storage.local`, in the service worker, the extension's pages
     and its content scripts. Nothing is synced, and `storage.onChanged` reports the area as
     `local`.
+  - `storage.onChanged` and `storage.local.onChanged`/`storage.session.onChanged`. Qt WebEngine
+    6.11 never fires them, in any context. The shim wraps `set`, `remove` and `clear` and sends
+    the difference to the service worker, the extension's pages (a `BroadcastChannel`) and its
+    content scripts (the frame port). Changes made by Qt itself, outside these calls, are not
+    reported.
+  - Web-accessible resources. Qt WebEngine 6.11 refuses every `chrome-extension://` file to web
+    pages and to content scripts (`net::ERR_ACCESS_DENIED`), even when the manifest lists it in
+    `web_accessible_resources`. When a content script adds a `<link>` to one of its extension's
+    files, the shim asks the service worker for the file. The worker answers only for files that
+    the manifest lists, and the link gets the text as a `blob:` URL. `url()` references inside
+    that style sheet, and `<script>` or `<img>` elements pointing at extension files, still
+    fail.
   - `tabs.group` and `tabs.ungroup`, and `tabGroups`: `get`, `query`, `update` (`title`, `color`,
     `collapsed`) and `move`, on Kondor's own tab groups. Chrome colors Kondor lacks map to the
     nearest one (`yellow` to orange, `pink` to red, `cyan` to blue). Tabs are never moved between
@@ -1091,3 +1103,15 @@ Kondor installs Chrome extensions itself; it starts with none installed.
 - **Toolbar.** A new extension's button goes in the Extensions panel. Only pinned ones get a toolbar button, sized like the other toolbar buttons. The popup of an unpinned one opens under the Extensions button.
 - **Updates.** With "Update extensions automatically" on, Kondor checks the store a few seconds after start and every 24 hours. It installs newer versions of extensions that came from the store. It skips an update whose check says it would not work, and one whose package has another id.
 - **Kondor's own extensions.** They are retired. Installed ones keep working, marked as retired. "Replace…" and "Find Replacements…" add the Chrome extension recommended in the table above, and Kondor removes the old one once the new one is added. Clean Links and Mouse Gestures have no replacement yet.
+
+### Dark Mode (`dmghijelimhndkbmpgbldicpogfkceaj`)
+
+Found while testing the store install: clicking its toolbar button did nothing.
+
+- **The click worked.** It reached the worker, which switched `state` to `dark` in storage.
+- **The live switch failed.** The page side waits for `storage.onChanged`, which Qt never fires.
+- **A reload did not help either.** The dark style is a `<link>` to its own
+  `data/content_script/general/dark_N.css`, which Qt refused.
+
+With both shim fixes above, the button switches Wikipedia right away. Dark Reader still darkens
+it (background `rgb(24, 26, 27)`).

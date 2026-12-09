@@ -118,6 +118,23 @@ RESOURCE_GROUPS = (
     ),
     ResourceGroup(
         "/scripts",
+        "src/kondor/extensions/chrome/pageresources",
+        (
+            "src/kondor/extensions/chrome/pageresources/chromepageresources.js",
+            "src/kondor/extensions/chrome/pageresources/chromecontentresources.js",
+        ),
+    ),
+    ResourceGroup(
+        "/scripts",
+        "src/kondor/extensions/chrome/storageevents",
+        (
+            "src/kondor/extensions/chrome/storageevents/chromestoragechanges.js",
+            "src/kondor/extensions/chrome/storageevents/chromestorageevents.js",
+            "src/kondor/extensions/chrome/storageevents/chromecontentstorage.js",
+        ),
+    ),
+    ResourceGroup(
+        "/scripts",
         "src/kondor/extensions/chrome/sessions",
         ("src/kondor/extensions/chrome/sessions/chromesessions.js",),
     ),

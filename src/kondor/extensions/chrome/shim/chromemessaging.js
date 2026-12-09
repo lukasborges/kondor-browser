@@ -62,9 +62,19 @@ function __kondorFrameAnswered(answer) {
     waiting.resolve(answer.responded ? answer.value : waiting.unanswered);
 }
 
+function __kondorFrameAsked(nonce, message) {
+    if (message.kondorResource)
+        __kondorResourceAsked(nonce, message);
+    else if (message.kondorStorageChange)
+        __kondorStorageFromFrame(nonce, message);
+    return Boolean(message.kondorResource || message.kondorStorageChange);
+}
+
 function __kondorFromFrame(nonce, message) {
     if (message.kondorNav)
         return __kondorNavigationFromFrame(nonce, message);
+    if (__kondorFrameAsked(nonce, message))
+        return;
     if (message.kondorPage) {
         __kondorRunUserScripts(nonce, message.kondorPage);
         return __kondorRunRegistered(nonce, message.kondorPage);
