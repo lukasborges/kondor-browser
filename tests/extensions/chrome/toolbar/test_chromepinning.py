@@ -17,7 +17,7 @@ from tests.extensions.panel.toolbarharness import ToolBar, icon_size_of
 pytestmark = pytest.mark.no_qt_log
 CHROME_ID = "abcdefghijklmnopabcdefghijklmnop"
 CHROME_NAME = "Chrome Sample"
-ICON_BOX = 22
+EXTENSION_ICON = 16
 BIG_ICON = 128
 BUTTON = "chromeActionButton"
 
@@ -68,14 +68,13 @@ def test_unpinned_chrome_extension_has_no_toolbar_button(toolbar: ToolBar) -> No
     assert chrome_button(toolbar) is None
 
 
-def test_pinned_chrome_extension_gets_a_button_with_a_toolbar_sized_icon(toolbar: ToolBar) -> None:
+def test_a_pinned_extension_icon_is_smaller_than_the_toolbar_icons(toolbar: ToolBar) -> None:
     ExtensionManager.instance().setPinned(CHROME_ID, True)
     toolbar.qtbot.waitUntil(lambda: chrome_button(toolbar) is not None)
     button = chrome_button(toolbar)
     toolbar.qtbot.waitUntil(lambda: not icon_size_of(button).isEmpty())
     size = icon_size_of(button)
-    assert size.width() <= ICON_BOX
-    assert size.height() <= ICON_BOX
+    assert (size.width(), size.height()) == (EXTENSION_ICON, EXTENSION_ICON)
 
 
 def test_unpinning_removes_the_chrome_button(toolbar: ToolBar) -> None:

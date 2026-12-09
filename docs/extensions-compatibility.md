@@ -1175,7 +1175,7 @@ Kondor installs Chrome extensions itself; it starts with none installed.
   - **Remote Control.** It needs Remote Control when the extension uses `debugger`. The dialog then offers to turn it on.
   - **Verdict.** The add dialog lists what the extension will be able to do. An extension that would not work still shows "Add Anyway".
 - **Where they live.** Files go in `<AppData>/chrome-extensions/<id>/`, and records in `installs.json` there. They load at every start; turned-off ones are not loaded.
-- **Toolbar.** A new extension's button goes in the Extensions panel. Only pinned ones get a toolbar button, with a 16 pixel icon. The popup of an unpinned one opens under the Extensions button.
+- **Toolbar.** A new extension's button goes in the Extensions panel. Only pinned ones get a toolbar button, with an icon three quarters the size of the other toolbar icons (16 pixels next to 22), since an extension's picture fills its square while the theme's icons leave a margin. The popup of an unpinned one opens under the Extensions button.
 - **Updates.** With "Update extensions automatically" on, Kondor checks the store a few seconds after start and every 24 hours. It installs newer versions of extensions that came from the store. It skips an update whose check says it would not work, and one whose package has another id.
 - **Kondor's own extensions.** They are retired. Installed ones keep working, marked as retired. "Replace…" and "Find Replacements…" add the Chrome extension recommended in the table above, and Kondor removes the old one once the new one is added. Clean Links and Mouse Gestures have no replacement yet.
 

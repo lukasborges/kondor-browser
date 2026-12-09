@@ -21,6 +21,7 @@ RowLayout {
     readonly property int toolbarIconSize: extensionsButton.icon.width > 0
                                            ? extensionsButton.icon.width
                                            : Kirigami.Units.iconSizes.smallMedium
+    readonly property int extensionIconSize: Math.floor(toolbarIconSize * 3 / 4)
 
     visible: tabs.currentTab !== null && hasAnyAction
 
@@ -97,7 +98,7 @@ RowLayout {
 
         ChromeActionButton {
             actionState: root.actionOf(modelData, root.chromeActions)
-            iconSize: root.toolbarIconSize
+            iconSize: root.extensionIconSize
             tab: root.tabs.currentTab
             tabs: root.tabs
         }
