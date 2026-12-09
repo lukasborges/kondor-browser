@@ -13,6 +13,16 @@
     </message>
 </context>
 <context>
+    <name>ExtensionsMigrationMessage</name>
+    <message numerus="yes">
+        <source>Kondor now uses Chrome extensions. Your %n Kondor extension(s) keep working for now, but get no more updates.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>GeneralPerformanceTab</name>
     <message numerus="yes">
         <source>%n minute(s)</source>
