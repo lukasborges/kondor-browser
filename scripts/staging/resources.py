@@ -150,6 +150,16 @@ RESOURCE_GROUPS = (
     ),
     ResourceGroup(
         "/scripts",
+        "src/kondor/extensions/chrome/kept",
+        ("src/kondor/extensions/chrome/kept/chromekept.js",),
+    ),
+    ResourceGroup(
+        "/scripts",
+        "src/kondor/extensions/chrome/privacy",
+        ("src/kondor/extensions/chrome/privacy/chromeprivacy.js",),
+    ),
+    ResourceGroup(
+        "/scripts",
         "src/kondor/browser/media",
         (
             "src/kondor/browser/media/mediasession.js",

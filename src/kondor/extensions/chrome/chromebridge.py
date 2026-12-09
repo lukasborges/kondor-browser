@@ -2,6 +2,7 @@ import secrets
 from dataclasses import replace
 from typing import Any, ClassVar
 
+import shiboken6
 from PySide6.QtCore import QObject, QUrlQuery
 from PySide6.QtNetwork import QHostAddress
 from PySide6.QtWebSockets import QWebSocket, QWebSocketServer
@@ -144,8 +145,13 @@ class ChromeBridge(QObject):
         if client in self._clients:
             self._clients.remove(client)
         self._debugger.forget_client(client)
-        NativePorts.instance().keep_only([left.extension_id() for left in self._clients])
-        client.socket.deleteLater()
+        NativePorts.instance().keep_only(self.connected_extensions())
+        if shiboken6.isValid(client.socket):
+            client.socket.deleteLater()
+
+    def connected_extensions(self) -> list[str]:
+        clients = [client for client in self._clients if shiboken6.isValid(client.socket)]
+        return [client.extension_id() for client in clients]
 
     def broadcast(self, event: str, args: list[Any]) -> None:
         for client in self._clients:

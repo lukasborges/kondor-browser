@@ -2,6 +2,7 @@ import re
 from pathlib import Path
 
 from kondor.extensions.chrome.check.apisupport import (
+    ANSWERED_WITHOUT_EFFECT,
     MISSING_NAMESPACES,
     OPTIONAL_NAMESPACES,
     SUPPORTED_NAMESPACES,
@@ -63,4 +64,8 @@ def test_supported_and_missing_namespaces_do_not_overlap() -> None:
 
 
 def test_every_shim_namespace_is_listed_as_supported() -> None:
-    assert shim_namespaces() <= SUPPORTED_NAMESPACES
+    assert shim_namespaces() <= SUPPORTED_NAMESPACES | ANSWERED_WITHOUT_EFFECT
+
+
+def test_a_namespace_answered_without_effect_still_counts_as_missing() -> None:
+    assert set(MISSING_NAMESPACES) >= ANSWERED_WITHOUT_EFFECT

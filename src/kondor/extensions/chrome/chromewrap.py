@@ -20,6 +20,7 @@ from kondor.extensions.chrome.wrap.scriptinghosts import content_shim_entry
 
 SHIM_RESOURCES = (
     ":/scripts/chrometrueversion.js",
+    ":/scripts/chromekept.js",
     ":/scripts/chromeshim.js",
     ":/scripts/chromemessaging.js",
     ":/scripts/chromemenus.js",
@@ -41,6 +42,7 @@ SHIM_RESOURCES = (
     ":/scripts/chrometabscripts.js",
     ":/scripts/chromesessions.js",
     ":/scripts/chromenative.js",
+    ":/scripts/chromeprivacy.js",
     ":/scripts/chromei18n.js",
     ":/scripts/chromepageresources.js",
     ":/scripts/chromestoragechanges.js",

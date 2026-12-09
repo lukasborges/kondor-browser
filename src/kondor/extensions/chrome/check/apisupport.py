@@ -37,6 +37,7 @@ SUPPORTED_NAMESPACES = frozenset(
         "windows",
     }
 )
+ANSWERED_WITHOUT_EFFECT = frozenset({"privacy"})
 OPTIONAL_NAMESPACES = frozenset({"dom", "fontSettings", "theme", "webRequest"})
 BLOCKING_WEB_REQUESTS: str = QT_TRANSLATE_NOOP("ExtensionCheck", "blocking web requests")
 MISSING_NAMESPACES: dict[str, str] = {

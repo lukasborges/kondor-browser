@@ -176,12 +176,6 @@ function __kondorChromeNamespace(name, spec) {
     return new Proxy(target, { get: (object, key) => __kondorChromeMember(object, name, key) });
 }
 
-function __kondorChromeDefine(owner, name, value) {
-    Object.defineProperty(owner, name, {
-        value: value, configurable: true, enumerable: true, writable: true
-    });
-}
-
 function __kondorChromeListenForWake() {
     if (chrome.runtime && chrome.runtime.onMessage)
         chrome.runtime.onMessage.addListener((message) => message && message.kondorWake ? false : undefined);

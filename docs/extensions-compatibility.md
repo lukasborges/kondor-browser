@@ -93,6 +93,9 @@ Kondor now fills in part of the browser-layer APIs itself, for extensions loaded
     folder you pass is never changed.
   - In the copy, a wrapper service worker loads `kondor-chrome-shim.js` before the extension's own
     worker. Every extension page loads the shim first too.
+  - The browser builds `chrome.tabs` again in every extension whenever another extension loads,
+    for example right after one is installed, and that used to wipe Kondor's `tabs.query` and
+    the rest. What the shim defines on `chrome` can no longer be replaced.
   - If the extension's own content security policy limits connections (`connect-src` or
     `default-src`), the copy's policy also allows the WebSocket to Kondor. Without this, an
     extension such as Grammarly could not reach any `chrome.*` call Kondor answers.
@@ -520,6 +523,10 @@ Kondor now fills in part of the browser-layer APIs itself, for extensions loaded
       extension's origin as its argument and talks over stdin and stdout, as in Chrome.
     - A host that the app installs for another browser only (Firefox, Brave, Edge) is not
       found; copy or link its manifest into `~/.config/kondor/NativeMessagingHosts/`.
+  - `privacy`: only `services.autofillAddressEnabled`, `autofillCreditCardEnabled` and
+    `passwordSavingEnabled`. `get` answers `false` with `levelOfControl` `not_controllable`,
+    and `set` and `clear` change nothing. It is there so an extension such as Bitwarden,
+    which reads them without checking, does not stop on an error.
   - `sessions`: `getRecentlyClosed`, `restore` and `getDevices`, on the tabs Kondor keeps for
     "Reopen Closed Tab" in each window, the newest first, up to 25. `restore` without a
     `sessionId` reopens the newest one. Closed windows are not kept, so every session is a tab,
