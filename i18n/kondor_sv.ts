@@ -86,23 +86,23 @@
     <name>AddFromLinkDialog</name>
     <message>
         <source>Add Extension from Link</source>
-        <translation type="unfinished"></translation>
+        <translation>Lägg till tillägg från länk</translation>
     </message>
     <message>
         <source>Continue</source>
-        <translation type="unfinished"></translation>
+        <translation>Fortsätt</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Avbryt</translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
         <source>Chrome Web Store link or extension ID:</source>
-        <translation type="unfinished"></translation>
+        <translation>Länk till Chrome Web Store eller tilläggs-ID:</translation>
     </message>
     <message>
         <source>This is not a Chrome Web Store link or extension ID.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det här är ingen länk till Chrome Web Store och inget tilläggs-ID.</translation>
     </message>
 </context>
 <context>
@@ -546,129 +546,129 @@
     <message>
         <source>“%1” was added</source>
         <extracomment>%1 is the extension name</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>“%1” har lagts till</translation>
     </message>
     <message>
         <source>Its button is in the Extensions panel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dess knapp finns i panelen Tillägg.</translation>
     </message>
     <message>
         <source>Remote Control turns on after a restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fjärrstyrning slås på efter en omstart.</translation>
     </message>
     <message>
         <source>Restart Now</source>
-        <translation type="unfinished">Starta om nu</translation>
+        <translation>Starta om nu</translation>
     </message>
     <message>
         <source>Pin to Toolbar</source>
-        <translation type="unfinished">Fäst i verktygsfältet</translation>
+        <translation>Fäst i verktygsfältet</translation>
     </message>
     <message>
         <source>Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Alternativ</translation>
     </message>
 </context>
 <context>
     <name>ChromeExtensionRow</name>
     <message>
         <source>Turn off</source>
-        <translation type="unfinished">Stäng av</translation>
+        <translation>Stäng av</translation>
     </message>
     <message>
         <source>Turn on</source>
-        <translation type="unfinished">Slå på</translation>
+        <translation>Slå på</translation>
     </message>
     <message>
         <source>Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Alternativ</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation type="unfinished">Ta bort</translation>
+        <translation>Ta bort</translation>
     </message>
 </context>
 <context>
     <name>ChromeInstallDetails</name>
     <message>
         <source>It will be able to:</source>
-        <translation type="unfinished">Det kommer att kunna:</translation>
+        <translation>Det kommer att kunna:</translation>
     </message>
     <message>
         <source>Turn on Remote Control</source>
-        <translation type="unfinished"></translation>
+        <translation>Slå på fjärrstyrning</translation>
     </message>
     <message>
         <source>Takes effect after a restart. Private browsing is unavailable while Remote Control is on.</source>
-        <translation type="unfinished"></translation>
+        <translation>Börjar gälla efter en omstart. Privat surfning är inte tillgänglig medan fjärrstyrning är på.</translation>
     </message>
 </context>
 <context>
     <name>ChromeInstallDialog</name>
     <message>
         <source>Downloading to check what it needs…</source>
-        <translation type="unfinished"></translation>
+        <translation>Hämtar för att kontrollera vad det behöver…</translation>
     </message>
     <message>
         <source>Downloading to check what it needs: %1 of %2</source>
         <extracomment>%1 and %2 are data sizes, such as &quot;41 KB&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Hämtar för att kontrollera vad det behöver: %1 av %2</translation>
     </message>
     <message>
         <source>Checking Chrome Extension</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontrollerar Chrome-tillägg</translation>
     </message>
     <message>
         <source>Cannot Add Chrome Extension</source>
-        <translation type="unfinished"></translation>
+        <translation>Kan inte lägga till Chrome-tillägg</translation>
     </message>
     <message>
         <source>Add Chrome Extension</source>
-        <translation type="unfinished"></translation>
+        <translation>Lägg till Chrome-tillägg</translation>
     </message>
     <message>
         <source>Chrome extension</source>
-        <translation type="unfinished"></translation>
+        <translation>Chrome-tillägg</translation>
     </message>
     <message>
         <source>Add “%1” %2?</source>
         <extracomment>%1 is the extension name, %2 its version</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Lägga till “%1” %2?</translation>
     </message>
     <message>
         <source>Add Anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>Lägg till ändå</translation>
     </message>
     <message>
         <source>Add Extension</source>
-        <translation type="unfinished"></translation>
+        <translation>Lägg till tillägg</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished">Stäng</translation>
+        <translation>Stäng</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Avbryt</translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
         <source>From the Chrome Web Store</source>
-        <translation type="unfinished"></translation>
+        <translation>Från Chrome Web Store</translation>
     </message>
 </context>
 <context>
     <name>ChromeReplacements</name>
     <message>
         <source>Works in Kondor.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fungerar i Kondor.</translation>
     </message>
     <message>
         <source>Works in Kondor. The first tab after a first start can keep its banner.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fungerar i Kondor. Den första fliken efter en första start kan behålla sin banderoll.</translation>
     </message>
     <message>
         <source>No replacement yet. %1 stays.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen ersättare ännu. %1 finns kvar.</translation>
     </message>
 </context>
 <context>
@@ -676,7 +676,7 @@
     <message>
         <source>Close Side Panel</source>
         <extracomment>Button that closes the side panel of a Chrome extension</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Stäng sidopanelen</translation>
     </message>
 </context>
 <context>
@@ -684,34 +684,34 @@
     <message>
         <source>%1 is a Chrome extension. Kondor can add it.</source>
         <extracomment>%1 is the extension name, already in bold</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>%1 är ett Chrome-tillägg. Kondor kan lägga till det.</translation>
     </message>
     <message>
         <source>This page</source>
-        <translation type="unfinished"></translation>
+        <translation>Den här sidan</translation>
     </message>
     <message>
         <source>Add to Kondor…</source>
-        <translation type="unfinished"></translation>
+        <translation>Lägg till i Kondor…</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished">Stäng</translation>
+        <translation>Stäng</translation>
     </message>
 </context>
 <context>
     <name>ChromeWebStore</name>
     <message>
         <source>The extension is not available for download</source>
-        <translation type="unfinished"></translation>
+        <translation>Tillägget är inte tillgängligt för hämtning</translation>
     </message>
     <message>
         <source>The extension is too large to download</source>
-        <translation type="unfinished"></translation>
+        <translation>Tillägget är för stort för att hämtas</translation>
     </message>
     <message>
         <source>The update service sent an invalid response</source>
-        <translation type="unfinished"></translation>
+        <translation>Uppdateringstjänsten skickade ett ogiltigt svar</translation>
     </message>
 </context>
 <context>
@@ -1122,235 +1122,235 @@
 <context>
     <name>ExtensionCheck</name>
     <message>
-        <source>talking to apps on your computer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>blocking web requests</source>
-        <translation type="unfinished"></translation>
+        <translation>blockering av webbförfrågningar</translation>
     </message>
     <message>
         <source>accessibility settings</source>
-        <translation type="unfinished"></translation>
+        <translation>tillgänglighetsinställningar</translation>
     </message>
     <message>
         <source>clearing browsing data</source>
-        <translation type="unfinished"></translation>
+        <translation>rensning av webbläsardata</translation>
     </message>
     <message>
         <source>site settings</source>
-        <translation type="unfinished"></translation>
+        <translation>webbplatsinställningar</translation>
     </message>
     <message>
         <source>page-dependent toolbar buttons</source>
-        <translation type="unfinished"></translation>
+        <translation>sidberoende knappar i verktygsfältet</translation>
     </message>
     <message>
         <source>screen sharing</source>
-        <translation type="unfinished"></translation>
+        <translation>skärmdelning</translation>
     </message>
     <message>
         <source>scanners</source>
-        <translation type="unfinished"></translation>
+        <translation>skannrar</translation>
     </message>
     <message>
         <source>custom file systems</source>
-        <translation type="unfinished"></translation>
+        <translation>anpassade filsystem</translation>
     </message>
     <message>
         <source>push messages</source>
-        <translation type="unfinished"></translation>
+        <translation>pushmeddelanden</translation>
     </message>
     <message>
         <source>browsing history</source>
-        <translation type="unfinished"></translation>
+        <translation>webbhistoriken</translation>
     </message>
     <message>
         <source>saving pages</source>
-        <translation type="unfinished"></translation>
+        <translation>sparande av sidor</translation>
     </message>
     <message>
         <source>client certificates</source>
-        <translation type="unfinished"></translation>
+        <translation>klientcertifikat</translation>
     </message>
     <message>
         <source>keeping the computer awake</source>
-        <translation type="unfinished"></translation>
+        <translation>möjlighet att hålla datorn vaken</translation>
     </message>
     <message>
         <source>printers</source>
-        <translation type="unfinished"></translation>
+        <translation>skrivare</translation>
     </message>
     <message>
         <source>printing</source>
-        <translation type="unfinished"></translation>
+        <translation>utskrift</translation>
     </message>
     <message>
         <source>privacy settings</source>
-        <translation type="unfinished"></translation>
+        <translation>integritetsinställningar</translation>
     </message>
     <message>
         <source>proxy settings</source>
-        <translation type="unfinished"></translation>
+        <translation>proxyinställningar</translation>
     </message>
     <message>
         <source>the reading list</source>
-        <translation type="unfinished"></translation>
+        <translation>läslistan</translation>
     </message>
     <message>
         <source>search engines</source>
-        <translation type="unfinished"></translation>
+        <translation>sökmotorer</translation>
     </message>
     <message>
         <source>system information</source>
-        <translation type="unfinished"></translation>
+        <translation>systeminformation</translation>
     </message>
     <message>
         <source>recording tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>inspelning av flikar</translation>
     </message>
     <message>
         <source>most visited sites</source>
-        <translation type="unfinished"></translation>
+        <translation>mest besökta webbplatser</translation>
     </message>
     <message>
         <source>text to speech</source>
-        <translation type="unfinished"></translation>
+        <translation>talsyntes</translation>
     </message>
     <message>
         <source>text-to-speech voices</source>
-        <translation type="unfinished"></translation>
+        <translation>röster för talsyntes</translation>
     </message>
     <message>
         <source>VPN connections</source>
-        <translation type="unfinished"></translation>
+        <translation>VPN-anslutningar</translation>
     </message>
     <message>
         <source>changing the search engine or home page</source>
-        <translation type="unfinished"></translation>
+        <translation>byte av sökmotor eller startsida</translation>
     </message>
     <message>
         <source>replacing browser pages</source>
-        <translation type="unfinished"></translation>
+        <translation>ersättning av webbläsarsidor</translation>
     </message>
     <message>
         <source>developer tools panels</source>
-        <translation type="unfinished"></translation>
+        <translation>paneler i utvecklarverktygen</translation>
     </message>
     <message>
         <source>address bar keywords</source>
-        <translation type="unfinished"></translation>
+        <translation>nyckelord i adressfältet</translation>
     </message>
     <message>
         <source>Not available in Kondor</source>
-        <translation type="unfinished"></translation>
+        <translation>Inte tillgängligt i Kondor</translation>
     </message>
     <message>
         <source>See and control your tabs and windows</source>
-        <translation type="unfinished"></translation>
+        <translation>Se och styra dina flikar och fönster</translation>
     </message>
     <message>
         <source>Control pages like a developer tool</source>
-        <translation type="unfinished"></translation>
+        <translation>Styra sidor som ett utvecklarverktyg</translation>
     </message>
     <message>
         <source>Only while Remote Control is on</source>
-        <translation type="unfinished"></translation>
+        <translation>Bara medan fjärrstyrning är på</translation>
     </message>
     <message>
         <source>Read and change your bookmarks</source>
-        <translation type="unfinished"></translation>
+        <translation>Läsa och ändra dina bokmärken</translation>
     </message>
     <message>
         <source>Manage your downloads</source>
-        <translation type="unfinished"></translation>
+        <translation>Hantera dina nedladdningar</translation>
     </message>
     <message>
         <source>Read and change cookies</source>
-        <translation type="unfinished"></translation>
+        <translation>Läsa och ändra kakor</translation>
     </message>
     <message>
         <source>Read and change your browsing history</source>
-        <translation type="unfinished"></translation>
+        <translation>Läsa och ändra din webbhistorik</translation>
     </message>
     <message>
         <source>Read what you copy</source>
-        <translation type="unfinished"></translation>
+        <translation>Läsa det du kopierar</translation>
     </message>
     <message>
         <source>Change what you copy</source>
-        <translation type="unfinished"></translation>
+        <translation>Ändra det du kopierar</translation>
     </message>
     <message>
         <source>Show notifications</source>
-        <translation type="unfinished">Visa aviseringar</translation>
+        <translation>Visa aviseringar</translation>
     </message>
     <message>
         <source>Block content on pages</source>
-        <translation type="unfinished"></translation>
+        <translation>Blockera innehåll på sidor</translation>
     </message>
     <message>
         <source>See your network traffic</source>
-        <translation type="unfinished"></translation>
+        <translation>Se din nätverkstrafik</translation>
     </message>
     <message>
         <source>Block or change network requests</source>
-        <translation type="unfinished"></translation>
+        <translation>Blockera eller ändra nätverksförfrågningar</translation>
     </message>
     <message>
         <source>Change your proxy settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Ändra dina proxyinställningar</translation>
     </message>
     <message>
         <source>Talk to apps on your computer</source>
-        <translation type="unfinished"></translation>
+        <translation>Kommunicera med appar på din dator</translation>
     </message>
     <message>
         <source>Read text aloud</source>
-        <translation type="unfinished"></translation>
+        <translation>Läsa upp text</translation>
     </message>
     <message>
         <source>Sign you in to online accounts</source>
-        <translation type="unfinished"></translation>
+        <translation>Logga in dig på onlinekonton</translation>
     </message>
     <message>
         <source>Run your user scripts on pages</source>
-        <translation type="unfinished"></translation>
+        <translation>Köra dina användarskript på sidor</translation>
     </message>
     <message>
         <source>Manage your other extensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Hantera dina andra tillägg</translation>
     </message>
     <message>
         <source>Does not work in Kondor yet: needs %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Fungerar inte i Kondor ännu: behöver %1</translation>
     </message>
     <message>
         <source>Controls pages only while Remote Control is on</source>
-        <translation type="unfinished"></translation>
+        <translation>Styr sidor bara medan fjärrstyrning är på</translation>
     </message>
     <message>
         <source>This extension would not work in Kondor yet: it needs %1, which Kondor does not offer to Chrome extensions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det här tillägget skulle inte fungera i Kondor ännu: det behöver %1, vilket Kondor inte erbjuder Chrome-tillägg.</translation>
     </message>
     <message>
         <source>To control pages, this extension needs Remote Control, which is off.</source>
-        <translation type="unfinished"></translation>
+        <translation>För att styra sidor behöver det här tillägget fjärrstyrning, som är avstängd.</translation>
+    </message>
+    <message>
+        <source>Some of its features will not work in Kondor yet: %1.</source>
+        <translation>Vissa av dess funktioner fungerar inte i Kondor än: %1.</translation>
     </message>
 </context>
 <context>
     <name>ExtensionDelegate</name>
     <message>
         <source>Retired Kondor extension</source>
-        <translation type="unfinished"></translation>
+        <translation>Utfasat Kondor-tillägg</translation>
     </message>
     <message>
         <source>Retired Kondor extension · no replacement yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Utfasat Kondor-tillägg · ingen ersättare ännu</translation>
     </message>
     <message>
         <source>Replace…</source>
-        <translation type="unfinished"></translation>
+        <translation>Ersätt…</translation>
     </message>
     <message>
         <source>Update…</source>
@@ -1562,14 +1562,14 @@
     <name>ExtensionsMigrationMessage</name>
     <message numerus="yes">
         <source>Kondor now uses Chrome extensions. Your %n Kondor extension(s) keep working for now, but get no more updates.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Kondor använder nu Chrome-tillägg. Ditt %n Kondor-tillägg fortsätter att fungera tills vidare, men får inga fler uppdateringar.</numerusform>
+            <numerusform>Kondor använder nu Chrome-tillägg. Dina %n Kondor-tillägg fortsätter att fungera tills vidare, men får inga fler uppdateringar.</numerusform>
         </translation>
     </message>
     <message>
         <source>Find Replacements…</source>
-        <translation type="unfinished"></translation>
+        <translation>Hitta ersättare…</translation>
     </message>
 </context>
 <context>
@@ -1584,7 +1584,7 @@
     </message>
     <message>
         <source>Add from Link…</source>
-        <translation type="unfinished"></translation>
+        <translation>Lägg till från länk…</translation>
     </message>
     <message>
         <source>Install from File…</source>
@@ -1596,7 +1596,7 @@
     </message>
     <message>
         <source>Extensions and user scripts (*.crx *.kondorext *.user.js)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tillägg och användarskript (*.crx *.kondorext *.user.js)</translation>
     </message>
     <message>
         <source>Remove</source>
@@ -1608,7 +1608,7 @@
     </message>
     <message>
         <source>Extensions add features to Kondor. Get them from the Chrome Web Store.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tillägg ger Kondor fler funktioner. Hämta dem från Chrome Web Store.</translation>
     </message>
     <message>
         <source>Install Extension</source>
@@ -1620,7 +1620,7 @@
     </message>
     <message>
         <source>Chrome extensions (*.crx)</source>
-        <translation type="unfinished"></translation>
+        <translation>Chrome-tillägg (*.crx)</translation>
     </message>
     <message>
         <source>Remove Extension</source>
@@ -3057,19 +3057,19 @@
     <name>ReplaceExtensionsDialog</name>
     <message>
         <source>Replace Kondor Extensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Ersätt Kondor-tillägg</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished">Stäng</translation>
+        <translation>Stäng</translation>
     </message>
     <message>
         <source>Each Kondor extension is removed when you add its replacement.</source>
-        <translation type="unfinished"></translation>
+        <translation>Varje Kondor-tillägg tas bort när du lägger till dess ersättare.</translation>
     </message>
     <message>
         <source>Add…</source>
-        <translation type="unfinished"></translation>
+        <translation>Lägg till…</translation>
     </message>
 </context>
 <context>

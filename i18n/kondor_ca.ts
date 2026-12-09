@@ -86,23 +86,23 @@
     <name>AddFromLinkDialog</name>
     <message>
         <source>Add Extension from Link</source>
-        <translation type="unfinished"></translation>
+        <translation>Afegeix una extensió des d&apos;un enllaç</translation>
     </message>
     <message>
         <source>Continue</source>
-        <translation type="unfinished"></translation>
+        <translation>Continua</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Cancel·la</translation>
+        <translation>Cancel·la</translation>
     </message>
     <message>
         <source>Chrome Web Store link or extension ID:</source>
-        <translation type="unfinished"></translation>
+        <translation>Enllaç de la Chrome Web Store o identificador de l&apos;extensió:</translation>
     </message>
     <message>
         <source>This is not a Chrome Web Store link or extension ID.</source>
-        <translation type="unfinished"></translation>
+        <translation>Això no és cap enllaç de la Chrome Web Store ni cap identificador d&apos;extensió.</translation>
     </message>
 </context>
 <context>
@@ -546,129 +546,129 @@
     <message>
         <source>“%1” was added</source>
         <extracomment>%1 is the extension name</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>S&apos;ha afegit «%1»</translation>
     </message>
     <message>
         <source>Its button is in the Extensions panel.</source>
-        <translation type="unfinished"></translation>
+        <translation>El seu botó és al plafó Extensions.</translation>
     </message>
     <message>
         <source>Remote Control turns on after a restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>El control remot s&apos;activa després de reiniciar.</translation>
     </message>
     <message>
         <source>Restart Now</source>
-        <translation type="unfinished">Reinicia ara</translation>
+        <translation>Reinicia ara</translation>
     </message>
     <message>
         <source>Pin to Toolbar</source>
-        <translation type="unfinished">Fixa a la barra d&apos;eines</translation>
+        <translation>Fixa a la barra d&apos;eines</translation>
     </message>
     <message>
         <source>Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opcions</translation>
     </message>
 </context>
 <context>
     <name>ChromeExtensionRow</name>
     <message>
         <source>Turn off</source>
-        <translation type="unfinished">Desactiva</translation>
+        <translation>Desactiva</translation>
     </message>
     <message>
         <source>Turn on</source>
-        <translation type="unfinished">Activa</translation>
+        <translation>Activa</translation>
     </message>
     <message>
         <source>Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opcions</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation type="unfinished">Elimina</translation>
+        <translation>Elimina</translation>
     </message>
 </context>
 <context>
     <name>ChromeInstallDetails</name>
     <message>
         <source>It will be able to:</source>
-        <translation type="unfinished">Podrà:</translation>
+        <translation>Podrà:</translation>
     </message>
     <message>
         <source>Turn on Remote Control</source>
-        <translation type="unfinished"></translation>
+        <translation>Activa el control remot</translation>
     </message>
     <message>
         <source>Takes effect after a restart. Private browsing is unavailable while Remote Control is on.</source>
-        <translation type="unfinished"></translation>
+        <translation>Té efecte després de reiniciar. La navegació privada no està disponible mentre el control remot estigui activat.</translation>
     </message>
 </context>
 <context>
     <name>ChromeInstallDialog</name>
     <message>
         <source>Downloading to check what it needs…</source>
-        <translation type="unfinished"></translation>
+        <translation>S&apos;està baixant per comprovar què necessita…</translation>
     </message>
     <message>
         <source>Downloading to check what it needs: %1 of %2</source>
         <extracomment>%1 and %2 are data sizes, such as &quot;41 KB&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>S&apos;està baixant per comprovar què necessita: %1 de %2</translation>
     </message>
     <message>
         <source>Checking Chrome Extension</source>
-        <translation type="unfinished"></translation>
+        <translation>Comprovació de l&apos;extensió del Chrome</translation>
     </message>
     <message>
         <source>Cannot Add Chrome Extension</source>
-        <translation type="unfinished"></translation>
+        <translation>No es pot afegir l&apos;extensió del Chrome</translation>
     </message>
     <message>
         <source>Add Chrome Extension</source>
-        <translation type="unfinished"></translation>
+        <translation>Afegeix una extensió del Chrome</translation>
     </message>
     <message>
         <source>Chrome extension</source>
-        <translation type="unfinished"></translation>
+        <translation>Extensió del Chrome</translation>
     </message>
     <message>
         <source>Add “%1” %2?</source>
         <extracomment>%1 is the extension name, %2 its version</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Voleu afegir «%1» %2?</translation>
     </message>
     <message>
         <source>Add Anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>Afegeix igualment</translation>
     </message>
     <message>
         <source>Add Extension</source>
-        <translation type="unfinished"></translation>
+        <translation>Afegeix l&apos;extensió</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished">Tanca</translation>
+        <translation>Tanca</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Cancel·la</translation>
+        <translation>Cancel·la</translation>
     </message>
     <message>
         <source>From the Chrome Web Store</source>
-        <translation type="unfinished"></translation>
+        <translation>De la Chrome Web Store</translation>
     </message>
 </context>
 <context>
     <name>ChromeReplacements</name>
     <message>
         <source>Works in Kondor.</source>
-        <translation type="unfinished"></translation>
+        <translation>Funciona al Kondor.</translation>
     </message>
     <message>
         <source>Works in Kondor. The first tab after a first start can keep its banner.</source>
-        <translation type="unfinished"></translation>
+        <translation>Funciona al Kondor. La primera pestanya després d&apos;una primera arrencada pot conservar el bàner.</translation>
     </message>
     <message>
         <source>No replacement yet. %1 stays.</source>
-        <translation type="unfinished"></translation>
+        <translation>Encara no té substitut. %1 es manté.</translation>
     </message>
 </context>
 <context>
@@ -676,7 +676,7 @@
     <message>
         <source>Close Side Panel</source>
         <extracomment>Button that closes the side panel of a Chrome extension</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Tanca el plafó lateral</translation>
     </message>
 </context>
 <context>
@@ -684,34 +684,34 @@
     <message>
         <source>%1 is a Chrome extension. Kondor can add it.</source>
         <extracomment>%1 is the extension name, already in bold</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>%1 és una extensió del Chrome. El Kondor la pot afegir.</translation>
     </message>
     <message>
         <source>This page</source>
-        <translation type="unfinished"></translation>
+        <translation>Aquesta pàgina</translation>
     </message>
     <message>
         <source>Add to Kondor…</source>
-        <translation type="unfinished"></translation>
+        <translation>Afegeix al Kondor…</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished">Tanca</translation>
+        <translation>Tanca</translation>
     </message>
 </context>
 <context>
     <name>ChromeWebStore</name>
     <message>
         <source>The extension is not available for download</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;extensió no està disponible per a baixar</translation>
     </message>
     <message>
         <source>The extension is too large to download</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;extensió és massa gran per a baixar-la</translation>
     </message>
     <message>
         <source>The update service sent an invalid response</source>
-        <translation type="unfinished"></translation>
+        <translation>El servei d&apos;actualitzacions ha enviat una resposta no vàlida</translation>
     </message>
 </context>
 <context>
@@ -1122,235 +1122,235 @@
 <context>
     <name>ExtensionCheck</name>
     <message>
-        <source>talking to apps on your computer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>blocking web requests</source>
-        <translation type="unfinished"></translation>
+        <translation>el blocatge de sol·licituds web</translation>
     </message>
     <message>
         <source>accessibility settings</source>
-        <translation type="unfinished"></translation>
+        <translation>la configuració d&apos;accessibilitat</translation>
     </message>
     <message>
         <source>clearing browsing data</source>
-        <translation type="unfinished"></translation>
+        <translation>la neteja de les dades de navegació</translation>
     </message>
     <message>
         <source>site settings</source>
-        <translation type="unfinished"></translation>
+        <translation>la configuració dels llocs</translation>
     </message>
     <message>
         <source>page-dependent toolbar buttons</source>
-        <translation type="unfinished"></translation>
+        <translation>els botons de la barra d&apos;eines que depenen de la pàgina</translation>
     </message>
     <message>
         <source>screen sharing</source>
-        <translation type="unfinished"></translation>
+        <translation>la compartició de pantalla</translation>
     </message>
     <message>
         <source>scanners</source>
-        <translation type="unfinished"></translation>
+        <translation>els escàners</translation>
     </message>
     <message>
         <source>custom file systems</source>
-        <translation type="unfinished"></translation>
+        <translation>els sistemes de fitxers personalitzats</translation>
     </message>
     <message>
         <source>push messages</source>
-        <translation type="unfinished"></translation>
+        <translation>els missatges push</translation>
     </message>
     <message>
         <source>browsing history</source>
-        <translation type="unfinished"></translation>
+        <translation>l&apos;historial de navegació</translation>
     </message>
     <message>
         <source>saving pages</source>
-        <translation type="unfinished"></translation>
+        <translation>el desament de pàgines</translation>
     </message>
     <message>
         <source>client certificates</source>
-        <translation type="unfinished"></translation>
+        <translation>els certificats de client</translation>
     </message>
     <message>
         <source>keeping the computer awake</source>
-        <translation type="unfinished"></translation>
+        <translation>la inhibició de la suspensió de l&apos;ordinador</translation>
     </message>
     <message>
         <source>printers</source>
-        <translation type="unfinished"></translation>
+        <translation>les impressores</translation>
     </message>
     <message>
         <source>printing</source>
-        <translation type="unfinished"></translation>
+        <translation>la impressió</translation>
     </message>
     <message>
         <source>privacy settings</source>
-        <translation type="unfinished"></translation>
+        <translation>la configuració de privadesa</translation>
     </message>
     <message>
         <source>proxy settings</source>
-        <translation type="unfinished"></translation>
+        <translation>la configuració del servidor intermediari</translation>
     </message>
     <message>
         <source>the reading list</source>
-        <translation type="unfinished"></translation>
+        <translation>la llista de lectura</translation>
     </message>
     <message>
         <source>search engines</source>
-        <translation type="unfinished"></translation>
+        <translation>els motors de cerca</translation>
     </message>
     <message>
         <source>system information</source>
-        <translation type="unfinished"></translation>
+        <translation>la informació del sistema</translation>
     </message>
     <message>
         <source>recording tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>l&apos;enregistrament de pestanyes</translation>
     </message>
     <message>
         <source>most visited sites</source>
-        <translation type="unfinished"></translation>
+        <translation>els llocs més visitats</translation>
     </message>
     <message>
         <source>text to speech</source>
-        <translation type="unfinished"></translation>
+        <translation>la síntesi de veu</translation>
     </message>
     <message>
         <source>text-to-speech voices</source>
-        <translation type="unfinished"></translation>
+        <translation>les veus de síntesi de veu</translation>
     </message>
     <message>
         <source>VPN connections</source>
-        <translation type="unfinished"></translation>
+        <translation>les connexions VPN</translation>
     </message>
     <message>
         <source>changing the search engine or home page</source>
-        <translation type="unfinished"></translation>
+        <translation>el canvi del motor de cerca o de la pàgina d&apos;inici</translation>
     </message>
     <message>
         <source>replacing browser pages</source>
-        <translation type="unfinished"></translation>
+        <translation>la substitució de pàgines del navegador</translation>
     </message>
     <message>
         <source>developer tools panels</source>
-        <translation type="unfinished"></translation>
+        <translation>els plafons de les eines de desenvolupament</translation>
     </message>
     <message>
         <source>address bar keywords</source>
-        <translation type="unfinished"></translation>
+        <translation>les paraules clau de la barra d&apos;adreces</translation>
     </message>
     <message>
         <source>Not available in Kondor</source>
-        <translation type="unfinished"></translation>
+        <translation>No disponible al Kondor</translation>
     </message>
     <message>
         <source>See and control your tabs and windows</source>
-        <translation type="unfinished"></translation>
+        <translation>Veu i controla les pestanyes i les finestres</translation>
     </message>
     <message>
         <source>Control pages like a developer tool</source>
-        <translation type="unfinished"></translation>
+        <translation>Controla les pàgines com una eina de desenvolupament</translation>
     </message>
     <message>
         <source>Only while Remote Control is on</source>
-        <translation type="unfinished"></translation>
+        <translation>Només mentre el control remot estigui activat</translation>
     </message>
     <message>
         <source>Read and change your bookmarks</source>
-        <translation type="unfinished"></translation>
+        <translation>Llegeix i canvia els marcadors</translation>
     </message>
     <message>
         <source>Manage your downloads</source>
-        <translation type="unfinished"></translation>
+        <translation>Gestiona les baixades</translation>
     </message>
     <message>
         <source>Read and change cookies</source>
-        <translation type="unfinished"></translation>
+        <translation>Llegeix i canvia les galetes</translation>
     </message>
     <message>
         <source>Read and change your browsing history</source>
-        <translation type="unfinished"></translation>
+        <translation>Llegeix i canvia l&apos;historial de navegació</translation>
     </message>
     <message>
         <source>Read what you copy</source>
-        <translation type="unfinished"></translation>
+        <translation>Llegeix el que copieu</translation>
     </message>
     <message>
         <source>Change what you copy</source>
-        <translation type="unfinished"></translation>
+        <translation>Canvia el que copieu</translation>
     </message>
     <message>
         <source>Show notifications</source>
-        <translation type="unfinished">Mostra notificacions</translation>
+        <translation>Mostra notificacions</translation>
     </message>
     <message>
         <source>Block content on pages</source>
-        <translation type="unfinished"></translation>
+        <translation>Bloca contingut a les pàgines</translation>
     </message>
     <message>
         <source>See your network traffic</source>
-        <translation type="unfinished"></translation>
+        <translation>Veu el trànsit de xarxa</translation>
     </message>
     <message>
         <source>Block or change network requests</source>
-        <translation type="unfinished"></translation>
+        <translation>Bloca o canvia les sol·licituds de xarxa</translation>
     </message>
     <message>
         <source>Change your proxy settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Canvia la configuració del servidor intermediari</translation>
     </message>
     <message>
         <source>Talk to apps on your computer</source>
-        <translation type="unfinished"></translation>
+        <translation>Es comunica amb aplicacions de l&apos;ordinador</translation>
     </message>
     <message>
         <source>Read text aloud</source>
-        <translation type="unfinished"></translation>
+        <translation>Llegeix text en veu alta</translation>
     </message>
     <message>
         <source>Sign you in to online accounts</source>
-        <translation type="unfinished"></translation>
+        <translation>Us inicia la sessió en comptes en línia</translation>
     </message>
     <message>
         <source>Run your user scripts on pages</source>
-        <translation type="unfinished"></translation>
+        <translation>Executa els vostres scripts d&apos;usuari a les pàgines</translation>
     </message>
     <message>
         <source>Manage your other extensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Gestiona les altres extensions</translation>
     </message>
     <message>
         <source>Does not work in Kondor yet: needs %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Encara no funciona al Kondor: necessita %1</translation>
     </message>
     <message>
         <source>Controls pages only while Remote Control is on</source>
-        <translation type="unfinished"></translation>
+        <translation>Controla les pàgines només mentre el control remot estigui activat</translation>
     </message>
     <message>
         <source>This extension would not work in Kondor yet: it needs %1, which Kondor does not offer to Chrome extensions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aquesta extensió encara no funcionaria al Kondor: necessita %1, que el Kondor no ofereix a les extensions del Chrome.</translation>
     </message>
     <message>
         <source>To control pages, this extension needs Remote Control, which is off.</source>
-        <translation type="unfinished"></translation>
+        <translation>Per a controlar les pàgines, aquesta extensió necessita el control remot, que està desactivat.</translation>
+    </message>
+    <message>
+        <source>Some of its features will not work in Kondor yet: %1.</source>
+        <translation>Algunes de les seves funcions encara no funcionaran al Kondor: %1.</translation>
     </message>
 </context>
 <context>
     <name>ExtensionDelegate</name>
     <message>
         <source>Retired Kondor extension</source>
-        <translation type="unfinished"></translation>
+        <translation>Extensió del Kondor retirada</translation>
     </message>
     <message>
         <source>Retired Kondor extension · no replacement yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Extensió del Kondor retirada · encara sense substitut</translation>
     </message>
     <message>
         <source>Replace…</source>
-        <translation type="unfinished"></translation>
+        <translation>Reemplaça…</translation>
     </message>
     <message>
         <source>Update…</source>
@@ -1562,14 +1562,14 @@
     <name>ExtensionsMigrationMessage</name>
     <message numerus="yes">
         <source>Kondor now uses Chrome extensions. Your %n Kondor extension(s) keep working for now, but get no more updates.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>El Kondor ara utilitza extensions del Chrome. La vostra %n extensió del Kondor continua funcionant de moment, però ja no rep actualitzacions.</numerusform>
+            <numerusform>El Kondor ara utilitza extensions del Chrome. Les vostres %n extensions del Kondor continuen funcionant de moment, però ja no reben actualitzacions.</numerusform>
         </translation>
     </message>
     <message>
         <source>Find Replacements…</source>
-        <translation type="unfinished"></translation>
+        <translation>Cerca substituts…</translation>
     </message>
 </context>
 <context>
@@ -1584,7 +1584,7 @@
     </message>
     <message>
         <source>Add from Link…</source>
-        <translation type="unfinished"></translation>
+        <translation>Afegeix des d&apos;un enllaç…</translation>
     </message>
     <message>
         <source>Install from File…</source>
@@ -1596,7 +1596,7 @@
     </message>
     <message>
         <source>Extensions and user scripts (*.crx *.kondorext *.user.js)</source>
-        <translation type="unfinished"></translation>
+        <translation>Extensions i scripts d&apos;usuari (*.crx *.kondorext *.user.js)</translation>
     </message>
     <message>
         <source>Remove</source>
@@ -1608,7 +1608,7 @@
     </message>
     <message>
         <source>Extensions add features to Kondor. Get them from the Chrome Web Store.</source>
-        <translation type="unfinished"></translation>
+        <translation>Les extensions afegeixen funcions al Kondor. Obteniu-les a la Chrome Web Store.</translation>
     </message>
     <message>
         <source>Install Extension</source>
@@ -1620,7 +1620,7 @@
     </message>
     <message>
         <source>Chrome extensions (*.crx)</source>
-        <translation type="unfinished"></translation>
+        <translation>Extensions del Chrome (*.crx)</translation>
     </message>
     <message>
         <source>Remove Extension</source>
@@ -3057,19 +3057,19 @@
     <name>ReplaceExtensionsDialog</name>
     <message>
         <source>Replace Kondor Extensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Reemplaça les extensions del Kondor</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished">Tanca</translation>
+        <translation>Tanca</translation>
     </message>
     <message>
         <source>Each Kondor extension is removed when you add its replacement.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cada extensió del Kondor s&apos;elimina quan n&apos;afegiu el substitut.</translation>
     </message>
     <message>
         <source>Add…</source>
-        <translation type="unfinished"></translation>
+        <translation>Afegeix…</translation>
     </message>
 </context>
 <context>

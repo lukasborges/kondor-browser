@@ -86,23 +86,23 @@
     <name>AddFromLinkDialog</name>
     <message>
         <source>Add Extension from Link</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi estensione da link</translation>
     </message>
     <message>
         <source>Continue</source>
-        <translation type="unfinished"></translation>
+        <translation>Continua</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annulla</translation>
+        <translation>Annulla</translation>
     </message>
     <message>
         <source>Chrome Web Store link or extension ID:</source>
-        <translation type="unfinished"></translation>
+        <translation>Link del Chrome Web Store o ID dell&apos;estensione:</translation>
     </message>
     <message>
         <source>This is not a Chrome Web Store link or extension ID.</source>
-        <translation type="unfinished"></translation>
+        <translation>Non è un link del Chrome Web Store né un ID di estensione.</translation>
     </message>
 </context>
 <context>
@@ -546,129 +546,129 @@
     <message>
         <source>“%1” was added</source>
         <extracomment>%1 is the extension name</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>«%1» è stata aggiunta</translation>
     </message>
     <message>
         <source>Its button is in the Extensions panel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il suo pulsante si trova nel pannello Estensioni.</translation>
     </message>
     <message>
         <source>Remote Control turns on after a restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il controllo remoto si attiva dopo un riavvio.</translation>
     </message>
     <message>
         <source>Restart Now</source>
-        <translation type="unfinished">Riavvia ora</translation>
+        <translation>Riavvia ora</translation>
     </message>
     <message>
         <source>Pin to Toolbar</source>
-        <translation type="unfinished">Fissa alla barra degli strumenti</translation>
+        <translation>Fissa alla barra degli strumenti</translation>
     </message>
     <message>
         <source>Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni</translation>
     </message>
 </context>
 <context>
     <name>ChromeExtensionRow</name>
     <message>
         <source>Turn off</source>
-        <translation type="unfinished">Disattiva</translation>
+        <translation>Disattiva</translation>
     </message>
     <message>
         <source>Turn on</source>
-        <translation type="unfinished">Attiva</translation>
+        <translation>Attiva</translation>
     </message>
     <message>
         <source>Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation type="unfinished">Rimuovi</translation>
+        <translation>Rimuovi</translation>
     </message>
 </context>
 <context>
     <name>ChromeInstallDetails</name>
     <message>
         <source>It will be able to:</source>
-        <translation type="unfinished">Potrà:</translation>
+        <translation>Potrà:</translation>
     </message>
     <message>
         <source>Turn on Remote Control</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva il controllo remoto</translation>
     </message>
     <message>
         <source>Takes effect after a restart. Private browsing is unavailable while Remote Control is on.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ha effetto dopo un riavvio. La navigazione privata non è disponibile mentre il controllo remoto è attivo.</translation>
     </message>
 </context>
 <context>
     <name>ChromeInstallDialog</name>
     <message>
         <source>Downloading to check what it needs…</source>
-        <translation type="unfinished"></translation>
+        <translation>Download in corso per verificare di cosa ha bisogno…</translation>
     </message>
     <message>
         <source>Downloading to check what it needs: %1 of %2</source>
         <extracomment>%1 and %2 are data sizes, such as &quot;41 KB&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Download in corso per verificare di cosa ha bisogno: %1 di %2</translation>
     </message>
     <message>
         <source>Checking Chrome Extension</source>
-        <translation type="unfinished"></translation>
+        <translation>Verifica dell&apos;estensione di Chrome</translation>
     </message>
     <message>
         <source>Cannot Add Chrome Extension</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile aggiungere l&apos;estensione di Chrome</translation>
     </message>
     <message>
         <source>Add Chrome Extension</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi estensione di Chrome</translation>
     </message>
     <message>
         <source>Chrome extension</source>
-        <translation type="unfinished"></translation>
+        <translation>Estensione di Chrome</translation>
     </message>
     <message>
         <source>Add “%1” %2?</source>
         <extracomment>%1 is the extension name, %2 its version</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungere «%1» %2?</translation>
     </message>
     <message>
         <source>Add Anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi comunque</translation>
     </message>
     <message>
         <source>Add Extension</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi estensione</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished">Chiudi</translation>
+        <translation>Chiudi</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annulla</translation>
+        <translation>Annulla</translation>
     </message>
     <message>
         <source>From the Chrome Web Store</source>
-        <translation type="unfinished"></translation>
+        <translation>Dal Chrome Web Store</translation>
     </message>
 </context>
 <context>
     <name>ChromeReplacements</name>
     <message>
         <source>Works in Kondor.</source>
-        <translation type="unfinished"></translation>
+        <translation>Funziona in Kondor.</translation>
     </message>
     <message>
         <source>Works in Kondor. The first tab after a first start can keep its banner.</source>
-        <translation type="unfinished"></translation>
+        <translation>Funziona in Kondor. La prima scheda dopo il primo avvio può mantenere il banner.</translation>
     </message>
     <message>
         <source>No replacement yet. %1 stays.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ancora nessun sostituto. %1 resta.</translation>
     </message>
 </context>
 <context>
@@ -676,7 +676,7 @@
     <message>
         <source>Close Side Panel</source>
         <extracomment>Button that closes the side panel of a Chrome extension</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Chiudi pannello laterale</translation>
     </message>
 </context>
 <context>
@@ -684,34 +684,34 @@
     <message>
         <source>%1 is a Chrome extension. Kondor can add it.</source>
         <extracomment>%1 is the extension name, already in bold</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>%1 è un&apos;estensione di Chrome. Kondor può aggiungerla.</translation>
     </message>
     <message>
         <source>This page</source>
-        <translation type="unfinished"></translation>
+        <translation>Questa pagina</translation>
     </message>
     <message>
         <source>Add to Kondor…</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi a Kondor…</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished">Chiudi</translation>
+        <translation>Chiudi</translation>
     </message>
 </context>
 <context>
     <name>ChromeWebStore</name>
     <message>
         <source>The extension is not available for download</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;estensione non è disponibile per il download</translation>
     </message>
     <message>
         <source>The extension is too large to download</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;estensione è troppo grande per essere scaricata</translation>
     </message>
     <message>
         <source>The update service sent an invalid response</source>
-        <translation type="unfinished"></translation>
+        <translation>Il servizio di aggiornamento ha inviato una risposta non valida</translation>
     </message>
 </context>
 <context>
@@ -1122,235 +1122,235 @@
 <context>
     <name>ExtensionCheck</name>
     <message>
-        <source>talking to apps on your computer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>blocking web requests</source>
-        <translation type="unfinished"></translation>
+        <translation>il blocco delle richieste web</translation>
     </message>
     <message>
         <source>accessibility settings</source>
-        <translation type="unfinished"></translation>
+        <translation>le impostazioni di accessibilità</translation>
     </message>
     <message>
         <source>clearing browsing data</source>
-        <translation type="unfinished"></translation>
+        <translation>la cancellazione dei dati di navigazione</translation>
     </message>
     <message>
         <source>site settings</source>
-        <translation type="unfinished"></translation>
+        <translation>le impostazioni dei siti</translation>
     </message>
     <message>
         <source>page-dependent toolbar buttons</source>
-        <translation type="unfinished"></translation>
+        <translation>i pulsanti della barra degli strumenti che dipendono dalla pagina</translation>
     </message>
     <message>
         <source>screen sharing</source>
-        <translation type="unfinished"></translation>
+        <translation>la condivisione dello schermo</translation>
     </message>
     <message>
         <source>scanners</source>
-        <translation type="unfinished"></translation>
+        <translation>gli scanner</translation>
     </message>
     <message>
         <source>custom file systems</source>
-        <translation type="unfinished"></translation>
+        <translation>i file system personalizzati</translation>
     </message>
     <message>
         <source>push messages</source>
-        <translation type="unfinished"></translation>
+        <translation>i messaggi push</translation>
     </message>
     <message>
         <source>browsing history</source>
-        <translation type="unfinished"></translation>
+        <translation>la cronologia di navigazione</translation>
     </message>
     <message>
         <source>saving pages</source>
-        <translation type="unfinished"></translation>
+        <translation>il salvataggio delle pagine</translation>
     </message>
     <message>
         <source>client certificates</source>
-        <translation type="unfinished"></translation>
+        <translation>i certificati client</translation>
     </message>
     <message>
         <source>keeping the computer awake</source>
-        <translation type="unfinished"></translation>
+        <translation>il blocco della sospensione del computer</translation>
     </message>
     <message>
         <source>printers</source>
-        <translation type="unfinished"></translation>
+        <translation>le stampanti</translation>
     </message>
     <message>
         <source>printing</source>
-        <translation type="unfinished"></translation>
+        <translation>la stampa</translation>
     </message>
     <message>
         <source>privacy settings</source>
-        <translation type="unfinished"></translation>
+        <translation>le impostazioni della privacy</translation>
     </message>
     <message>
         <source>proxy settings</source>
-        <translation type="unfinished"></translation>
+        <translation>le impostazioni del proxy</translation>
     </message>
     <message>
         <source>the reading list</source>
-        <translation type="unfinished"></translation>
+        <translation>l&apos;elenco di lettura</translation>
     </message>
     <message>
         <source>search engines</source>
-        <translation type="unfinished"></translation>
+        <translation>i motori di ricerca</translation>
     </message>
     <message>
         <source>system information</source>
-        <translation type="unfinished"></translation>
+        <translation>le informazioni di sistema</translation>
     </message>
     <message>
         <source>recording tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>la registrazione delle schede</translation>
     </message>
     <message>
         <source>most visited sites</source>
-        <translation type="unfinished"></translation>
+        <translation>i siti più visitati</translation>
     </message>
     <message>
         <source>text to speech</source>
-        <translation type="unfinished"></translation>
+        <translation>la sintesi vocale</translation>
     </message>
     <message>
         <source>text-to-speech voices</source>
-        <translation type="unfinished"></translation>
+        <translation>le voci di sintesi vocale</translation>
     </message>
     <message>
         <source>VPN connections</source>
-        <translation type="unfinished"></translation>
+        <translation>le connessioni VPN</translation>
     </message>
     <message>
         <source>changing the search engine or home page</source>
-        <translation type="unfinished"></translation>
+        <translation>la modifica del motore di ricerca o della pagina iniziale</translation>
     </message>
     <message>
         <source>replacing browser pages</source>
-        <translation type="unfinished"></translation>
+        <translation>la sostituzione delle pagine del browser</translation>
     </message>
     <message>
         <source>developer tools panels</source>
-        <translation type="unfinished"></translation>
+        <translation>i pannelli degli strumenti di sviluppo</translation>
     </message>
     <message>
         <source>address bar keywords</source>
-        <translation type="unfinished"></translation>
+        <translation>le parole chiave della barra degli indirizzi</translation>
     </message>
     <message>
         <source>Not available in Kondor</source>
-        <translation type="unfinished"></translation>
+        <translation>Non disponibile in Kondor</translation>
     </message>
     <message>
         <source>See and control your tabs and windows</source>
-        <translation type="unfinished"></translation>
+        <translation>Vedere e controllare schede e finestre</translation>
     </message>
     <message>
         <source>Control pages like a developer tool</source>
-        <translation type="unfinished"></translation>
+        <translation>Controllare le pagine come uno strumento di sviluppo</translation>
     </message>
     <message>
         <source>Only while Remote Control is on</source>
-        <translation type="unfinished"></translation>
+        <translation>Solo mentre il controllo remoto è attivo</translation>
     </message>
     <message>
         <source>Read and change your bookmarks</source>
-        <translation type="unfinished"></translation>
+        <translation>Leggere e modificare i segnalibri</translation>
     </message>
     <message>
         <source>Manage your downloads</source>
-        <translation type="unfinished"></translation>
+        <translation>Gestire i download</translation>
     </message>
     <message>
         <source>Read and change cookies</source>
-        <translation type="unfinished"></translation>
+        <translation>Leggere e modificare i cookie</translation>
     </message>
     <message>
         <source>Read and change your browsing history</source>
-        <translation type="unfinished"></translation>
+        <translation>Leggere e modificare la cronologia di navigazione</translation>
     </message>
     <message>
         <source>Read what you copy</source>
-        <translation type="unfinished"></translation>
+        <translation>Leggere ciò che copi</translation>
     </message>
     <message>
         <source>Change what you copy</source>
-        <translation type="unfinished"></translation>
+        <translation>Modificare ciò che copi</translation>
     </message>
     <message>
         <source>Show notifications</source>
-        <translation type="unfinished">Mostrare notifiche</translation>
+        <translation>Mostrare notifiche</translation>
     </message>
     <message>
         <source>Block content on pages</source>
-        <translation type="unfinished"></translation>
+        <translation>Bloccare contenuti nelle pagine</translation>
     </message>
     <message>
         <source>See your network traffic</source>
-        <translation type="unfinished"></translation>
+        <translation>Vedere il traffico di rete</translation>
     </message>
     <message>
         <source>Block or change network requests</source>
-        <translation type="unfinished"></translation>
+        <translation>Bloccare o modificare le richieste di rete</translation>
     </message>
     <message>
         <source>Change your proxy settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Modificare le impostazioni del proxy</translation>
     </message>
     <message>
         <source>Talk to apps on your computer</source>
-        <translation type="unfinished"></translation>
+        <translation>Comunicare con le app del computer</translation>
     </message>
     <message>
         <source>Read text aloud</source>
-        <translation type="unfinished"></translation>
+        <translation>Leggere testo ad alta voce</translation>
     </message>
     <message>
         <source>Sign you in to online accounts</source>
-        <translation type="unfinished"></translation>
+        <translation>Farti accedere agli account online</translation>
     </message>
     <message>
         <source>Run your user scripts on pages</source>
-        <translation type="unfinished"></translation>
+        <translation>Eseguire i tuoi script utente nelle pagine</translation>
     </message>
     <message>
         <source>Manage your other extensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Gestire le altre estensioni</translation>
     </message>
     <message>
         <source>Does not work in Kondor yet: needs %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Non funziona ancora in Kondor: richiede %1</translation>
     </message>
     <message>
         <source>Controls pages only while Remote Control is on</source>
-        <translation type="unfinished"></translation>
+        <translation>Controlla le pagine solo mentre il controllo remoto è attivo</translation>
     </message>
     <message>
         <source>This extension would not work in Kondor yet: it needs %1, which Kondor does not offer to Chrome extensions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Questa estensione non funzionerebbe ancora in Kondor: richiede %1, che Kondor non offre alle estensioni di Chrome.</translation>
     </message>
     <message>
         <source>To control pages, this extension needs Remote Control, which is off.</source>
-        <translation type="unfinished"></translation>
+        <translation>Per controllare le pagine, questa estensione richiede il controllo remoto, che è disattivato.</translation>
+    </message>
+    <message>
+        <source>Some of its features will not work in Kondor yet: %1.</source>
+        <translation>Alcune sue funzioni non funzioneranno ancora in Kondor: %1.</translation>
     </message>
 </context>
 <context>
     <name>ExtensionDelegate</name>
     <message>
         <source>Retired Kondor extension</source>
-        <translation type="unfinished"></translation>
+        <translation>Estensione di Kondor dismessa</translation>
     </message>
     <message>
         <source>Retired Kondor extension · no replacement yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Estensione di Kondor dismessa · ancora nessun sostituto</translation>
     </message>
     <message>
         <source>Replace…</source>
-        <translation type="unfinished"></translation>
+        <translation>Sostituisci…</translation>
     </message>
     <message>
         <source>Update…</source>
@@ -1562,14 +1562,14 @@
     <name>ExtensionsMigrationMessage</name>
     <message numerus="yes">
         <source>Kondor now uses Chrome extensions. Your %n Kondor extension(s) keep working for now, but get no more updates.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Kondor ora usa le estensioni di Chrome. La tua %n estensione di Kondor continua a funzionare per ora, ma non riceve più aggiornamenti.</numerusform>
+            <numerusform>Kondor ora usa le estensioni di Chrome. Le tue %n estensioni di Kondor continuano a funzionare per ora, ma non ricevono più aggiornamenti.</numerusform>
         </translation>
     </message>
     <message>
         <source>Find Replacements…</source>
-        <translation type="unfinished"></translation>
+        <translation>Trova sostituti…</translation>
     </message>
 </context>
 <context>
@@ -1584,7 +1584,7 @@
     </message>
     <message>
         <source>Add from Link…</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi da link…</translation>
     </message>
     <message>
         <source>Install from File…</source>
@@ -1596,7 +1596,7 @@
     </message>
     <message>
         <source>Extensions and user scripts (*.crx *.kondorext *.user.js)</source>
-        <translation type="unfinished"></translation>
+        <translation>Estensioni e script utente (*.crx *.kondorext *.user.js)</translation>
     </message>
     <message>
         <source>Remove</source>
@@ -1608,7 +1608,7 @@
     </message>
     <message>
         <source>Extensions add features to Kondor. Get them from the Chrome Web Store.</source>
-        <translation type="unfinished"></translation>
+        <translation>Le estensioni aggiungono funzionalità a Kondor. Scaricale dal Chrome Web Store.</translation>
     </message>
     <message>
         <source>Install Extension</source>
@@ -1620,7 +1620,7 @@
     </message>
     <message>
         <source>Chrome extensions (*.crx)</source>
-        <translation type="unfinished"></translation>
+        <translation>Estensioni di Chrome (*.crx)</translation>
     </message>
     <message>
         <source>Remove Extension</source>
@@ -3057,19 +3057,19 @@
     <name>ReplaceExtensionsDialog</name>
     <message>
         <source>Replace Kondor Extensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Sostituisci le estensioni di Kondor</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished">Chiudi</translation>
+        <translation>Chiudi</translation>
     </message>
     <message>
         <source>Each Kondor extension is removed when you add its replacement.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ogni estensione di Kondor viene rimossa quando aggiungi il suo sostituto.</translation>
     </message>
     <message>
         <source>Add…</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi…</translation>
     </message>
 </context>
 <context>

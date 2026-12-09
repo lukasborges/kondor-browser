@@ -16,9 +16,9 @@
     <name>ExtensionsMigrationMessage</name>
     <message numerus="yes">
         <source>Kondor now uses Chrome extensions. Your %n Kondor extension(s) keep working for now, but get no more updates.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Kondor now uses Chrome extensions. Your %n Kondor extension keeps working for now, but gets no more updates.</numerusform>
+            <numerusform>Kondor now uses Chrome extensions. Your %n Kondor extensions keep working for now, but get no more updates.</numerusform>
         </translation>
     </message>
 </context>
