@@ -1166,6 +1166,7 @@ worker, on a local page):
 
 Kondor installs Chrome extensions itself; it starts with none installed.
 
+- **The store's own offers.** On `chromewebstore.google.com`, Kondor hides the "Switch to Chrome to install extensions and themes" banner, with its "Install Chrome" button, and the greyed "Add to Chrome" button, in every language. A style matches them by Google's `jscontroller` and `jsname` attributes, which stay the same across languages; the class names are generated and change. If Google changes those attributes, the store shows them again.
 - **Where they come from.** A bar on a Chrome Web Store detail page offers "Add to Kondor…". Settings → Extensions also has "Add from Link…", for a store link or an extension ID, and "Install from File…", for a `.crx`. "Get New Extensions…" opens the store in a tab.
 - **Download.** Kondor asks Google's update service for the package, with the `prodversion` of the Chromium inside Qt WebEngine. It unpacks the CRX2 or CRX3 file and refuses members outside the folder. It also writes the package's public key into `manifest.json`, so the id stays the store's.
 - **Check before adding.** Kondor reads the manifest and scans the extension's scripts:
@@ -1174,7 +1175,7 @@ Kondor installs Chrome extensions itself; it starts with none installed.
   - **Remote Control.** It needs Remote Control when the extension uses `debugger`. The dialog then offers to turn it on.
   - **Verdict.** The add dialog lists what the extension will be able to do. An extension that would not work still shows "Add Anyway".
 - **Where they live.** Files go in `<AppData>/chrome-extensions/<id>/`, and records in `installs.json` there. They load at every start; turned-off ones are not loaded.
-- **Toolbar.** A new extension's button goes in the Extensions panel. Only pinned ones get a toolbar button, sized like the other toolbar buttons. The popup of an unpinned one opens under the Extensions button.
+- **Toolbar.** A new extension's button goes in the Extensions panel. Only pinned ones get a toolbar button, with a 16 pixel icon. The popup of an unpinned one opens under the Extensions button.
 - **Updates.** With "Update extensions automatically" on, Kondor checks the store a few seconds after start and every 24 hours. It installs newer versions of extensions that came from the store. It skips an update whose check says it would not work, and one whose package has another id.
 - **Kondor's own extensions.** They are retired. Installed ones keep working, marked as retired. "Replace…" and "Find Replacements…" add the Chrome extension recommended in the table above, and Kondor removes the old one once the new one is added. Clean Links and Mouse Gestures have no replacement yet.
 

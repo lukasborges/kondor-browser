@@ -112,6 +112,9 @@ WIDEVINE_GUARD = PageScript(
 WIDEVINE_WATCH = PageScript(
     "kondor-widevine-watch", ":/scripts/widevinewatch.js", ScriptWorldId.ApplicationWorld
 )
+STORE_PAGE = PageScript(
+    "kondor-store-page", ":/scripts/storepage.js", ScriptWorldId.ApplicationWorld
+)
 DEVTOOLS_ROUTING = PageScript(
     DEVTOOLS_ROUTING_SCRIPT, DEVTOOLS_ROUTING_RESOURCE, ScriptWorldId.MainWorld
 )
@@ -154,6 +157,10 @@ def install_devtools_scripts(collection: QObject | None) -> None:
     install_page_script(collection, DEVTOOLS_DOCKING, "the Developer Tools dock side")
 
 
+def install_store_script(collection: QObject | None) -> None:
+    install_page_script(collection, STORE_PAGE, "hiding the Chrome Web Store's Chrome offers")
+
+
 def keep_cpp_ownership(target: QObject | None) -> None:
     if target is not None:
         QJSEngine.setObjectOwnership(target, QJSEngine.ObjectOwnership.CppOwnership)
@@ -167,14 +174,21 @@ def user_scripts(profile: QQuickWebEngineProfile) -> QObject | None:
     return collection
 
 
+FEATURE_SCRIPTS = (
+    install_media_scripts,
+    install_popup_scripts,
+    install_translate_scripts,
+    install_widevine_scripts,
+    install_devtools_scripts,
+    install_store_script,
+)
+
+
 def install(profile: QQuickWebEngineProfile) -> None:
     collection = user_scripts(profile)
     if not install_channel_script(collection):
         return
-    install_media_scripts(collection)
-    install_popup_scripts(collection)
-    install_translate_scripts(collection)
-    install_widevine_scripts(collection)
-    install_devtools_scripts(collection)
+    for install_feature in FEATURE_SCRIPTS:
+        install_feature(collection)
     if not profile.isOffTheRecord():
         install_passwords_script(collection)

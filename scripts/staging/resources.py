@@ -199,6 +199,11 @@ RESOURCE_GROUPS = (
     ),
     ResourceGroup(
         "/scripts",
+        "src/kondor/extensions/chrome/store",
+        ("src/kondor/extensions/chrome/store/storepage.js",),
+    ),
+    ResourceGroup(
+        "/scripts",
         "src/kondor/widevine/page",
         (
             "src/kondor/widevine/page/widevineguard.js",

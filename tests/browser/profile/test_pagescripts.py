@@ -14,6 +14,7 @@ RESOURCES = (
     pagescripts.WEB_CHANNEL_RESOURCE,
     pagescripts.CHANNEL_RESOURCE,
     *pagescripts.PASSWORDS_RESOURCES,
+    pagescripts.STORE_PAGE.resource,
 )
 InjectionPoint = QWebEngineScript.InjectionPoint
 APPLICATION_WORLD = QWebEngineScript.ScriptWorldId.ApplicationWorld.value
