@@ -124,8 +124,8 @@ function __kondorFrameDeliver(frame, request) {
     const answer = { kondorAnswer: request.kondorMessage, responded: false };
     const respond = __kondorFrameResponder(frame, answer);
     const args = [request.message, { id: chrome.runtime.id }, respond];
-    const kept = frame.listeners.slice().map((listener) => __kondorFrameCall(listener, args))
-        .includes(true);
+    const results = frame.listeners.slice().map((listener) => __kondorFrameCall(listener, args));
+    const kept = __kondorKeepsAnswerOpen(results, respond);
     __kondorUserDeliver(frame, request, respond).then((worldKept) => {
         if (!kept && !worldKept && !answer.responded)
             __kondorFrameAnswer(frame.port, answer);

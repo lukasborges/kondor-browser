@@ -155,10 +155,10 @@ function __kondorMessageReceived(message, sender, respond) {
     if (message && message.__kondorRelay)
         return __kondorIsWorker ? __kondorRelay(message.__kondorRelay, respond) : false;
     if (!message || !message.__kondorFrame)
-        return __kondorDeliver(listeners, [message, sender, respond]);
+        return __kondorDeliverMessage(listeners, [message, sender, respond]);
     const framed = Object.assign({}, sender, message.__kondorFrame);
     const targets = message.__kondorUser ? __kondorUserScripting.onMessage : listeners;
-    return __kondorDeliver(targets, [message.message, framed, respond]);
+    return __kondorDeliverMessage(targets, [message.message, framed, respond]);
 }
 
 function __kondorWithLastError(error, callback) {

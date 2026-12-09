@@ -78,6 +78,7 @@ RESOURCE_GROUPS = (
         (
             "src/kondor/extensions/chrome/pageports/chromepageports.js",
             "src/kondor/extensions/chrome/pageports/chromecontentports.js",
+            "src/kondor/extensions/chrome/pageports/chromeanswers.js",
         ),
     ),
     ResourceGroup(

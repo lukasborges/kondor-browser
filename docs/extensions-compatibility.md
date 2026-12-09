@@ -163,8 +163,10 @@ Kondor now fills in part of the browser-layer APIs itself, for extensions loaded
       not known yet, `onConnect` waits for it, and a message posted before that is lost.
       Grammarly finds the tab to check this way.
     - Not covered: `tabs.connect`, an extension without a service worker.
-    - A listener that returns a promise does not keep the answer open: it must return `true`,
-      as in Chromium 140.
+    - A listener that returns a promise keeps the answer open, and the value it resolves to is
+      the answer, as in current Chrome. Chromium 140 alone ignores the promise, and Grammarly's
+      side panel answers this way: without it, calls to the panel ran into their 5 second
+      timeout. A rejected promise sends no answer.
   - `action` (and `browserAction`, the same object): an extension that declares `action` or
     `browser_action` in its manifest gets a button in the toolbar, before the Extensions button.
     - The button shows the icon, the title as its tooltip, and the badge. A click opens the
