@@ -13,10 +13,12 @@ from kondor.extensions.chrome.startup.extensionwaker import (
     WAKE_SCRIPT,
     WAKE_SCRIPT_SOURCE,
 )
+from kondor.extensions.chrome.wrap.copyversion import mark_copy_version, true_version_script
 from kondor.extensions.chrome.wrap.localemessages import locale_script
 from kondor.extensions.chrome.wrap.scriptinghosts import content_shim_entry
 
 SHIM_RESOURCES = (
+    ":/scripts/chrometrueversion.js",
     ":/scripts/chromeshim.js",
     ":/scripts/chromemessaging.js",
     ":/scripts/chromemenus.js",
@@ -44,6 +46,7 @@ SHIM_RESOURCES = (
 )
 SHIM_NAME = "kondor-chrome-shim.js"
 CONTENT_SHIM_RESOURCES = (
+    ":/scripts/chrometrueversion.js",
     ":/scripts/chromecontentshim.js",
     ":/scripts/chromecontentscripting.js",
     ":/scripts/chromecontentcode.js",
@@ -147,6 +150,7 @@ def wrap_manifest(target: Path) -> None:
     manifest_path = target / "manifest.json"
     manifest = read_manifest(manifest_path)
     wrap_background(target, manifest)
+    mark_copy_version(manifest)
     wrap_content_scripts(manifest)
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
@@ -177,7 +181,7 @@ def is_chrome_extension(source: Path) -> bool:
 
 
 def write_shims(target: Path) -> None:
-    locale = locale_script(target)
+    locale = true_version_script(target) + locale_script(target)
     (target / SHIM_NAME).write_text(locale + shim_source(), encoding="utf-8")
     (target / CONTENT_SHIM_NAME).write_text(locale + content_shim_source(), encoding="utf-8")
 

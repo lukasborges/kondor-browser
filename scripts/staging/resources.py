@@ -126,6 +126,11 @@ RESOURCE_GROUPS = (
     ),
     ResourceGroup(
         "/scripts",
+        "src/kondor/extensions/chrome/trueversion",
+        ("src/kondor/extensions/chrome/trueversion/chrometrueversion.js",),
+    ),
+    ResourceGroup(
+        "/scripts",
         "src/kondor/extensions/chrome/storageevents",
         (
             "src/kondor/extensions/chrome/storageevents/chromestoragechanges.js",

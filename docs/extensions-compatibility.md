@@ -526,6 +526,13 @@ Kondor now fills in part of the browser-layer APIs itself, for extensions loaded
     the difference to the service worker, the extension's pages (a `BroadcastChannel`) and its
     content scripts (the frame port). Changes made by Qt itself, outside these calls, are not
     reported.
+  - The wrapped copy's version. Qt WebEngine keeps a service worker's registration for as long
+    as the extension's version stays the same. After a Kondor update changed the shim, the old
+    worker script kept running, without `chrome` ("chrome is not defined", then
+    `DidStartWorkerFail … 15`), until the extension was turned off and on. The copy's manifest
+    now gets a fourth version number that follows the copy's contents (`0.5.9` becomes
+    `0.5.9.58439`), so the new worker is registered. `runtime.getManifest()` still answers the
+    extension's own version. A version that already has four numbers is left as it is.
   - Web-accessible resources. Qt WebEngine 6.11 refuses every `chrome-extension://` file to web
     pages and to content scripts (`net::ERR_ACCESS_DENIED`), even when the manifest lists it in
     `web_accessible_resources`. When a content script adds a `<link>` to one of its extension's
