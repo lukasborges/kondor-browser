@@ -99,6 +99,10 @@ Kondor now fills in part of the browser-layer APIs itself, for extensions loaded
   - If the extension's own content security policy limits connections (`connect-src` or
     `default-src`), the copy's policy also allows the WebSocket to Kondor. Without this, an
     extension such as Grammarly could not reach any `chrome.*` call Kondor answers.
+    - The policy allows `ws://127.0.0.1:*`, any port. Kondor listens on a new port each time it
+      starts, and the browser keeps a service worker's policy from the session that registered
+      it, so a policy naming one port blocked the worker again after the next restart.
+    - The worker's file name follows the policy, so a changed policy registers the worker again.
   - Every manifest content script entry loads `kondor-content-shim.js` first, except entries
     that run in the page's world (`"world": "MAIN"`) and entries with only CSS. This smaller
     shim adds the `storage.sync` alias and the messages between the extension and the tab. It
@@ -153,8 +157,12 @@ Kondor now fills in part of the browser-layer APIs itself, for extensions loaded
     Chromium's.
     - `sender.tab` is as it was when the page's content script started, with the `url` and
       `title` of the moment the message was sent.
-    - Not covered: `tabs.connect`, `sender.tab` on a port from `runtime.connect`, an extension
-      without a service worker.
+    - A port a content script opens with `runtime.connect` to its own extension has `sender.tab`
+      and `sender.frameId` too. The browser itself gives neither. The port's name carries the
+      frame to the extension, which puts the name back before `onConnect` fires. If the frame is
+      not known yet, `onConnect` waits for it, and a message posted before that is lost.
+      Grammarly finds the tab to check this way.
+    - Not covered: `tabs.connect`, an extension without a service worker.
     - A listener that returns a promise does not keep the answer open: it must return `true`,
       as in Chromium 140.
   - `action` (and `browserAction`, the same object): an extension that declares `action` or
@@ -224,6 +232,9 @@ Kondor now fills in part of the browser-layer APIs itself, for extensions loaded
     - An extension gets one more content script when Kondor copies it: the shim alone, in every
       frame of the hosts in `host_permissions` and `optional_host_permissions`, at
       `document_start`. That script receives the code from the service worker and runs it.
+    - A file in `files` can be named by its path or by its full `chrome-extension://` address
+      in the extension, as Chrome accepts. Grammarly's page script asks its worker to inject its
+      code chunks this way, since the page cannot load extension files itself.
       - A Manifest V2 extension's hosts are the ones in `permissions` and
         `optional_permissions`.
       - With `scripting` or `userScripts`, or in Manifest V2, `activeTab` makes it every site.
@@ -396,6 +407,11 @@ Kondor now fills in part of the browser-layer APIs itself, for extensions loaded
       `getAll` leaves out the cookies the extension cannot reach. `get`, `set` and `remove` on a
       URL it cannot reach are rejected with Chrome's message, as is a `storeId` other than
       `"0"`.
+    - Cookies saved by earlier sessions are read from the profile's cookie file when the first
+      extension with the permission loads, because Qt WebEngine 6.11 reports only the cookies
+      set after that (`loadAllCookies` announces none). Without them Grammarly could not read
+      its `csrf-token` and stayed signed out. Partitioned cookies are left out. An extension
+      installed while Kondor runs can miss a cookie changed since Kondor started.
     - Cookies come as Chrome gives them: `name`, `value`, `domain`, `hostOnly`, `path`,
       `secure`, `httpOnly`, `sameSite`, `session`, `expirationDate` (in seconds) and `storeId`.
       `getAll` filters by `url`, `name`, `domain`, `path`, `secure`, `session` and `storeId`, and

@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Any, ClassVar
 
 from PySide6.QtCore import QObject, QTimer, QUrl
@@ -16,6 +17,7 @@ from kondor.extensions.chrome.cookies.cookieobjects import (
     sent_to,
 )
 from kondor.extensions.chrome.cookies.cookiewriting import Written
+from kondor.extensions.chrome.cookies.savedcookies import saved_cookies
 
 CHANGED_EVENT = "cookies.onChanged"
 LOAD_WAIT_MS = 1000
@@ -43,7 +45,13 @@ class ChromeCookies(QObject):
     def register(self, extension_id: str) -> None:
         self._extensions.add(extension_id)
         if self._store is None:
-            self.watch(ProfileManager.instance().defaultProfile().cookieStore())
+            profile = ProfileManager.instance().defaultProfile()
+            self.remember(saved_cookies(Path(profile.persistentStoragePath())))
+            self.watch(profile.cookieStore())
+
+    def remember(self, cookies: list[QNetworkCookie]) -> None:
+        for cookie in cookies:
+            self._mirror.added(cookie)
 
     def watch(self, store: QWebEngineCookieStore | None) -> None:
         if store is None:

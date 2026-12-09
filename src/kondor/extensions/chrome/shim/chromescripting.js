@@ -11,7 +11,11 @@ const __kondorScriptingApi = {
 };
 
 function __kondorExtensionFile(path) {
-    return fetch(chrome.runtime.getURL(path)).then((reply) => reply.text());
+    const root = chrome.runtime.getURL("");
+    const address = new URL(path, root).href;
+    if (!address.startsWith(root))
+        return Promise.reject(new Error("Could not load file: '" + path + "'."));
+    return fetch(address).then((reply) => reply.text());
 }
 
 function __kondorScriptPayload(injection) {

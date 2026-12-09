@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -17,6 +18,7 @@ from tests.extensions.chrome.cookies.conftest import (
     call,
     page_cookie,
 )
+from tests.extensions.chrome.cookies.savedfile import saved
 
 pytestmark = pytest.mark.no_qt_log
 
@@ -121,8 +123,12 @@ def test_cookie_stores_list_the_single_store(browser: Browser) -> None:
 
 
 class DefaultProfile:
-    def __init__(self, store: FakeStore) -> None:
+    def __init__(self, store: FakeStore, storage: Path) -> None:
         self.store = store
+        self.storage = storage
+
+    def persistentStoragePath(self) -> str:
+        return str(self.storage)
 
     def defaultProfile(self) -> "DefaultProfile":
         return self
@@ -131,8 +137,20 @@ class DefaultProfile:
         return self.store
 
 
-def test_only_the_normal_profile_store_is_watched(qapp: Any, monkeypatch: Any) -> None:
+def test_only_the_normal_profile_store_is_watched(
+    qapp: Any, monkeypatch: Any, tmp_path: Path
+) -> None:
     store, cookies = FakeStore(), ChromeCookies()
-    monkeypatch.setattr(ProfileManager, "instance", lambda: DefaultProfile(store))
+    monkeypatch.setattr(ProfileManager, "instance", lambda: DefaultProfile(store, tmp_path))
     cookies.register(EXTENSION)
     assert cookies.store() is store and store.loaded
+
+
+def test_cookies_saved_before_this_session_are_known_from_the_start(
+    qapp: Any, monkeypatch: Any, tmp_path: Path
+) -> None:
+    saved(tmp_path, name="from an earlier session")
+    cookies = ChromeCookies()
+    monkeypatch.setattr(ProfileManager, "instance", lambda: DefaultProfile(FakeStore(), tmp_path))
+    cookies.register(EXTENSION)
+    assert [cookie["name"] for cookie in cookies.cookies()] == ["from an earlier session"]

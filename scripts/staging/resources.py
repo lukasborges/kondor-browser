@@ -74,6 +74,14 @@ RESOURCE_GROUPS = (
     ),
     ResourceGroup(
         "/scripts",
+        "src/kondor/extensions/chrome/pageports",
+        (
+            "src/kondor/extensions/chrome/pageports/chromepageports.js",
+            "src/kondor/extensions/chrome/pageports/chromecontentports.js",
+        ),
+    ),
+    ResourceGroup(
+        "/scripts",
         "src/kondor/extensions/chrome/userscripts",
         ("src/kondor/extensions/chrome/userscripts/chromeuserscripts.js",),
     ),

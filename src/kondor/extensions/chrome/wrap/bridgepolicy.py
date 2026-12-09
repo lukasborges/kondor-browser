@@ -5,10 +5,7 @@ PAGES_KEY = "extension_pages"
 CONNECT = "connect-src"
 FALLBACK = "default-src"
 NOTHING = "'none'"
-
-
-def bridge_source(port: int) -> str:
-    return f"ws://127.0.0.1:{port}"
+BRIDGE_ON_ANY_PORT = "ws://127.0.0.1:*"
 
 
 def directives_of(policy: str) -> list[list[str]]:
@@ -37,9 +34,9 @@ def reaching(policy: str, source: str) -> str:
     return "; ".join(" ".join(directive) for directive in directives)
 
 
-def allow_bridge(manifest: dict[str, Any], port: int) -> None:
+def allow_bridge(manifest: dict[str, Any]) -> None:
     policy = manifest.get(POLICY_KEY)
     if isinstance(policy, str):
-        manifest[POLICY_KEY] = reaching(policy, bridge_source(port))
+        manifest[POLICY_KEY] = reaching(policy, BRIDGE_ON_ANY_PORT)
     elif isinstance(policy, dict) and isinstance(policy.get(PAGES_KEY), str):
-        policy[PAGES_KEY] = reaching(policy[PAGES_KEY], bridge_source(port))
+        policy[PAGES_KEY] = reaching(policy[PAGES_KEY], BRIDGE_ON_ANY_PORT)

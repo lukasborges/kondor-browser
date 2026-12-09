@@ -5,7 +5,7 @@ const __kondorPortClosed = "The message port closed before a response was receiv
 const __kondorUnanswered = { __kondorUnanswered: true };
 
 const __kondorMessaging = {
-    ports: new Map(), waiting: new Map(), next: 1, onMessage: [], onConnect: [],
+    ports: new Map(), frames: new Map(), waiting: new Map(), next: 1, onMessage: [], onConnect: [],
     send: chrome.runtime.sendMessage.bind(chrome.runtime)
 };
 
@@ -83,20 +83,25 @@ function __kondorFromFrame(nonce, message) {
 }
 
 function __kondorForgetPort(nonce, port) {
-    if (__kondorMessaging.ports.get(nonce) === port)
-        __kondorMessaging.ports.delete(nonce);
+    if (__kondorMessaging.ports.get(nonce) !== port)
+        return;
+    __kondorMessaging.ports.delete(nonce);
+    __kondorMessaging.frames.delete(nonce);
 }
 
 function __kondorAdoptFrame(port, nonce) {
     __kondorMessaging.ports.set(nonce, port);
     port.onDisconnect.addListener(() => __kondorForgetPort(nonce, port));
     port.onMessage.addListener((answer) => __kondorFromFrame(nonce, answer));
-    __kondorFrameTab(nonce, 10).then(
-        (frame) => __kondorPost(port, { kondorReady: frame }),
-        () => __kondorPost(port, { kondorReady: {} }));
+    __kondorFrameTab(nonce, 10).then((frame) => {
+        __kondorMessaging.frames.set(nonce, frame);
+        __kondorPost(port, { kondorReady: frame });
+    }, () => __kondorPost(port, { kondorReady: {} }));
 }
 
 function __kondorConnected(port) {
+    if (__kondorIsPagePort(port))
+        return __kondorPagePortConnected(port);
     const isFrame = port.name.startsWith(__kondorFramePrefix);
     if (!isFrame && __kondorUserConnected(port))
         return;

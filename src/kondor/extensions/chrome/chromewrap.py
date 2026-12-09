@@ -23,6 +23,7 @@ SHIM_RESOURCES = (
     ":/scripts/chromekept.js",
     ":/scripts/chromeshim.js",
     ":/scripts/chromemessaging.js",
+    ":/scripts/chromepageports.js",
     ":/scripts/chromemenus.js",
     ":/scripts/chromeinstall.js",
     ":/scripts/chromeaction.js",
@@ -51,6 +52,7 @@ SHIM_RESOURCES = (
 CONTENT_SHIM_RESOURCES = (
     ":/scripts/chrometrueversion.js",
     ":/scripts/chromecontentshim.js",
+    ":/scripts/chromecontentports.js",
     ":/scripts/chromecontentscripting.js",
     ":/scripts/chromecontentcode.js",
     ":/scripts/chromecontentuserworld.js",
@@ -147,14 +149,19 @@ def wrap_content_scripts(manifest: dict[str, Any]) -> None:
         manifest["content_scripts"] = [shim_entry, *entries]
 
 
-def wrap_manifest(target: Path, port: int) -> None:
+def write_manifest(manifest_path: Path, manifest: dict[str, Any]) -> None:
+    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+
+
+def wrap_manifest(target: Path) -> None:
     manifest_path = target / "manifest.json"
     manifest = read_manifest(manifest_path)
-    allow_bridge(manifest, port)
+    allow_bridge(manifest)
+    write_manifest(manifest_path, manifest)
     wrap_background(target, manifest)
     mark_copy_version(manifest)
     wrap_content_scripts(manifest)
-    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    write_manifest(manifest_path, manifest)
 
 
 def write_wake_page(target: Path) -> None:
@@ -182,7 +189,7 @@ def wrap_extension(source: Path, port: int, token: str) -> Path:
     shutil.copytree(source, target)
     write_shims(target)
     (target / CONFIG_NAME).write_text(bridge_config(port, token), encoding="utf-8")
-    wrap_manifest(target, port)
+    wrap_manifest(target)
     wrap_pages(target)
     write_wake_page(target)
     return target
