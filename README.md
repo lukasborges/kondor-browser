@@ -57,7 +57,7 @@ See what's coming next on the [Roadmap](https://github.com/users/lukasborges/pro
 - **Private tabs and windows** that leave no trace
 - **Passwords** saved in KWallet, filled in for you, searchable and importable
 - **Password generator**: strong passwords suggested on sign-up forms, saved automatically
-- **Extensions** from the Kondor catalog or a file, pinnable to the toolbar
+- **Extensions** from the Chrome Web Store, pinnable to the toolbar
 - **User scripts** from `.user.js` pages or files, managed with extensions
 - **Site permissions**: sites ask before using the camera, microphone or location
 - **Pop-up blocker** with per-site exceptions
@@ -167,11 +167,10 @@ file holds your passwords unencrypted, so Kondor offers to move it to the trash 
 
 ## Extensions
 
-**Settings → Extensions** lists the extensions you have installed. **Get New Extensions…** installs
-one from the community catalog (built from
-[`lukasborges/kondor-extensions`](https://github.com/lukasborges/kondor-extensions), where anyone can
-propose an extension by pull request), and **Install from File…** installs a `.kondorext` file from
-your computer; opening one in the file manager does the same. A `.user.js` page offers to install
+**Settings → Extensions** lists the extensions you have installed. **Get New Extensions…** opens
+the Chrome Web Store, whose pages offer **Add to Kondor…**; **Add from Link…** takes a store link or
+an extension ID. Kondor's own extensions are retired: an installed one keeps working until
+**Replace…** swaps it for its Chrome Web Store equivalent. A `.user.js` page offers to install
 the user script, which is then listed and managed like an extension (`GM.*` values, styles and
 notifications are supported). Extensions are off in private windows
 unless you allow them. Authors: see [`docs/extensions/api.md`](docs/extensions/api.md).

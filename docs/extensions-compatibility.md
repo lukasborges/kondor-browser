@@ -1183,7 +1183,7 @@ Kondor installs Chrome extensions itself; it starts with none installed.
 - **Where they live.** Files go in `<AppData>/chrome-extensions/<id>/`, and records in `installs.json` there. They load at every start; turned-off ones are not loaded.
 - **Toolbar.** A new extension's button goes in the Extensions panel. Only pinned ones get a toolbar button, with an icon three quarters the size of the other toolbar icons (16 pixels next to 22), since an extension's picture fills its square while the theme's icons leave a margin. The popup of an unpinned one opens under the Extensions button.
 - **Updates.** With "Update extensions automatically" on, Kondor checks the store a few seconds after start and every 24 hours. It installs newer versions of extensions that came from the store. It skips an update whose check says it would not work, and one whose package has another id.
-- **Kondor's own extensions.** They are retired. Installed ones keep working, marked as retired. "Replace…" and "Find Replacements…" add the Chrome extension recommended in the table above, and Kondor removes the old one once the new one is added. Clean Links and Mouse Gestures have no replacement yet.
+- **Kondor's own extensions.** They are retired, and nothing advertises Dark Mode, Video Speed Controller, YouTube Dislike Counts, Skip Sponsors, Cookie Banner Blocker, User Styles or JSON Viewer any more; their code lives in the `kondor-extensions` repository. Installed ones keep working, marked as retired. "Replace…" and "Find Replacements…" add the Chrome extension recommended in the table above, and Kondor removes the old one once the new one is added. Clean Links and Mouse Gestures have no replacement yet.
 
 ### Dark Mode (`dmghijelimhndkbmpgbldicpogfkceaj`)
 
