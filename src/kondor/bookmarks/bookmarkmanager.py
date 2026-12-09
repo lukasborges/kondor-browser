@@ -16,6 +16,7 @@ DEFAULT_SEARCH_LIMIT = 4
 
 class BookmarkManager(QObject):
     bookmarksChanged = Signal()
+    bookmarkMoved = Signal("qint64")
     _instance: "BookmarkManager | None" = None
 
     def __init__(self) -> None:
@@ -79,7 +80,10 @@ class BookmarkManager(QObject):
 
     @Slot("qint64", "qint64", int)
     def move(self, row_id: int, new_parent_id: int, new_position: int) -> None:
-        self._notify_when(bookmarkedits.move_row(row_id, new_parent_id, new_position))
+        has_moved = bookmarkedits.move_row(row_id, new_parent_id, new_position)
+        if has_moved:
+            self.bookmarkMoved.emit(row_id)
+        self._notify_when(has_moved)
 
     @Slot("qint64")
     def remove(self, row_id: int) -> None:

@@ -51,19 +51,32 @@ class TabModelClosing(TabModelGroupCommands):
     @Slot()
     @Slot(int)
     def reopenClosedTab(self, index: int = 0) -> None:
-        if index < 0 or index >= self._closed.size():
-            return
-        self._restore(self._closed.take(index))
+        if 0 <= index < self._closed.size():
+            self._reopen(index)
+
+    def _reopen(self, index_from_newest: int) -> Tab:
+        tab = self._restore(self._closed.take(index_from_newest))
         if self._closed.is_empty():
             self.canReopenClosedTabChanged.emit()
         self.recentlyClosedChanged.emit()
+        return tab
 
-    def _restore(self, closed: ClosedTab) -> None:
+    def _restore(self, closed: ClosedTab) -> Tab:
         row = max(self._pinned_count(), min(closed.index, len(self._tabs)))
         profile = ProfileManager.instance().defaultProfile()
         tab = self.insert_tab(NewTab(row, profile, closed.url))
         if closed.title:
             tab.setTitle(closed.title)
+        return tab
+
+    def closed_tabs(self) -> list[ClosedTab]:
+        return self._closed.newest_first()
+
+    def reopen_closed(self, serial: int) -> Tab | None:
+        serials = [closed.serial for closed in self._closed.newest_first()]
+        if serial not in serials:
+            return None
+        return self._reopen(serials.index(serial))
 
     @Slot(int)
     def closeOtherTabs(self, index: int) -> None:

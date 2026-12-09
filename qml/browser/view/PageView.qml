@@ -188,4 +188,6 @@ WebEngineView {
     PageActionLog { tab: root.tab; webView: root }
 
     PageAgent { tab: root.tab; webView: root }
+
+    PageChromeFrames { tab: root.tab; webView: root }
 }

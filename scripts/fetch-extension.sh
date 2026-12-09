@@ -60,4 +60,7 @@ rc=0
 unzip -oq "$work/ext.zip" -d "$out" || rc=$?
 [ "$rc" -le 1 ] || { echo "error: cannot unzip the extension (unzip exit $rc)" >&2; exit 1; }
 [ -f "$out/manifest.json" ] || { echo "error: no manifest.json in the package" >&2; exit 1; }
+# The public key keeps the store id, which some extensions' servers check in the Origin header.
+python3 -I "$(dirname "$0")/crxkey.py" "$work/ext.crx" "$out/manifest.json" "$id" \
+    || echo "warning: kept the manifest without a key; the extension gets a path-based id" >&2
 echo "Extension $id unpacked into $out (Chromium $prodversion)"

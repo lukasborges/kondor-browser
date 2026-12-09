@@ -45,8 +45,26 @@ QtObject {
         const blocks = request ? requestBlocks(request) : []
         if (blocks.length === 0)
             blocks.push(pageBlock())
+        const extensionBlock = extensionEntries(request)
+        if (extensionBlock.length > 0)
+            blocks.push(extensionBlock)
         blocks.push(inspectBlock)
         return blocks
+    }
+
+    function extensionEntries(request) {
+        const shown = request ? shownTo(request) : { pageUrl: webView.url.toString() }
+        return ChromeMenus.entriesFor(tab, shown).map(entry => entry.separator ? null : entry)
+    }
+
+    function shownTo(request) {
+        const mediaNames = ({})
+        mediaNames[ContextMenuRequest.MediaTypeImage] = "image"
+        mediaNames[ContextMenuRequest.MediaTypeVideo] = "video"
+        mediaNames[ContextMenuRequest.MediaTypeAudio] = "audio"
+        return { pageUrl: webView.url.toString(), linkUrl: String(request.linkUrl ?? ""),
+                 srcUrl: String(request.mediaUrl ?? ""), selectionText: request.selectedText ?? "",
+                 mediaType: mediaNames[request.mediaType] ?? "", editable: request.isContentEditable === true }
     }
 
     function requestBlocks(request) {

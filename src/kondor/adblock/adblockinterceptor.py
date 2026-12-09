@@ -4,7 +4,8 @@ from PySide6.QtWebEngineCore import QWebEngineUrlRequestInfo, QWebEngineUrlReque
 from kondor.adblock.filters.filterengine import FilterEngine, ResourceKind
 
 ResourceType = QWebEngineUrlRequestInfo.ResourceType
-VIEWER_SCHEMES = {"chrome", "chrome-extension"}
+EXTENSION_SCHEME = "chrome-extension"
+VIEWER_SCHEMES = {"chrome", EXTENSION_SCHEME}
 RESOURCE_KINDS = {
     ResourceType.ResourceTypeSubFrame: ResourceKind.SUB_FRAME,
     ResourceType.ResourceTypeStylesheet: ResourceKind.STYLESHEET,
@@ -16,6 +17,13 @@ RESOURCE_KINDS = {
 
 def resource_kind_of(resource_type: QWebEngineUrlRequestInfo.ResourceType) -> ResourceKind:
     return RESOURCE_KINDS.get(resource_type, ResourceKind.OTHER)
+
+
+def is_for_a_viewer_or_an_extension(info: QWebEngineUrlRequestInfo) -> bool:
+    return (
+        info.requestUrl().scheme() in VIEWER_SCHEMES
+        or info.initiator().scheme() == EXTENSION_SCHEME
+    )
 
 
 class AdBlockInterceptor(QWebEngineUrlRequestInterceptor):
@@ -51,7 +59,7 @@ class AdBlockInterceptor(QWebEngineUrlRequestInterceptor):
         self.blocked.emit(first_party)
 
     def _is_listed(self, info: QWebEngineUrlRequestInfo, first_party_host: str) -> bool:
-        if info.requestUrl().scheme() in VIEWER_SCHEMES:
+        if is_for_a_viewer_or_an_extension(info):
             return False
         engine = self._engine_unless_allowed(first_party_host)
         kind = resource_kind_of(info.resourceType())

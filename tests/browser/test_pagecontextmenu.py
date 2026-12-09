@@ -7,6 +7,8 @@ from PySide6.QtQml import QQmlEngine
 
 from kondor.browser.tabs.tab import Tab
 from kondor.core.settings.settings import Settings
+from kondor.extensions.chrome.menus import menustore
+from kondor.extensions.chrome.menus.chromemenus import ChromeMenus
 from tests.browser.pagecontextmenucases import (
     CASES,
     MISSPELLED_FIELD,
@@ -95,3 +97,24 @@ def test_password_field_starts_with_generate_password(host: QObject) -> None:
 
 def test_other_fields_have_no_generate_password(host: QObject) -> None:
     assert "Generate Password" not in items_for(host, MISSPELLED_FIELD)
+
+
+def test_extension_items_come_before_inspect_element(
+    host: QObject, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    menus = ChromeMenus.instance()
+    monkeypatch.setattr(menus, "_menus", {})
+    monkeypatch.setattr(menustore, "save_menus", lambda menus: None)
+    menus.create("extension", {"id": "copy", "title": "Copy value"}, "Test Extension")
+    assert items_for(host, {})[-4:] == [SEPARATOR, "Copy value", SEPARATOR, "Inspect Element"]
+
+
+def test_several_extension_items_share_one_submenu(
+    host: QObject, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    menus = ChromeMenus.instance()
+    monkeypatch.setattr(menus, "_menus", {})
+    monkeypatch.setattr(menustore, "save_menus", lambda menus: None)
+    for name in ("One", "Two"):
+        menus.create("extension", {"id": name, "title": name}, "Test Extension")
+    assert items_for(host, {})[-4:] == [SEPARATOR, "Test Extension", SEPARATOR, "Inspect Element"]

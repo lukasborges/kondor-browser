@@ -1,9 +1,10 @@
 from PySide6.QtCore import QObject, Signal, qWarning
-from PySide6.QtWebEngineCore import QWebEngineScript
+from PySide6.QtWebEngineCore import QWebEngineScript, QWebEngineUrlRequestInterceptor
 from PySide6.QtWebEngineQuick import QQuickWebEngineProfile
 
 from kondor.adblock.adblockmanager import AdBlockManager
 from kondor.browser.profile import pagescripts
+from kondor.extensions.chrome.netrules.netrequestinterceptor import NetRequestInterceptor
 from kondor.site.httpsonly.httpsonlyinterceptor import HttpsOnlyInterceptor
 from kondor.site.httpsonly.profilehttpsonly import ProfileHttpsOnly
 from kondor.site.identity import identityscript
@@ -26,11 +27,13 @@ class ProfileIdentity(QObject):
 
     def _https_only_chain(self) -> HttpsOnlyInterceptor:
         state = ProfileHttpsOnly(self._profile)
-        return HttpsOnlyInterceptor(
-            state,
-            AdBlockManager.instance().request_filter(),
-            self,
-        )
+        return HttpsOnlyInterceptor(state, self._request_filter(), self)
+
+    def _request_filter(self) -> QWebEngineUrlRequestInterceptor:
+        ad_block = AdBlockManager.instance().request_filter()
+        if self._profile.isOffTheRecord():
+            return ad_block
+        return NetRequestInterceptor(ad_block, self)
 
     @staticmethod
     def of(profile: QQuickWebEngineProfile | None) -> "ProfileIdentity | None":

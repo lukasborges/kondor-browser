@@ -13,8 +13,31 @@ RowLayout {
     readonly property bool isPrivate: tabs.currentTab ? tabs.currentTab.isPrivate : false
 
     spacing: 0
+    readonly property var chromeActions: chromeActionsFor(tabs.currentTab, ChromeActions.revision)
+
     visible: tabs.currentTab !== null
-             && hasActionExtensions(ExtensionManager.revision)
+             && (hasActionExtensions(ExtensionManager.revision) || chromeActions.length > 0)
+
+    property var chromeActionIds: []
+    property Tab shownTab: null
+
+    function chromeActionsFor(tab, revision) {
+        return tab ? ChromeActions.actionsFor(tab) : []
+    }
+
+    function actionOf(extensionId, actions) {
+        return actions.find(action => action.id === extensionId) || ({})
+    }
+
+    function keepButtonsUnlessTheyChange() {
+        const ids = chromeActions.map(action => action.id)
+        if (shownTab !== tabs.currentTab || ids.join("\n") !== chromeActionIds.join("\n"))
+            chromeActionIds = ids
+        shownTab = tabs.currentTab
+    }
+
+    onChromeActionsChanged: keepButtonsUnlessTheyChange()
+    Component.onCompleted: keepButtonsUnlessTheyChange()
 
     function hasActionExtensions(revision) {
         return ExtensionManager.hasActionExtensions(isPrivate)
@@ -22,6 +45,16 @@ RowLayout {
 
     function pinnedExtensions(revision, pins) {
         return showsPinned ? ExtensionManager.pinnedActionExtensions(isPrivate) : []
+    }
+
+    Repeater {
+        model: root.chromeActionIds
+
+        ChromeActionButton {
+            actionState: root.actionOf(modelData, root.chromeActions)
+            tab: root.tabs.currentTab
+            tabs: root.tabs
+        }
     }
 
     Repeater {
@@ -37,6 +70,7 @@ RowLayout {
     ToolButton {
         id: extensionsButton
         objectName: "extensionsButton"
+        visible: root.hasActionExtensions(ExtensionManager.revision)
         display: AbstractButton.IconOnly
         icon.name: "kondor-extensions-symbolic"
         checked: panel.opened

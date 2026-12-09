@@ -59,15 +59,26 @@ ColumnLayout {
         Layout.fillWidth: true
     }
 
-    Rectangle {
+    RowLayout {
+        spacing: 0
         Layout.fillWidth: true
         Layout.fillHeight: true
-        color: root.browserWindow.palette.base
 
-        TabViews {
-            anchors.fill: parent
-            tabModel: root.tabs
-            browserActions: root.browserWindow.actions
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            color: root.browserWindow.palette.base
+
+            TabViews {
+                anchors.fill: parent
+                tabModel: root.tabs
+                browserActions: root.browserWindow.actions
+            }
+        }
+
+        ChromeSidePanel {
+            tab: root.tabs.currentTab
+            tabs: root.tabs
         }
     }
 }

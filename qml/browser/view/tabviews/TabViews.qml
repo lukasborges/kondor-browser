@@ -20,8 +20,22 @@ Item {
         id: viewComponent
 
         WebViewTab {
+            id: view
+
+            readonly property bool current: tabModel.currentTab === tab
+            property bool sized: false
+
             anchors.fill: parent
-            visible: tabModel.currentTab === tab
+            visible: current || !sized || tab.agent.debuggerAttached
+            opacity: current ? 1 : 0
+            enabled: current
+            z: current ? 0 : -1
+
+            Timer {
+                interval: 100
+                running: !view.sized
+                onTriggered: view.sized = true
+            }
         }
     }
 

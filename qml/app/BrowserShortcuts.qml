@@ -19,6 +19,8 @@ Item {
     readonly property bool canZoom: hasPage && !tab.responsive.isActive
     readonly property bool canReadInReaderMode: tab !== null && (tab.readerAvailable || tab.readerActive)
 
+    ChromeCommandShortcuts { tab: root.tab }
+
     Shortcut {
         sequences: [StandardKey.Preferences]
         onActivated: root.dialogs.openSettings()

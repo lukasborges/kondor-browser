@@ -44,7 +44,8 @@ QtObject {
         "printPage": root.printPage,
         "takeScreenshot": root.takeScreenshot,
         "generatePassword": root.generatePassword,
-        "inspectElement": root.inspectElement
+        "inspectElement": root.inspectElement,
+        "extensionMenu": root.clickExtensionMenu
     })
 
     function perform(action, data) {
@@ -108,5 +109,9 @@ QtObject {
 
     function inspectElement(data) {
         tab.inspectElement()
+    }
+
+    function clickExtensionMenu(itemKey) {
+        ChromeMenus.click(tab, itemKey)
     }
 }

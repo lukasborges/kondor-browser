@@ -6,6 +6,7 @@ from PySide6.QtCore import QObject
 from PySide6.QtQml import QQmlEngine
 from PySide6.QtWebEngineQuick import QQuickWebEngineProfile
 
+from kondor.extensions.chrome.action.chromeactions import ChromeActions
 from kondor.extensions.install.extensionloader import ExtensionLoader
 from tests.extensions.extensionsharness import DATA_ROOT
 from tests.extensions.pageserver import PageServer
@@ -38,6 +39,11 @@ WebEngineView {
     }
 }
 """
+
+
+@pytest.fixture(autouse=True)
+def own_action_buttons(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(ChromeActions, "_instance", ChromeActions())
 
 
 @pytest.fixture

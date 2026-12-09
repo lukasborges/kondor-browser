@@ -1,6 +1,10 @@
+import itertools
+import time
 from dataclasses import dataclass, field
 
 from PySide6.QtCore import QUrl
+
+SERIALS = itertools.count(1)
 
 
 @dataclass
@@ -8,6 +12,8 @@ class ClosedTab:
     url: QUrl = field(default_factory=QUrl)
     title: str = ""
     index: int = 0
+    serial: int = field(default_factory=lambda: next(SERIALS))
+    closed_at: float = field(default_factory=time.time)
 
 
 class ClosedTabs:
@@ -22,6 +28,9 @@ class ClosedTabs:
 
     def take(self, index_from_newest: int) -> ClosedTab:
         return self._tabs.pop(len(self._tabs) - 1 - index_from_newest)
+
+    def newest_first(self) -> list[ClosedTab]:
+        return list(reversed(self._tabs))
 
     def is_empty(self) -> bool:
         return not self._tabs

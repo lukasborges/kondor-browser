@@ -15,6 +15,7 @@ from tests.qmlsupport import error_text, load_component
 LOAD_TIMEOUT = 30000
 LONGER_THAN_PENDING_SCRIPT_SECONDS = 1
 PAGE_URL = "data:text/html,<title>%s</title>hello"
+WIDTH_PAGE_URL = "data:text/html,<script>(onresize = () => document.title = innerWidth)()</script>"
 SCENE_QML = """
 import QtQuick
 import Kondor
@@ -112,7 +113,30 @@ def test_only_the_current_tab_view_is_visible(
 
     model.setCurrentIndex(0)
 
-    assert visible_titles(scene) == "first"
+    qtbot.waitUntil(lambda: visible_titles(scene) == "first")
+
+
+def test_a_tab_opened_in_the_background_gets_the_view_size(
+    model: TabModel, scene: QQuickItem, qtbot: QtBot
+) -> None:
+    open_page(model, qtbot, "front")
+    profile = model.all_tabs()[0].profile
+    tab = model.addTabWithProfile(profile, QUrl(WIDTH_PAGE_URL), True)
+
+    qtbot.waitUntil(lambda: tab.title == str(int(scene.width())), timeout=LOAD_TIMEOUT)
+    qtbot.waitUntil(lambda: visible_titles(scene) == "front")
+
+
+def test_a_tab_with_a_debugger_attached_stays_rendered(
+    model: TabModel, scene: QQuickItem, qtbot: QtBot
+) -> None:
+    debugged = open_page(model, qtbot, "debugged")
+    open_page(model, qtbot, "front")
+    debugged.agent.set_debugger_attached(True)
+
+    qtbot.waitUntil(lambda: visible_titles(scene) == "debugged,front")
+    debugged.agent.set_debugger_attached(False)
+    qtbot.waitUntil(lambda: visible_titles(scene) == "front")
 
 
 def test_deleting_the_model_then_the_scene_with_a_queued_script_result_keeps_running(

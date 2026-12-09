@@ -1,9 +1,9 @@
 import re
 
-from PySide6.QtCore import QLocale
 from PySide6.QtWebEngineCore import QWebEngineNotification
 from PySide6.QtWebEngineQuick import QQuickWebEngineDownloadRequest, QQuickWebEngineProfile
 
+from kondor.core.languages import accept_language_header
 from kondor.core.notifier import Notifier
 from kondor.core.settings.settings import Settings
 from kondor.downloads.downloadmanager import DownloadManager
@@ -54,7 +54,7 @@ def apply_spell_check(profile: QQuickWebEngineProfile) -> None:
 
 def apply(profile: QQuickWebEngineProfile) -> None:
     apply_user_agent(profile)
-    profile.setHttpAcceptLanguage(QLocale().bcp47Name())
+    profile.setHttpAcceptLanguage(accept_language_header())
     profile.setDownloadPath(str(setting("downloadDirectory")))
     apply_spell_check(profile)
     ProfileIdentity(profile).install()

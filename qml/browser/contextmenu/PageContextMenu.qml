@@ -67,14 +67,34 @@ Menu {
     }
 
     function addEntry(entry) {
-        if (entry.spellCheckLanguages === true) {
+        if (entry.spellCheckLanguages === true)
             addMenu(spellCheckLanguagesComponent.createObject(null))
-            return
-        }
+        else if (entry.submenu)
+            addMenu(newSubmenu(entry))
+        else
+            addItem(newItem(entry))
+    }
+
+    function newItem(entry) {
         const item = itemComponent.createObject(null, itemProperties(entry))
         if (entry.bold === true)
             item.font.bold = true
-        addItem(item)
+        return item
+    }
+
+    function newSubmenu(entry) {
+        const submenu = submenuComponent.createObject(null, { "title": entry.text, "enabled": entry.enabled !== false })
+        entry.submenu.forEach(child => addSubmenuEntry(submenu, child))
+        return submenu
+    }
+
+    function addSubmenuEntry(submenu, entry) {
+        if (entry.separator === true)
+            submenu.addItem(separatorComponent.createObject(null))
+        else if (entry.submenu)
+            submenu.addMenu(newSubmenu(entry))
+        else
+            submenu.addItem(newItem(entry))
     }
 
     function itemProperties(entry) {
@@ -122,6 +142,12 @@ Menu {
         id: spellCheckLanguagesComponent
 
         SpellCheckLanguagesMenu {}
+    }
+
+    Component {
+        id: submenuComponent
+
+        Menu { popupType: Popup.Item }
     }
 
     Component {

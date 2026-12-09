@@ -1,10 +1,11 @@
 from collections.abc import Iterator
 
 import pytest
-from PySide6.QtCore import QLocale, QObject
+from PySide6.QtCore import QObject
 from PySide6.QtWebEngineQuick import QQuickWebEngineProfile
 
 from kondor.browser.profile import profilesetup
+from kondor.core.languages import interface_languages
 from tests.browser.profile.profilesupport import restored_settings
 
 pytestmark = pytest.mark.no_qt_log
@@ -24,8 +25,10 @@ def test_user_agent_names_kondor(profile: QQuickWebEngineProfile) -> None:
     assert "QtWebEngine/" not in profile.httpUserAgent()
 
 
-def test_accept_language_is_the_locale(profile: QQuickWebEngineProfile) -> None:
-    assert profile.httpAcceptLanguage() == QLocale().bcp47Name()
+def test_accept_language_is_the_interface_language_and_its_base(
+    profile: QQuickWebEngineProfile,
+) -> None:
+    assert profile.httpAcceptLanguage() == ",".join(interface_languages())
 
 
 def test_download_path_and_spell_check_follow_settings(profile: QQuickWebEngineProfile) -> None:

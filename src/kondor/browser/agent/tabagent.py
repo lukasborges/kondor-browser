@@ -10,6 +10,7 @@ class TabAgent(QObject):
     accessChanged = Signal()
     targetIdChanged = Signal()
     workingNameChanged = Signal()
+    debuggerAttachedChanged = Signal()
 
     def __init__(self, is_private: bool, parent: QObject | None = None) -> None:
         super().__init__(parent)
@@ -18,15 +19,16 @@ class TabAgent(QObject):
         self._name = ""
         self._target_id = ""
         self._working_name = ""
-        self._idle_timer = QTimer(self)
-        self._idle_timer.setSingleShot(True)
-        self._idle_timer.setInterval(WORKING_MILLISECONDS)
-        self._idle_timer.timeout.connect(lambda: self._set_working_name(""))
+        self._debugger_attached = False
+        self._idle_timer = self._new_idle_timer()
 
     hasAccess = Property(bool, lambda self: self._has_access, notify=accessChanged)
     name = Property(str, lambda self: self._name, notify=accessChanged)
     targetId = Property(str, lambda self: self._target_id, notify=targetIdChanged)
     workingName = Property(str, lambda self: self._working_name, notify=workingNameChanged)
+    debuggerAttached = Property(
+        bool, lambda self: self._debugger_attached, notify=debuggerAttachedChanged
+    )
 
     @Slot(str)
     def grant(self, name: str) -> None:
@@ -60,9 +62,19 @@ class TabAgent(QObject):
     def setTargetId(self, target_id: str) -> None:
         assign_and_notify((self, "_target_id"), target_id, self.targetIdChanged)
 
+    def _new_idle_timer(self) -> QTimer:
+        timer = QTimer(self)
+        timer.setSingleShot(True)
+        timer.setInterval(WORKING_MILLISECONDS)
+        timer.timeout.connect(lambda: self._set_working_name(""))
+        return timer
+
     def note_activity(self, name: str) -> None:
         self._set_working_name(name or self._name or "An agent")
         self._idle_timer.start()
 
     def _set_working_name(self, name: str) -> None:
         assign_and_notify((self, "_working_name"), name, self.workingNameChanged)
+
+    def set_debugger_attached(self, attached: bool) -> None:
+        assign_and_notify((self, "_debugger_attached"), attached, self.debuggerAttachedChanged)
